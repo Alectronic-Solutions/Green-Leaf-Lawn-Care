@@ -104,7 +104,7 @@ export function LotPrice() {
           </p>
         </div>
 
-        <div className="lot-view" aria-hidden>
+        <div className="lot-view" data-lot={index} aria-hidden>
           <div className="lot-scene">
             <Plan index={index} />
             <House />

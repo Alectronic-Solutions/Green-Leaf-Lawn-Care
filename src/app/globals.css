@@ -712,7 +712,9 @@
   .lot-head { width: 34rem; }
   .lot-controls { background: none; padding-block: 2rem 0; align-self: end; }
   .lot-view { --s: 1.3; grid-column: 2; grid-row: 1 / 3; height: auto; margin-block: -8rem -3rem; }
-  .lot-scene { transform: translate(-20px, -10px) scale3d(var(--s), var(--s), var(--s)) rotateX(56deg) rotateZ(-17deg); }
+  .lot-view[data-lot="3"] { --s: 1.12; }
+  .lot-view[data-lot="4"] { --s: 0.98; }
+  .lot-scene { transition: transform 700ms var(--ease-soft); transform: translate(-20px, -10px) scale3d(var(--s), var(--s), var(--s)) rotateX(56deg) rotateZ(-17deg); }
 }
 
 /* ------------------------------------------------------------------
