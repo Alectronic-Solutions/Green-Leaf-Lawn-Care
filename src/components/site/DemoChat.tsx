@@ -111,15 +111,19 @@ export function DemoChat({ site, name, note, greeting, starters, base = '', page
   }
 
   // Replies are plain text. Known pages, phone numbers and the maker's address become links.
+  // "the /services/ page" is swapped whole, because the link's own words already say "the Services page".
   function withLinks(text: string): ReactNode[] {
     return text
-      .split(/(\/[a-z][a-z0-9/-]*\/?|\(\d{3}\) \d{3}-\d{4}|(?:https?:\/\/)?(?:www\.)?alectronicsolutions\.com\/?)/g)
+      .split(/((?:\b(?:the|our) )?\/(?:#[a-z][a-z0-9-]*|[a-z][a-z0-9/-]*)(?: (?:page|section)\b)?|\(\d{3}\) \d{3}-\d{4}|(?:https?:\/\/)?(?:www\.)?alectronicsolutions\.com\/?)/gi)
       .map((part, i) => {
         if (i % 2 === 0) return part;
         if (part.startsWith('(')) return <a key={i} href={`tel:+1${part.replace(/\D/g, '')}`}>{part}</a>;
-        if (part.includes('alectronicsolutions')) return <a key={i} href="https://alectronicsolutions.com">alectronicsolutions.com</a>;
-        const path = part.replace(/\/$/, '');
-        return pages[path] ? <a key={i} href={`${base}${path}/`}>{pages[path]}</a> : part;
+        if (part.toLowerCase().includes('alectronicsolutions')) return <a key={i} href="https://alectronicsolutions.com">alectronicsolutions.com</a>;
+        const path = (part.match(/\/\S*/)?.[0] ?? '').replace(/\/$/, '');
+        // No trailing slash: every host then finds the page, whether it is stored as faq.html or faq/index.html.
+        const label = pages[path];
+        if (!label) return part;
+        return <a key={i} href={`${base}${path}`}>{label}</a>;
       });
   }
 
