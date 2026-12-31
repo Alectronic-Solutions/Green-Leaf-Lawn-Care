@@ -74,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "--chat-font": "var(--font-onest), system-ui, sans-serif",
             "--chat-head-font": "var(--font-bricolage), system-ui, sans-serif",
             "--chat-lift": "3.6rem",
+            "--chat-lift-tablet": "3.2rem",
           }}
         />
         {ga4Id && (
