@@ -15,7 +15,7 @@ export function LegalLayout({
 }) {
   return (
     <>
-      <PageHero crumbs={[{ name: title, path }]} eyebrow={`Last updated ${lastUpdated}`} title={title} lead={subtitle} icon="clipboard" />
+      <PageHero crumbs={[{ name: title, path }]} title={title} lead={`${subtitle} Last updated ${lastUpdated}.`} />
       <section className="py-14 lg:py-20">
         <div className="prose-site mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">{children}</div>
       </section>

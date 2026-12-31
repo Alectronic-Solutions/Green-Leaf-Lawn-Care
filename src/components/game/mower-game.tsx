@@ -164,7 +164,7 @@ export function MowerGame() {
           <div className="min-w-0">
             <p className="truncate font-semibold leading-tight">{level.name}</p>
             <p className="text-xs text-muted-foreground">
-              {level.neighborhood} · par {level.par}s
+              {level.neighborhood}, par {level.par}s
             </p>
           </div>
         </div>
@@ -208,7 +208,7 @@ export function MowerGame() {
           setKeyboardHint(false);
           ctrlRef.current?.blur();
         }}
-        data-no-leaves
+       
         className="relative w-full touch-none select-none bg-sage-100 outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-wheat-400"
         style={{ aspectRatio: `${level.map[0].length} / ${level.map.length}` }}
       >
@@ -333,8 +333,8 @@ export function MowerGame() {
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {seconds(result.ms)}
-                  {result.isBest ? " · new best" : ""}
-                  {level.target !== "any" ? ` · ${Math.round(result.accuracy * 100)}% pattern match` : ""}
+                  {result.isBest ? ", new best" : ""}
+                  {level.target !== "any" ? `, ${Math.round(result.accuracy * 100)}% pattern match` : ""}
                 </p>
 
                 <ul className="mt-4 space-y-2 text-left text-sm">

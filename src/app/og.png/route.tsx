@@ -55,7 +55,7 @@ export async function GET() {
             {`Lawn care in ${site.address.city}, done right the first time.`}
           </div>
           <div style={{ display: "flex", marginTop: 26, color: "rgba(248,245,236,0.82)", fontSize: 26 }}>
-            Mowing · Feeding · Aeration · Cleanups · Snow
+            Mowing, feeding, aeration, cleanups and snow
           </div>
           <div style={{ display: "flex", marginTop: 40 }}>
             <div style={{ display: "flex", background: "#e9c46a", color: "#1d3325", fontSize: 28, padding: "14px 30px", borderRadius: 999 }}>

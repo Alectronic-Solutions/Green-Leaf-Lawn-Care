@@ -1,7 +1,7 @@
 import { buildMetadata } from "@/lib/seo";
 import { PageHero, SectionHeading, CtaBand } from "@/components/site/page-parts";
 import { ServiceCard } from "@/components/site/cards";
-import { SeasonalServices } from "@/components/site/seasonal-services";
+import { YearChart } from "@/components/site/year-chart";
 import { RevealGroup, RevealItem, Reveal } from "@/components/site/reveal";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -19,13 +19,11 @@ export default function ServicesPage() {
     <>
       <PageHero
         crumbs={[{ name: "Services", path: "/services" }]}
-        eyebrow="Services"
         title="Lawn care for every season"
         lead={`Six services, one local crew, and upfront pricing on all of them. Pick what you need or let us plan the whole year for your lawn in ${site.region}.`}
-        icon="seedling"
       >
         <Button asChild variant="cta" size="lg">
-          <Link href="/quote" className="arrow-link">
+          <Link href="/quote">
             Get a free quote
           </Link>
         </Button>
@@ -43,16 +41,14 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-cream-deep py-20 lg:py-28">
+      <section className="bg-card py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            align="center"
-            eyebrow="Seasonal calendar"
             title="What your lawn needs, when it needs it"
             lead="Minnesota turf has a short growing window. This is the calendar our crews follow for most lawns in the metro."
           />
           <Reveal className="mt-12">
-            <SeasonalServices />
+            <YearChart />
           </Reveal>
         </div>
       </section>

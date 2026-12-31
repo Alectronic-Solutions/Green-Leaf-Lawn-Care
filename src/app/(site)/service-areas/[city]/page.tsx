@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Icon3D } from "@/components/site/icon-3d";
 import { JsonLd } from "@/components/site/json-ld";
 import { ServiceMap } from "@/components/site/service-map";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
@@ -61,19 +60,16 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           { name: "Service Areas", path: "/service-areas" },
           { name: city.name, path: `/service-areas/${city.slug}` },
         ]}
-        eyebrow={`${city.county} · ${city.zips.join(", ")}`}
         title={`Lawn care in ${city.name}, ${site.address.region}`}
         lead={city.home ? `${site.name} is based right here in ${city.name}.` : `Weekly routes through ${city.name}, from our shop in ${site.address.city}.`}
-        icon={city.home ? "house" : "pin"}
       >
         <Button asChild variant="cta" size="lg">
-          <Link href="/quote" className="arrow-link">
+          <Link href="/quote">
             Get a {city.name} quote
           </Link>
         </Button>
         <Button asChild variant="outline" size="lg">
           <a href={phoneHref} className="group">
-            <Icon3D name="phone" size={20} float />
             <span className="nowrap">{site.phone.display}</span>
           </a>
         </Button>
@@ -92,7 +88,6 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </div>
             <div className="mt-8 rounded-3xl border border-border bg-card p-6 shadow-soft">
               <div className="flex items-center gap-3">
-                <Icon3D name="pin" size={36} />
                 <h3 className="font-semibold">Neighborhoods we mow every week</h3>
               </div>
               <ul className="mt-4 flex flex-wrap gap-2">
@@ -112,7 +107,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
 
       <section className="bg-cream-deep py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="Services" title={`Lawn care services in ${city.name}`} />
+          <SectionHeading title={`Lawn care services in ${city.name}`} />
           <RevealGroup className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
               <RevealItem key={s.slug}>
@@ -125,7 +120,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
 
       <section className="py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="Reviews" title={local.length ? `What ${city.name} customers say` : "What our customers say"} />
+          <SectionHeading title="Sample reviews" lead="Written for this concept site. Not real customers." />
           <RevealGroup className="mt-10 grid gap-5 md:grid-cols-3">
             {shown.map((r) => (
               <RevealItem key={r.name}>
@@ -134,7 +129,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             ))}
           </RevealGroup>
 
-          <SectionHeading eyebrow="Nearby" title="We also serve" className="mt-20" />
+          <SectionHeading title="We also serve" className="mt-20" />
           <RevealGroup className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {nearby.map((c) => (
               <RevealItem key={c.slug}>

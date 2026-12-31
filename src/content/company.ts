@@ -65,7 +65,7 @@ export const team: { name: string; role: string; bio: string; icon: Icon3DName }
   {
     name: "Maria Alvarez",
     role: "Licensed applicator",
-    bio: "Runs the fertilization and weed control program. Minnesota Department of Agriculture licensed since 2017.",
+    bio: "Runs the fertilization and weed control program. Decides what each lawn gets, and what it does not need.",
     icon: "herb",
   },
   {

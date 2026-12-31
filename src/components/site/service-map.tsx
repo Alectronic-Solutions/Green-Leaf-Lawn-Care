@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { cities } from "@/content/cities";
-import { iconSrc } from "@/components/site/icon-3d";
 import { cn } from "@/lib/utils";
 
 // A simple illustrated map of the service area, plotted from each city's
@@ -60,7 +59,7 @@ export function ServiceMap({ active, className }: { active?: string; className?:
   const points = cities.map((c) => ({ ...c, ...project(c.geo.lat, c.geo.lng) }));
   return (
     <figure className={cn("relative overflow-hidden rounded-3xl border border-border bg-sage-50 shadow-soft", className)}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Map of the cities we serve">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="group" aria-label="Map of the cities we serve">
         <defs>
           <pattern id="map-stripes" width="28" height="28" patternUnits="userSpaceOnUse">
             <rect width="14" height="28" fill="var(--sage-100)" />
@@ -86,11 +85,7 @@ export function ServiceMap({ active, className }: { active?: string; className?:
           return (
             <Link key={p.slug} href={`/service-areas/${p.slug}`} className="group">
               <circle cx={p.x} cy={p.y} r={on ? 26 : 18} fill="var(--forest-500)" opacity={on ? 0.22 : 0.12} className="transition-all duration-(--dur-ui) group-hover:opacity-30" />
-              {p.home ? (
-                <image href={iconSrc("house")} x={p.x - 20} y={p.y - 24} width="40" height="40" />
-              ) : (
-                <image href={iconSrc("pin")} x={p.x - 14} y={p.y - 26} width="28" height="28" className="transition-transform duration-(--dur-ui)" />
-              )}
+              <circle cx={p.x} cy={p.y} r={p.home ? 9 : 6} fill={p.home ? "var(--wheat-500)" : "var(--forest-700)"} stroke="var(--paper)" strokeWidth="3" />
               <text
                 x={p.x + (LABEL[p.slug]?.dx ?? 0)}
                 y={p.y + (LABEL[p.slug]?.dy ?? 30)}

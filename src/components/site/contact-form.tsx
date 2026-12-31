@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Icon3D } from "@/components/site/icon-3d";
 import { submitLead, type LeadKind } from "@/lib/forms";
 import { site } from "@/config/site";
 
@@ -37,7 +36,6 @@ export function ContactForm({ kind = "contact", cta = "Send message" }: { kind?:
   if (status === "sent") {
     return (
       <div role="status" className="flex flex-col items-center rounded-3xl border border-border bg-card p-10 text-center shadow-soft">
-        <Icon3D name="envelope" size={72} />
         <p className="font-display mt-4 text-2xl font-semibold">Message received</p>
         <p className="measure-narrow mt-2 text-muted-foreground">
           Thanks, {values.name.split(" ")[0]}. We reply within one business day.
@@ -48,7 +46,7 @@ export function ContactForm({ kind = "contact", cta = "Send message" }: { kind?:
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate data-no-leaves className="relative space-y-5 rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="relative space-y-5 rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8">
       <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
         <label>
           Website
@@ -85,7 +83,7 @@ export function ContactForm({ kind = "contact", cta = "Send message" }: { kind?:
             Sending
           </>
         ) : (
-          <span className="arrow-link">{cta}</span>
+          <span>{cta}</span>
         )}
       </Button>
     </form>

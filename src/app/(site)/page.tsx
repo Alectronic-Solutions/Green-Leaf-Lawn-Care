@@ -1,253 +1,119 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { HeroVideo } from "@/components/site/hero-video";
-import { Icon3D } from "@/components/site/icon-3d";
-import { GoogleGIcon } from "@/components/site/google-icon";
-import { WhyGreenLeaf } from "@/components/site/why-green-leaf";
-import { HowItWorks } from "@/components/site/how-it-works";
+import { LotPrice } from "@/components/site/lot-price";
+import { YearChart } from "@/components/site/year-chart";
 import { BeforeAfterSlider } from "@/components/site/before-after-slider";
-import { QuoteForm } from "@/components/site/quote-form";
 import { Faq } from "@/components/site/faq";
 import { GameSection } from "@/components/game/game-section";
 import { JsonLd } from "@/components/site/json-ld";
-import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
-import { CtaBand, IconList, SectionHeading, Stars } from "@/components/site/page-parts";
-import { CityCard, ReviewCard, ServiceCard } from "@/components/site/cards";
-import { assetPath } from "@/lib/asset-path";
+import { CtaBand, SectionHeading } from "@/components/site/page-parts";
 import { buildMetadata, faqLd } from "@/lib/seo";
 import { site, phoneHref } from "@/config/site";
-import { services } from "@/content/services";
 import { cities } from "@/content/cities";
-import { reviews } from "@/content/reviews";
+import { steps } from "@/content/company";
 import { faqs } from "@/content/faqs";
 
 export const metadata = buildMetadata({ path: "/" });
 
-const featuredFaqs = faqs.filter((f) => f.featured);
+const featuredFaqs = faqs.filter((f) => f.featured).slice(0, 5);
+const textLink = "font-semibold text-primary underline underline-offset-4 hover:text-forest-800";
 
 export default function Home() {
   return (
     <>
       <JsonLd data={faqLd(featuredFaqs)} />
 
-      {/* ===== HERO ===== */}
-      <section className="relative isolate flex min-h-[40rem] flex-col overflow-hidden bg-ink lg:min-h-[max(44rem,100svh)]">
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src="/images/hero-video-poster.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-          <HeroVideo
-            src={assetPath("/videos/hero-mowing.mp4")}
-            mobileSrc={assetPath("/videos/hero-mowing-mobile.mp4")}
-          />
-          <div className="absolute inset-0 bg-linear-to-r from-forest-950/85 via-forest-950/55 to-forest-950/10" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-forest-950/70 to-transparent" />
-        </div>
+      <LotPrice />
 
-        <div className="on-dark mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-16 pt-32 sm:px-6 lg:px-8 lg:pt-36">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-2.5 text-sm font-medium text-cream/85">
-              <span className="pulse-dot" aria-hidden />
-              Booking new lawns this week in {site.address.city}
-            </p>
-            <h1 className="font-display mt-5 max-w-[15ch] text-[2.75rem] font-semibold leading-[1.02] text-cream sm:text-6xl lg:text-7xl">
-              Lawn care in {site.address.city}, <span className="text-wheat-400">done right</span> the first time.
-            </h1>
-            <p className="measure-narrow mt-6 text-lg leading-relaxed text-cream/85">
-              Weekly mowing, fertilization, aeration, and seasonal cleanup across {site.region}. Upfront pricing and the
-              same crew every visit.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button asChild variant="cta" size="lg">
-                <Link href="/quote" className="arrow-link">
-                  See my price in 60 seconds
-                </Link>
-              </Button>
-              <Button asChild variant="glass" size="lg">
-                <a href={phoneHref} className="group">
-                  <Icon3D name="phone" size={22} float />
-                  <span className="nowrap">{site.phone.display}</span>
-                </a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== TRUST STRIP ===== */}
-      <section aria-label="Why homeowners choose us" className="border-b border-border bg-card">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-6 px-4 py-8 sm:px-6 lg:grid-cols-4 lg:px-8">
-          {[
-            { icon: "shield" as const, label: "Insured crews", sub: "Proof sent before we start" },
-            { icon: "calendar" as const, label: "Same crew, same day", sub: "Every week, all season" },
-            { icon: "paw" as const, label: "Pet and family safe", sub: "Re-entry times texted to you" },
-            { icon: "handshake" as const, label: "No contracts", sub: "Pause or cancel anytime" },
-          ].map((t) => (
-            <div key={t.label} className="group flex items-center gap-3.5">
-              <Icon3D name={t.icon} size={44} float />
-              <div>
-                <p className="text-sm font-semibold leading-tight sm:text-[15px]">{t.label}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">{t.sub}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ===== SERVICES ===== */}
-      <section className="py-20 lg:py-28">
+      <section className="bg-card py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading
-              eyebrow="Services"
-              title="Everything your lawn needs, all year"
-              lead="Minnesota turf changes with the seasons, and so does our calendar. Pick one service or hand us the whole year."
-            />
-            <Reveal className="shrink-0">
-              <Link href="/services" className="arrow-link text-sm font-semibold text-primary">
-                See the seasonal calendar
-              </Link>
-            </Reveal>
+          <SectionHeading
+            title="A Minnesota lawn, month by month"
+            lead="Six services, each at the time of year it actually works. Book one, or hand us the whole year."
+          />
+          <div className="mt-10">
+            <YearChart />
           </div>
-          <RevealGroup className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <RevealItem key={s.slug}>
-                <ServiceCard service={s} />
-              </RevealItem>
-            ))}
-          </RevealGroup>
         </div>
       </section>
 
-      <WhyGreenLeaf />
-      <HowItWorks />
-
-      {/* ===== TRANSFORMATION ===== */}
-      <section className="bg-card py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
-          <Reveal>
-            <BeforeAfterSlider
-              before="/images/transformation-before.webp"
-              after="/images/transformation-after.webp"
-              alt="A Maple Grove lawn transformation: thin, patchy turf before and thick, green turf six weeks into a care program"
-            />
-          </Reveal>
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+          <BeforeAfterSlider
+            before="/images/transformation-before.webp"
+            after="/images/transformation-after.webp"
+            alt="Thin, patchy turf on the left and the same lawn thick and green on the right"
+          />
           <div>
             <SectionHeading
-              eyebrow="Real results"
-              title={`A ${site.address.city} lawn, six weeks apart`}
-              lead="This lawn came to us thin, weedy, and recovering from a rough winter. Here is what we did."
+              title="Thin in April, thick by June"
+              lead="Drag across the photo. This is the plan we use on a lawn coming out of a rough winter: aerate and overseed with Kentucky bluegrass, feed it in five steps, and mow at 3.5 inches so the new grass shades out weeds."
             />
-            <Reveal delay={0.1}>
-              <IconList
-                className="mt-7 text-base"
-                items={[
-                  "Core aeration with a Kentucky bluegrass overseed",
-                  "A custom five-step feeding and weed program",
-                  "Weekly mowing at 3.5 inches through the summer",
-                  "No bare spots and no dandelions by mid-June",
-                ]}
-              />
-              <Button asChild className="mt-9" size="lg">
-                <Link href="/gallery" className="arrow-link">
-                  See more of our work
-                </Link>
-              </Button>
-            </Reveal>
+            <p className="mt-5 text-[15px] text-muted-foreground">Example images made for this concept site.</p>
+            <p className="mt-6">
+              <Link href="/gallery" className={textLink}>
+                See more of our work
+              </Link>
+            </p>
           </div>
         </div>
       </section>
 
       <GameSection />
 
-      {/* ===== QUOTE ===== */}
-      <section id="quote" className="scroll-mt-20 py-20 lg:py-28">
+      <section id="how-it-works" className="scroll-mt-20 bg-card py-16 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20 lg:px-8">
+          <SectionHeading title="After you pick a price" />
+          <ol className="space-y-7">
+            {steps.map((s, i) => (
+              <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-x-3">
+                <span aria-hidden className="font-display text-3xl font-semibold leading-none text-forest-700">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-xl font-semibold">{s.title}</h3>
+                  <p className="measure mt-1.5 leading-relaxed text-muted-foreground">{s.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            align="center"
-            eyebrow="Instant estimate"
-            title="See your price in under a minute"
-            lead="No waiting and no pressure. Tell us about your lawn and the price updates as you go."
+            title="Nine cities, nine kinds of soil"
+            lead={`We are based in ${site.address.city}. Pick your city to see what we watch for on lawns there.`}
           />
-          <Reveal className="mt-12">
-            <QuoteForm compact />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ===== REVIEWS ===== */}
-      <section className="bg-cream-deep py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading title="What a good season sounds like" lead="Sample reviews written for this demo. Green Leaf is fictional and these are not real customers." />
-            <Reveal className="shrink-0">
-              <Link href="/reviews" className="arrow-link text-sm font-semibold text-primary">
-                Read all sample reviews
-              </Link>
-            </Reveal>
-          </div>
-          <RevealGroup className="mt-12 grid gap-5 md:grid-cols-3">
-            {reviews.slice(0, 3).map((r) => (
-              <RevealItem key={r.name}>
-                <ReviewCard review={r} />
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
-
-      {/* ===== SERVICE AREAS ===== */}
-      <section className="py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:px-8">
-          <div>
-            <SectionHeading
-              eyebrow="Service areas"
-              title={`Serving ${site.region}`}
-              lead={`Based in ${site.address.city}, with crews in every city on this list. Just outside the lines? Call us, we may already be on your street.`}
-            />
-            <Reveal delay={0.1} className="mt-8">
-              <Button asChild variant="outline" size="lg">
-                <Link href="/service-areas" className="arrow-link">
-                  Explore service areas
-                </Link>
-              </Button>
-            </Reveal>
-          </div>
-          <RevealGroup className="grid gap-3 sm:grid-cols-2">
+          <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {cities.map((c) => (
-              <RevealItem key={c.slug}>
-                <CityCard city={c} />
-              </RevealItem>
+              <li key={c.slug} className="border-t border-border">
+                <Link href={`/service-areas/${c.slug}`} className="group block py-4">
+                  <span className="font-semibold underline-offset-4 group-hover:underline">{c.name}</span>
+                  <span className="mt-0.5 block text-[15px] text-muted-foreground">{c.lawnNote}</span>
+                </Link>
+              </li>
             ))}
-          </RevealGroup>
+          </ul>
         </div>
       </section>
 
-      {/* ===== FAQ ===== */}
-      <section className="bg-card py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-8">
+      <section className="bg-card py-16 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20 lg:px-8">
           <div>
-            <SectionHeading eyebrow="FAQ" title="Things people ask before they call" />
-            <Reveal delay={0.1} className="mt-8 flex items-center gap-4">
-              <Icon3D name="bulb" size={56} />
-              <p className="text-muted-foreground">
-                More questions?{" "}
-                <Link href="/faq" className="font-semibold text-primary underline-offset-4 hover:underline">
-                  Read the full FAQ
-                </Link>{" "}
-                or <a href={phoneHref} className="font-semibold text-primary underline-offset-4 hover:underline nowrap">call us</a>.
-              </p>
-            </Reveal>
+            <SectionHeading title="Things people ask before they call" />
+            <p className="mt-5 text-muted-foreground">
+              <Link href="/faq" className={textLink}>
+                Read every question
+              </Link>{" "}
+              or{" "}
+              <a href={phoneHref} className={`${textLink} nowrap`}>
+                call us
+              </a>
+              .
+            </p>
           </div>
-          <Reveal>
-            <Faq items={featuredFaqs} />
-          </Reveal>
+          <Faq items={featuredFaqs} />
         </div>
       </section>
 

@@ -2,49 +2,18 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Icon3D } from "@/components/site/icon-3d";
 import { services, unitLabel, getService } from "@/content/services";
 import { site, phoneHref } from "@/config/site";
 import { submitLead } from "@/lib/forms";
 import { track } from "@/lib/analytics";
-import { DURATION, EASE_SOFT } from "@/lib/motion";
+import { FREQUENCIES, LOT_TIERS, firstVisitPrice, isLotKey, nearestTier, tierIndex, visitPrice, type LotKey } from "@/lib/pricing";
 import { useClientValue } from "@/lib/use-client-value";
-
-// Ordered so the slider index maps straight to a tier. `sqft` is the
-// nominal size of the tier; typed square footage snaps to the nearest one.
-const LOT_TIERS = [
-  { key: "eighth", label: "1/8 acre", tick: "1/8", sqft: 5445, mult: 1.0 },
-  { key: "quarter", label: "1/4 acre", tick: "1/4", sqft: 10890, mult: 1.2 },
-  { key: "half", label: "1/2 acre", tick: "1/2", sqft: 21780, mult: 1.5 },
-  { key: "threeQuarter", label: "3/4 acre", tick: "3/4", sqft: 32670, mult: 1.85 },
-  { key: "acre", label: "1 acre+", tick: "1+", sqft: 43560, mult: 2.2 },
-] as const;
-
-type LotKey = (typeof LOT_TIERS)[number]["key"];
-
-const tierIndex = (key: LotKey) => Math.max(0, LOT_TIERS.findIndex((t) => t.key === key));
-
-function nearestTier(sqft: number): LotKey {
-  let best: (typeof LOT_TIERS)[number] = LOT_TIERS[0];
-  for (const tier of LOT_TIERS) {
-    if (Math.abs(tier.sqft - sqft) < Math.abs(best.sqft - sqft)) best = tier;
-  }
-  return best.key;
-}
-
-const FREQUENCIES: Record<string, { label: string; discount: number; visitsPerMonth: number }> = {
-  weekly: { label: "Weekly", discount: 0.1, visitsPerMonth: 4 },
-  biweekly: { label: "Every other week", discount: 0.05, visitsPerMonth: 2 },
-  monthly: { label: "Monthly", discount: 0, visitsPerMonth: 1 },
-  onetime: { label: "One time", discount: 0, visitsPerMonth: 1 },
-};
 
 const EMPTY_FORM = {
   name: "",
@@ -54,9 +23,9 @@ const EMPTY_FORM = {
   // Empty until the visitor picks one; until then the URL prefill or the
   // first service is used.
   service: "",
-  lotSize: "quarter" as LotKey,
+  lotSize: "" as LotKey | "",
   sqft: "",
-  frequency: "weekly",
+  frequency: "",
   promo: null as string | null,
   message: "",
 };
@@ -78,26 +47,30 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const urlService = params.get("service");
   const serviceSlug = form.service || (urlService && getService(urlService) ? urlService : services[0].slug);
+  const urlLot = params.get("lot");
+  const lotKey: LotKey = form.lotSize || (isLotKey(urlLot) ? urlLot : "quarter");
+  const urlFreq = params.get("freq") ?? "";
+  const frequency = form.frequency || (urlFreq in FREQUENCIES ? urlFreq : "weekly");
   const promo = form.promo ?? (params.get("promo") ?? "").toUpperCase().slice(0, 24);
 
   const promoValid = promo.trim().toUpperCase() === site.offers.gamePromo.code;
 
   const estimate = useMemo(() => {
     const service = getService(serviceSlug) ?? services[0];
-    const lot = LOT_TIERS[tierIndex(form.lotSize)];
-    const freq = FREQUENCIES[form.frequency];
+    const lot = LOT_TIERS[tierIndex(lotKey)];
+    const freq = FREQUENCIES[frequency];
     // Flat-rate jobs are priced once; frequency does not discount or repeat them.
     const isFlat = service.price.unit === "flat";
-    const isOneTime = form.frequency === "onetime" || isFlat;
+    const isOneTime = frequency === "onetime" || isFlat;
     const discount = isFlat ? 0 : freq.discount;
-    const perVisit = Math.round(service.price.from * lot.mult * (1 - discount));
+    const perVisit = visitPrice(service, lot, frequency);
     const total = isOneTime ? perVisit : perVisit * freq.visitsPerMonth;
     const firstPct = site.offers.firstVisitPct + (promoValid ? site.offers.gamePromo.pct : 0);
     return {
       perVisit,
       total,
       firstPct,
-      discountedFirst: Math.round(perVisit * (1 - firstPct / 100)),
+      discountedFirst: firstVisitPrice(perVisit, promoValid ? site.offers.gamePromo.pct : 0),
       discountPct: Math.round(discount * 100),
       name: service.name,
       unit: isFlat ? "" : unitLabel[service.price.unit],
@@ -106,7 +79,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
       lotLabel: lot.label,
       lotSqft: lot.sqft,
     };
-  }, [serviceSlug, form.lotSize, form.frequency, promoValid]);
+  }, [serviceSlug, lotKey, frequency, promoValid]);
 
   const update = (key: Exclude<keyof typeof EMPTY_FORM, "promo">, value: string) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -170,7 +143,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
     }
   };
 
-  const tier = tierIndex(form.lotSize);
+  const tier = tierIndex(lotKey);
   const field = (key: string) => ({
     "aria-invalid": !!errors[key] || undefined,
     "aria-describedby": errors[key] ? `q-${key}-error` : undefined,
@@ -184,10 +157,9 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
-      <form onSubmit={handleSubmit} noValidate data-no-leaves className="relative rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-9">
+      <form onSubmit={handleSubmit} noValidate className="relative rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-9">
         {!compact && (
           <div className="flex items-start gap-4">
-            <Icon3D name="memo" size={52} />
             <div>
               <h2 className="font-display text-2xl font-semibold">Tell us about your lawn</h2>
               <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">Your price updates as you go.</p>
@@ -242,7 +214,6 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
                 <SelectContent>
                   {services.map((s) => (
                     <SelectItem key={s.slug} value={s.slug}>
-                      <Icon3D name={s.icon} size={18} />
                       {s.name}
                     </SelectItem>
                   ))}
@@ -251,7 +222,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             </div>
             <div className="space-y-2">
               <Label id="q-frequency-label">How often</Label>
-              <Select value={form.frequency} onValueChange={(v) => update("frequency", v)}>
+              <Select value={frequency} onValueChange={(v) => update("frequency", v)}>
                 <SelectTrigger aria-labelledby="q-frequency-label" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
@@ -259,7 +230,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
                   {Object.entries(FREQUENCIES).map(([key, f]) => (
                     <SelectItem key={key} value={key}>
                       {f.label}
-                      {f.discount > 0 ? ` · save ${Math.round(f.discount * 100)}%` : ""}
+                      {f.discount > 0 ? `, save ${Math.round(f.discount * 100)}%` : ""}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -270,7 +241,6 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
           <div className="rounded-2xl border border-border bg-sage-50/70 p-5">
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
               <Label htmlFor="q-lot-size" className="flex items-center gap-2">
-                <Icon3D name="ruler" size={22} />
                 Lot size
               </Label>
               <p className="text-sm tabular-nums text-muted-foreground">
@@ -332,7 +302,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
               <Label htmlFor="q-promo">
                 Promo code <span className="font-normal text-muted-foreground">(optional)</span>
               </Label>
-              <Input id="q-promo" autoComplete="off" placeholder="STRIPES10" value={promo} onChange={(e) => setForm((f) => ({ ...f, promo: e.target.value.toUpperCase() }))} className="uppercase tracking-wider" />
+              <Input id="q-promo" autoComplete="off" placeholder="STRIPES10" value={promo} onChange={(e) => setForm((f) => ({ ...f, promo: e.target.value.toUpperCase() }))} className="uppercase" />
               {promo && (
                 <p className={promoValid ? "text-sm font-medium text-primary" : "text-sm text-muted-foreground"}>
                   {promoValid ? `Applied: extra ${site.offers.gamePromo.pct}% off your first visit.` : "We will check this code when we call."}
@@ -349,7 +319,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
               Sending your request
             </>
           ) : (
-            <span className="arrow-link">Send my free quote request</span>
+            <span>Send my free quote request</span>
           )}
         </Button>
         {submitError && (
@@ -358,7 +328,6 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
           </p>
         )}
         <p className="mt-4 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
-          <Icon3D name="lock" size={18} />
           We call once, within one business day. No spam, no obligation.
         </p>
       </form>
@@ -367,54 +336,47 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
       <div className="flex flex-col">
         <div className="grain on-dark relative flex h-full flex-col overflow-hidden rounded-3xl bg-ink p-6 text-ink-foreground shadow-lift sm:p-9">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/60">Your estimated price</p>
+            <p className="text-xs font-semibold text-cream/85">Your estimated price</p>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 px-3 py-1 text-xs font-medium text-cream/85">
               {estimate.frequency}
             </span>
           </div>
-
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={`${estimate.perVisit}-${estimate.total}-${estimate.name}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: DURATION.micro, ease: EASE_SOFT }}
+            <div
+              aria-live="polite"
               className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2"
             >
               <div>
                 <div className="flex items-baseline gap-1.5">
                   <span className="font-display text-6xl font-semibold tabular-nums">${estimate.perVisit}</span>
-                  <span className="text-sm text-cream/70 nowrap">{estimate.unit || "flat"}</span>
+                  <span className="text-sm text-cream/85 nowrap">{estimate.unit || "flat"}</span>
                 </div>
-                <p className="mt-1 text-sm text-cream/70">{estimate.name}</p>
+                <p className="mt-1 text-sm text-cream/85">{estimate.name}</p>
               </div>
               {!estimate.isOneTime && (
                 <div className="text-right">
                   <p className="text-2xl font-semibold tabular-nums">~${fmt(estimate.total)}</p>
-                  <p className="text-xs text-cream/60">per month</p>
+                  <p className="text-xs text-cream/85">per month</p>
                 </div>
               )}
-            </motion.div>
-          </AnimatePresence>
+            </div>
 
           <dl className="mt-7 space-y-3 border-t border-cream/10 pt-6 text-sm">
             <div className="flex items-center justify-between gap-4">
-              <dt className="text-cream/60">Lot size</dt>
+              <dt className="text-cream/85">Lot size</dt>
               <dd className="text-right font-medium tabular-nums">{estimate.lotLabel}</dd>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <dt className="text-cream/60">Frequency savings</dt>
+              <dt className="text-cream/85">Frequency savings</dt>
               <dd className="font-medium tabular-nums">{estimate.discountPct > 0 ? `${estimate.discountPct}% off` : "None"}</dd>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <dt className="text-cream/60">First visit</dt>
+              <dt className="text-cream/85">First visit</dt>
               <dd className="text-right font-semibold tabular-nums text-moss-300">
                 ${estimate.discountedFirst} <span className="font-medium">({estimate.firstPct}% off)</span>
               </dd>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <dt className="text-cream/60">On-site confirmation</dt>
+              <dt className="text-cream/85">On-site confirmation</dt>
               <dd className="font-medium">Included</dd>
             </div>
           </dl>
@@ -422,7 +384,6 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
           <div className="mt-6">
             {introLocked ? (
               <div role="status" className="flex items-center justify-center gap-2 rounded-full border border-moss-300/40 bg-moss-300/10 px-4 py-3 text-sm font-semibold text-moss-300">
-                <Icon3D name="sparkles" size={20} />
                 Intro rate locked. Finish the form to claim it.
               </div>
             ) : (
@@ -437,7 +398,6 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
                   nameRef.current?.focus();
                 }}
               >
-                <Icon3D name="lock" size={20} />
                 Lock in ${estimate.discountedFirst} first visit
               </Button>
             )}
@@ -445,23 +405,21 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
           <ul className="mt-6 space-y-3 border-t border-cream/10 pt-6 text-sm">
             {[
-              { icon: "handshake" as const, text: "Free, no-obligation estimate" },
-              { icon: "calendar" as const, text: "Same crew, same day each week" },
-              { icon: "shield" as const, text: "Licensed and insured in Minnesota" },
+              { text: "Free, no-obligation estimate" },
+              { text: "Same crew, same day each week" },
+              { text: "Price confirmed on site before the first visit" },
             ].map((item) => (
               <li key={item.text} className="flex items-center gap-3">
-                <Icon3D name={item.icon} size={24} />
                 <span className="text-cream/90">{item.text}</span>
               </li>
             ))}
           </ul>
 
           <div className="mt-auto pt-6">
-            <p className="text-sm leading-relaxed text-cream/55">A typical price for your area. We confirm the exact number on site.</p>
+            <p className="text-sm leading-relaxed text-cream/85">A typical price for your area. We confirm the exact number on site.</p>
             <a href={phoneHref} className="group mt-4 flex items-center justify-between gap-3 rounded-2xl bg-cream/8 px-4 py-3.5 text-sm transition-colors hover:bg-cream/12">
-              <span className="text-cream/70">Prefer to talk?</span>
+              <span className="text-cream/85">Prefer to talk?</span>
               <span className="flex items-center gap-2 font-semibold text-cream nowrap">
-                <Icon3D name="phone" size={20} float />
                 {site.phone.display}
               </span>
             </a>

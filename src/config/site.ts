@@ -73,10 +73,6 @@ export const site = {
     gamePromo: { code: "STRIPES10", pct: 10 },
   },
 
-  effects: {
-    leafTrail: true,
-  },
-
   builtBy: { name: "Alectronic Solutions", url: "https://alectronicsolutions.com" },
 } as const;
 

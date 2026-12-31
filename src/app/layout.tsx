@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Geist, Fraunces } from "next/font/google";
 import "./globals.css";
 import { site } from "@/config/site";
+import { DemoChat } from "@/components/site/DemoChat";
 import DemoNotice from "./DemoNotice";
 
 const geistSans = Geist({
@@ -48,6 +49,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${geistSans.variable} ${fraunces.variable} font-sans antialiased`}>
         {children}
         <DemoNotice />
+        <DemoChat
+          site="green-leaf"
+          name="Green Leaf"
+          note="AI assistant for a fictional lawn company. It can make mistakes, and it cannot book a visit."
+          greeting="Hi! Tell me your lot size or what your lawn looks like, and I'll give you a price or a next step."
+          starters={["What does a 1/2 acre cost to mow?", "My lawn is patchy. What now?", "When should I aerate?"]}
+          base={site.basePath}
+          pages={{
+            "/quote": "the quote form",
+            "/services": "the Services page",
+            "/service-areas": "the Service Areas page",
+            "/faq": "the FAQ",
+            "/contact": "the Contact page",
+          }}
+          theme={{
+            "--chat-main": "#26492f",
+            "--chat-on-main": "#fdfbf4",
+            "--chat-paper": "#fdfcf7",
+            "--chat-card": "#e6eedd",
+            "--chat-ink": "#14261b",
+            "--chat-line": "rgb(20 38 27 / 0.25)",
+            "--chat-radius": "16px",
+            "--chat-font": "var(--font-geist-sans), system-ui, sans-serif",
+            "--chat-head-font": "var(--font-fraunces), Georgia, serif",
+            "--chat-lift": "3.6rem",
+          }}
+        />
         {ga4Id && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} strategy="afterInteractive" />

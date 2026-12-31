@@ -133,10 +133,10 @@ export function BeforeAfterSlider({ before, after, alt, className }: Props) {
       </div>
 
       {/* Labels */}
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-forest-950/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cream backdrop-blur-sm">
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-forest-950/60 px-3 py-1 text-xs font-semibold text-cream backdrop-blur-sm">
         Before
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-forest-950/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cream backdrop-blur-sm">
+      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-forest-950/60 px-3 py-1 text-xs font-semibold text-cream backdrop-blur-sm">
         After
       </span>
 

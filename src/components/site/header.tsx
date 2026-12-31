@@ -7,7 +7,6 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "@/components/site/logo-mark";
-import { Icon3D } from "@/components/site/icon-3d";
 import { mainNav } from "@/config/nav";
 import { site, phoneHref } from "@/config/site";
 import { services, formatFrom } from "@/content/services";
@@ -40,7 +39,6 @@ function ServicesMenu({ overHero, active }: { overHero: boolean; active: boolean
               href={`/services/${s.slug}`}
               className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-sage-50"
             >
-              <Icon3D name={s.icon} size={36} float />
               <span className="min-w-0">
                 <span className="block text-sm font-semibold">{s.name}</span>
                 <span className="block text-xs text-muted-foreground">From {formatFrom(s)}</span>
@@ -49,7 +47,7 @@ function ServicesMenu({ overHero, active }: { overHero: boolean; active: boolean
           ))}
           <Link
             href="/services"
-            className="arrow-link col-span-2 mt-1 justify-center rounded-xl bg-sage-50 px-3 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-sage-100"
+            className="col-span-2 mt-1 justify-center rounded-xl bg-sage-50 px-3 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-sage-100"
           >
             See the seasonal service calendar
           </Link>
@@ -92,7 +90,7 @@ export function SiteHeader() {
           <LogoMark className="h-9 w-9" />
           <span className="flex flex-col leading-none">
             <span className="text-[15px] font-bold tracking-tight">{site.shortName}</span>
-            <span className={cn("text-[10px] font-semibold uppercase tracking-[0.2em]", overHero ? "text-cream/80" : "text-primary")}>
+            <span className={cn("text-xs font-semibold", overHero ? "text-cream/80" : "text-primary")}>
               Lawn Care
             </span>
           </span>
@@ -121,7 +119,6 @@ export function SiteHeader() {
             onClick={() => track("call_click", { location: "header" })}
             className="group flex items-center gap-2 text-sm font-semibold nowrap"
           >
-            <Icon3D name="phone" size={22} float />
             {site.phone.display}
           </a>
           <Button asChild variant="cta" size="sm">
@@ -168,7 +165,6 @@ export function SiteHeader() {
                     aria-current={pathname === link.href ? "page" : undefined}
                     className="group flex items-center gap-3.5 rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-sage-100 aria-[current=page]:bg-sage-100"
                   >
-                    <Icon3D name={link.icon} size={28} float />
                     {link.label}
                   </Link>
                 ))}
@@ -179,7 +175,6 @@ export function SiteHeader() {
                 </Button>
                 <Button asChild variant="outline" size="lg" className="w-full">
                   <a href={phoneHref} onClick={() => track("call_click", { location: "menu" })}>
-                    <Icon3D name="phone" size={20} />
                     Call {site.phone.display}
                   </a>
                 </Button>

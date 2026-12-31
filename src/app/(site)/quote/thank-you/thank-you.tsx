@@ -2,13 +2,10 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Icon3D } from "@/components/site/icon-3d";
 import { readLastLeadRaw } from "@/lib/forms";
 import { useClientValue } from "@/lib/use-client-value";
 import { site, phoneHref } from "@/config/site";
-import { DURATION, EASE_SOFT } from "@/lib/motion";
 
 export function ThankYou() {
   const raw = useClientValue(readLastLeadRaw, null);
@@ -25,14 +22,6 @@ export function ThankYou() {
     <section className="relative overflow-hidden bg-linear-to-b from-sage-50 to-cream px-4 pb-24 pt-32 sm:px-6 lg:pt-40">
       <div aria-hidden className="stripes absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div className="relative mx-auto max-w-2xl text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.6, rotate: -12 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: DURATION.reveal, ease: EASE_SOFT }}
-          className="inline-block"
-        >
-          <Icon3D name="party" size={112} />
-        </motion.div>
         <h1 className="font-display mt-6 text-4xl font-semibold leading-tight sm:text-5xl">
           {first ? `Thanks, ${first}. We got it.` : "Thanks. We got your request."}
         </h1>
@@ -51,33 +40,25 @@ export function ThankYou() {
 
         <ol className="mt-12 grid gap-4 text-left sm:grid-cols-3">
           {[
-            { icon: "phone" as const, title: "We call you", desc: "Within one business day, at the number you gave us." },
-            { icon: "handshake" as const, title: "Quick site visit", desc: "A crew lead confirms the price. Takes ten minutes." },
-            { icon: "tractor" as const, title: "Service starts", desc: "Same crew, same day, every week after that." },
-          ].map((s, i) => (
-            <motion.li
-              key={s.title}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + i * 0.1, duration: DURATION.reveal, ease: EASE_SOFT }}
-              className="rounded-3xl border border-border bg-card p-6 shadow-soft"
-            >
-              <Icon3D name={s.icon} size={44} />
-              <p className="mt-3 font-semibold">{s.title}</p>
+            { title: "We call you", desc: "Within one business day, at the number you gave us." },
+            { title: "Quick site visit", desc: "A crew lead confirms the price. Takes ten minutes." },
+            { title: "Service starts", desc: "Same crew, same day, every week after that." },
+          ].map((s) => (
+            <li key={s.title} className="border-t-2 border-forest-700 pt-4">
+              <p className="font-semibold">{s.title}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-            </motion.li>
+            </li>
           ))}
         </ol>
 
         <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button asChild variant="cta" size="lg">
             <a href={phoneHref} className="group">
-              <Icon3D name="phone" size={20} float />
               Call now: <span className="nowrap">{site.phone.display}</span>
             </a>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <Link href="/blog" className="arrow-link">
+            <Link href="/blog">
               Read lawn care tips
             </Link>
           </Button>

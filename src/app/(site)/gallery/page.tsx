@@ -4,7 +4,6 @@ import { buildMetadata } from "@/lib/seo";
 import { CtaBand, PageHero } from "@/components/site/page-parts";
 import { BeforeAfterSlider } from "@/components/site/before-after-slider";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
-import { Icon3D } from "@/components/site/icon-3d";
 import { gallery } from "@/content/company";
 import { getCity } from "@/content/cities";
 import { getService } from "@/content/services";
@@ -20,7 +19,6 @@ function Tags({ city, services }: { city: string; services: string[] }) {
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
       <Link href={`/service-areas/${city}`} className="flex items-center gap-1.5 rounded-full bg-sage-100 px-3 py-1 text-forest-800 transition-colors hover:bg-sage-200">
-        <Icon3D name="pin" size={14} />
         {getCity(city)?.name}
       </Link>
       {services.map((s) => (
@@ -38,10 +36,8 @@ export default function GalleryPage() {
     <>
       <PageHero
         crumbs={[{ name: "Our Work", path: "/gallery" }]}
-        eyebrow="Our work"
         title="Lawns we take care of"
         lead="Real properties on our routes. Drag the slider to compare before and after."
-        icon="camera"
       />
 
       <section className="py-16 lg:py-24">

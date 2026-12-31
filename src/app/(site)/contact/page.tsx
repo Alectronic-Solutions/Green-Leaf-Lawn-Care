@@ -2,7 +2,6 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/site/page-parts";
 import { ContactForm } from "@/components/site/contact-form";
-import { Icon3D } from "@/components/site/icon-3d";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { site, phoneHref, smsHref, mailHref, addressLine } from "@/config/site";
 
@@ -18,10 +17,8 @@ export default function ContactPage() {
     <>
       <PageHero
         crumbs={[{ name: "Contact", path: "/contact" }]}
-        eyebrow="Contact"
         title="Talk to a real person"
         lead="Call, text, or send a note. Our office answers during business hours and replies to messages within one business day."
-        icon="chat"
       />
 
       <section className="py-20 lg:py-24">
@@ -40,9 +37,8 @@ export default function ContactPage() {
                     {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="group lift flex h-full items-center gap-4 rounded-3xl border border-border bg-card p-5 shadow-soft hover:border-primary/30"
                   >
-                    <Icon3D name={c.icon} size={44} float />
                     <span className="min-w-0">
-                      <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</span>
+                      <span className="block text-xs font-semibold text-muted-foreground">{c.label}</span>
                       <span className="block break-words font-semibold">{c.value}</span>
                     </span>
                   </a>
@@ -52,7 +48,6 @@ export default function ContactPage() {
 
             <Reveal className="mt-6 rounded-3xl border border-border bg-card p-6 shadow-soft">
               <div className="flex items-center gap-3">
-                <Icon3D name="clock" size={36} />
                 <h2 className="font-semibold">Office hours</h2>
               </div>
               <dl className="mt-4 divide-y divide-border text-[15px]">

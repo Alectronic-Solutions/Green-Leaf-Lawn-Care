@@ -18,10 +18,8 @@ export default function FaqPage() {
       <JsonLd data={faqLd(faqs)} />
       <PageHero
         crumbs={[{ name: "FAQ", path: "/faq" }]}
-        eyebrow="FAQ"
         title="Straight answers before you call"
         lead="The questions homeowners ask us most, answered the same way we would on the phone."
-        icon="chat"
       />
       <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-4xl space-y-14 px-4 sm:px-6 lg:px-8">

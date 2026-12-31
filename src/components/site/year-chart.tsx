@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { formatFrom, getService } from "@/content/services";
+import { cn } from "@/lib/utils";
+
+// The lawn year as a planting-chart: which months each service runs, with its
+// starting price. Months are 0 to 11.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const ROWS: { slug: string; runs: number[]; when: string; tone: string }[] = [
+  { slug: "spring-cleanup", runs: [2, 3], when: "March and April", tone: "bg-moss-300" },
+  { slug: "lawn-mowing", runs: [3, 4, 5, 6, 7, 8, 9], when: "Late April through October", tone: "bg-forest-500" },
+  { slug: "fertilization", runs: [3, 4, 5, 6, 7, 8, 9, 10], when: "April through November, five visits", tone: "bg-forest-700" },
+  { slug: "aeration-overseeding", runs: [3, 4, 8, 9], when: "Spring, or best in September and October", tone: "bg-wheat-500" },
+  { slug: "leaf-removal", runs: [9, 10], when: "October and November", tone: "bg-ember" },
+  { slug: "snow-removal", runs: [0, 1, 2, 10, 11], when: "November through March", tone: "bg-[oklch(0.66_0.06_230)]" },
+];
+
+export function YearChart() {
+  return (
+    <div>
+      <div aria-hidden className="mb-2 hidden grid-cols-[17rem_1fr] gap-8 md:grid">
+        <span />
+        <div className="grid grid-cols-12 text-center text-sm text-muted-foreground">
+          {MONTHS.map((m) => (
+            <span key={m}>{m}</span>
+          ))}
+        </div>
+      </div>
+      <ul className="border-t border-border">
+        {ROWS.map((row) => {
+          const s = getService(row.slug);
+          if (!s) return null;
+          return (
+            <li key={row.slug} className="border-b border-border">
+              <Link
+                href={`/services/${s.slug}`}
+                className="group grid gap-x-8 gap-y-3 py-5 md:grid-cols-[17rem_1fr] md:items-center"
+              >
+                <span className="flex items-baseline justify-between gap-4 md:block">
+                  <span className="text-lg font-semibold underline-offset-4 group-hover:underline">{s.name}</span>
+                  <span className="shrink-0 text-[15px] text-muted-foreground md:mt-1 md:block">
+                    From {formatFrom(s)}
+                  </span>
+                </span>
+                <span>
+                  <span aria-hidden className="grid h-7 grid-cols-12 bg-sage-100">
+                    {MONTHS.map((m, i) => (
+                      <span key={m} className={cn("border-r border-card last:border-0", row.runs.includes(i) && row.tone)} />
+                    ))}
+                  </span>
+                  <span className="mt-2 block text-[15px] text-muted-foreground">{row.when}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

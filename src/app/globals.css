@@ -253,18 +253,6 @@
     white-space: nowrap;
   }
 
-  /* Eyebrow label above section headings. */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--forest-700);
-  }
-
   /* 3D icons: a soft contact shadow, no chip, and a gentle lift when the
      surrounding card is hovered. */
   .icon-3d {
@@ -292,27 +280,6 @@
   .lift:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-lift);
-  }
-
-  /* Arrow that slides on hover, drawn with CSS instead of an icon font. */
-  .arrow-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .arrow-link::after {
-    content: "";
-    width: 1em;
-    height: 1em;
-    flex-shrink: 0;
-    background: currentColor;
-    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat;
-    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat;
-    transition: transform var(--dur-ui) var(--ease-soft);
-  }
-  .arrow-link:hover::after,
-  .group:hover .arrow-link::after {
-    transform: translateX(4px);
   }
 
   /* Caret for accordions and selects: a rotated square corner. */
@@ -346,6 +313,26 @@
     opacity: 0.5;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* Freshly mown band: wide alternating passes, like the lot in the hero. */
+  .mown {
+    background: repeating-linear-gradient(90deg, var(--forest-800) 0 56px, color-mix(in oklch, var(--forest-800) 88%, white) 56px 112px);
+  }
+
+  .blade-list > li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+  .blade-list > li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.35em;
+    width: 0.55rem;
+    height: 0.95rem;
+    background: var(--forest-500);
+    clip-path: polygon(0 0, 45% 55%, 100% 5%, 62% 100%, 38% 100%);
   }
 
   /* Faint mowed-stripe texture used behind feature bands. */
@@ -514,51 +501,6 @@
   animation: spin-soft 900ms var(--ease-soft) infinite;
 }
 
-/* Live "we're open" pulse dot, on the site's easing. */
-@keyframes pulse-soft {
-  0%, 100% { transform: scale(1); opacity: 0.55; }
-  50% { transform: scale(2.2); opacity: 0; }
-}
-.pulse-dot {
-  position: relative;
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--moss-300);
-}
-.pulse-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: pulse-soft 2.4s var(--ease-soft) infinite;
-}
-
-/* Scroll-driven reveals (src/components/site/reveal.tsx). Elements rise
-   and fade in over the first part of their entry into the viewport. Items
-   inside a .reveal-group start a little later each, for a stagger. No
-   JavaScript, and nothing is hidden where scroll timelines are unsupported. */
-@keyframes reveal-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-rise linear both;
-      animation-timing-function: var(--ease-soft);
-      animation-timeline: view();
-      animation-range: entry calc(5% + var(--reveal-delay, 0%)) entry calc(75% + var(--reveal-delay, 0%));
-    }
-    .reveal-group > .reveal:nth-child(2) { --reveal-delay: 8%; }
-    .reveal-group > .reveal:nth-child(3) { --reveal-delay: 16%; }
-    .reveal-group > .reveal:nth-child(4) { --reveal-delay: 24%; }
-    .reveal-group > .reveal:nth-child(n + 5) { --reveal-delay: 30%; }
-  }
-}
-
 /* Page-to-page transition, driven by src/app/(site)/template.tsx. */
 @keyframes page-in {
   from { opacity: 0; transform: translateY(10px); }
@@ -566,4 +508,192 @@
 }
 .page-in {
   animation: page-in var(--dur-ui) var(--ease-soft) both;
+}
+
+/* ------------------------------------------------------------------
+   Homepage lot (src/components/site/lot-price.tsx). A lawn drawn to
+   scale and tilted in 3D. As the page scrolls, the camera swings
+   around and rises until you look straight down at the stripes. Only
+   transforms move, so it stays smooth on phones; with reduced motion
+   it stands still.
+   ------------------------------------------------------------------ */
+.lot-hero {
+  background: var(--forest-800);
+  overflow: hidden;
+  padding-top: 4.75rem;
+}
+.lot-grid {
+  max-width: 80rem;
+  margin-inline: auto;
+}
+.lot-head,
+.lot-controls {
+  position: relative;
+  z-index: 2;
+  padding-inline: 1rem;
+}
+.lot-controls {
+  background: var(--forest-950);
+  padding-block: 1.25rem 1.75rem;
+}
+.lot-view {
+  --s: 0.6;
+  position: relative;
+  height: 13.5rem;
+  perspective: 1100px;
+  perspective-origin: 50% 10%;
+}
+.lot-scene {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 640px;
+  height: 600px;
+  margin-left: -320px;
+  transform-origin: 50% 78%;
+  transform-style: preserve-3d;
+  transform: translateY(64px) scale3d(var(--s), var(--s), var(--s)) rotateX(56deg) rotateZ(-17deg);
+}
+.lot-plan {
+  position: absolute;
+  inset: 0;
+  width: 640px;
+  height: 600px;
+  overflow: visible;
+}
+.lot-pass {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 700ms var(--ease-soft);
+}
+.lot-fade { transition: opacity 400ms; }
+
+.lot-house,
+.lot-house > span,
+.lot-tree,
+.lot-tree > i,
+.lot-mower,
+.lot-mower > i {
+  position: absolute;
+  display: block;
+}
+.lot-house, .lot-tree, .lot-mower { transform-style: preserve-3d; }
+.lot-house { left: 252px; top: 392px; width: 104px; height: 92px; }
+.lot-house .wall { background: #efe6d3; }
+.lot-house .front { left: 0; top: 92px; width: 104px; height: 36px; transform-origin: 0 0; transform: rotateX(90deg); }
+.lot-house .front b { position: absolute; display: block; background: #37506a; width: 20px; height: 15px; top: 12px; left: 12px; box-shadow: 0 0 0 2px #fff; }
+.lot-house .front b:nth-child(2) { left: 45px; top: 0; width: 13px; height: 25px; background: var(--forest-700); }
+.lot-house .front b:nth-child(3) { left: 72px; }
+.lot-house .side { left: 104px; top: 0; width: 36px; height: 92px; background: #cfc4ad; transform-origin: 0 0; transform: rotateY(-90deg); }
+.lot-house .wall.west { left: 0; top: 0; width: 36px; height: 92px; background: #ddd2bc; transform-origin: 0 0; transform: rotateY(-90deg); }
+.lot-house .gable { left: 104px; top: 0; width: 32px; height: 92px; background: #cfc4ad; clip-path: polygon(0 0, 100% 50%, 0 100%); transform-origin: 0 0; transform: translateZ(36px) rotateY(-90deg); }
+.lot-house .gable.west { left: 0; background: #ddd2bc; }
+.lot-house .roof { left: -6px; width: 116px; height: 67px; background: repeating-linear-gradient(0deg, #6b4a3b 0 5px, #75523f 5px 10px); }
+.lot-house .fore { top: 32px; transform-origin: 50% 100%; transform: translate3d(0, 0, 31px) rotateX(-34.8deg); }
+.lot-house .back { top: -7px; transform-origin: 50% 0; transform: translate3d(0, 0, 31px) rotateX(34.8deg); filter: brightness(0.8); }
+.lot-house .garage { left: 104px; top: 78px; width: 34px; height: 24px; transform-origin: 0 0; transform: rotateX(90deg); }
+.lot-house .garage b { position: absolute; display: block; left: 4px; top: 0; width: 26px; height: 18px; background: repeating-linear-gradient(0deg, #fff 0 5px, #d8d2c4 5px 6px); }
+.lot-house .garage-side { left: 138px; top: 24px; width: 24px; height: 54px; background: #cfc4ad; transform-origin: 0 0; transform: rotateY(-90deg); }
+.lot-house .garage-roof { left: 104px; top: 21px; width: 40px; height: 60px; transform-origin: 0 0; transform: translateZ(33px) rotateY(13deg); }
+
+.lot-tree { width: 0; height: 0; }
+.lot-tree > i {
+  left: calc(var(--r) * -1);
+  top: calc(var(--r) * -1);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border-radius: 50%;
+  background: var(--forest-900);
+  transform: translateZ(14px) scale(0.86);
+}
+.lot-tree > i:nth-child(1) { background: oklch(0.2 0.04 155 / 0.35); transform: translate3d(7px, 5px, 1px); }
+.lot-tree > i:nth-child(3) { background: var(--forest-700); transform: translateZ(23px); }
+.lot-tree > i:nth-child(4) { background: oklch(0.49 0.1 146); transform: translateZ(33px) scale(0.82); }
+.lot-tree > i:nth-child(5) { background: var(--forest-500); transform: translateZ(42px) scale(0.5); }
+
+.lot-mower { left: 270px; top: 512px; width: 11px; height: 14px; }
+.lot-mower > i { inset: 0; background: #c33a22; border-radius: 3px; transform: translateZ(3px); }
+.lot-mower > i:nth-child(2) { inset: 4px 2px 2px; background: #1d2620; transform: translateZ(10px); }
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lot-scene {
+      animation: lot-orbit linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 85vh;
+    }
+    .lot-mower {
+      animation: lot-mow linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 85vh;
+    }
+  }
+}
+@keyframes lot-orbit {
+  to { transform: translate(var(--ex, 0px), 24px) scale3d(var(--s), var(--s), var(--s)) rotateX(18deg) rotateZ(14deg); }
+}
+@keyframes lot-mow {
+  to { transform: translateY(-185px); }
+}
+
+.lot-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: grab;
+}
+.lot-range::-webkit-slider-runnable-track {
+  height: 0.75rem;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, var(--stripe-light) 0 10px, var(--stripe-dark) 10px 20px);
+}
+.lot-range::-moz-range-track {
+  height: 0.75rem;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, var(--stripe-light) 0 10px, var(--stripe-dark) 10px 20px);
+}
+.lot-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2rem;
+  height: 2rem;
+  margin-top: -0.625rem;
+  border: 4px solid var(--cream);
+  border-radius: 50%;
+  background: var(--wheat-400);
+}
+.lot-range::-moz-range-thumb {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 4px solid var(--cream);
+  border-radius: 50%;
+  background: var(--wheat-400);
+}
+.lot-range:focus-visible {
+  outline: 3px solid var(--wheat-400);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (min-width: 640px) {
+  .lot-head, .lot-controls { padding-inline: 1.5rem; }
+  .lot-view { --s: 0.9; height: 24rem; }
+}
+@media (min-width: 1024px) {
+  .lot-hero { padding-top: 0; }
+  .lot-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 2rem;
+    min-height: min(50rem, 100svh);
+    padding: 8rem 2rem 3rem;
+  }
+  .lot-head, .lot-controls { grid-column: 1; padding-inline: 0; }
+  .lot-head { width: 34rem; }
+  .lot-controls { background: none; padding-block: 2rem 0; align-self: end; }
+  .lot-view { --s: 1.3; grid-column: 2; grid-row: 1 / 3; height: auto; margin-block: -8rem -3rem; }
+  .lot-scene { transform: translate(-20px, -10px) scale3d(var(--s), var(--s), var(--s)) rotateX(56deg) rotateZ(-17deg); }
 }

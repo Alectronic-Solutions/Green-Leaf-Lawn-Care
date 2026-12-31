@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { buildMetadata, articleLd } from "@/lib/seo";
 import { Breadcrumbs, CtaBand } from "@/components/site/page-parts";
 import { JsonLd } from "@/components/site/json-ld";
-import { Icon3D } from "@/components/site/icon-3d";
 import { Reveal } from "@/components/site/reveal";
 import { formatPostDate, getPost, getPosts } from "@/lib/blog";
 import { site } from "@/config/site";
@@ -40,11 +39,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 { name: post.title, path: `/blog/${post.slug}` },
               ]}
             />
-            <Icon3D name={post.icon} size={72} className="mt-8" />
             <h1 className="font-display mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">{post.title}</h1>
             <p className="measure mt-4 text-lg leading-relaxed text-muted-foreground">{post.description}</p>
             <p className="mt-5 text-sm text-muted-foreground">
-              <time dateTime={post.date}>{formatPostDate(post.date)}</time> · {post.readingMinutes} min read · By the {site.shortName} crew
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>, {post.readingMinutes} min read, By the {site.shortName} crew
             </p>
           </div>
         </header>
@@ -63,7 +61,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {more.map((p) => (
                 <Link key={p.slug} href={`/blog/${p.slug}`} className="group lift flex items-start gap-4 rounded-3xl border border-border bg-cream p-5 hover:border-primary/30">
-                  <Icon3D name={p.icon} size={44} float />
                   <span>
                     <span className="block font-semibold leading-snug">{p.title}</span>
                     <span className="mt-1 block text-sm text-muted-foreground">{p.readingMinutes} min read</span>

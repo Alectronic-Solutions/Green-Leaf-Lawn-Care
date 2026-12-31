@@ -19,13 +19,11 @@ export default function ServiceAreasPage() {
     <>
       <PageHero
         crumbs={[{ name: "Service Areas", path: "/service-areas" }]}
-        eyebrow="Service areas"
         title={`Lawn care across ${site.region}`}
         lead={`Our shop is in ${site.address.city}, and every city below is on a weekly route. Short drives mean crews spend their time on your lawn, not in traffic.`}
-        icon="map"
       >
         <Button asChild variant="cta" size="lg">
-          <Link href="/quote" className="arrow-link">
+          <Link href="/quote">
             Check my address
           </Link>
         </Button>
