@@ -19,24 +19,21 @@ export function ThankYou() {
   const first = lead?.name?.split(" ")[0];
 
   return (
-    <section className="relative overflow-hidden bg-linear-to-b from-sage-50 to-cream px-4 pb-24 pt-32 sm:px-6 lg:pt-40">
-      <div aria-hidden className="stripes absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+    <section className="fresh relative overflow-hidden px-4 pb-24 pt-32 sm:px-6 lg:pt-40">
       <div className="relative mx-auto max-w-2xl text-center">
         <h1 className="font-display mt-6 text-4xl font-extrabold leading-tight sm:text-5xl">
-          {first ? `Thanks, ${first}. We got it.` : "Thanks. We got your request."}
+          {site.demoMode
+            ? first ? `That is all it takes, ${first}.` : "That is all it takes."
+            : first ? `Thanks, ${first}. We got it.` : "Thanks. We got your request."}
         </h1>
         <p className="measure mx-auto mt-5 text-lg leading-relaxed text-muted-foreground">
           {lead?.estimate
             ? `Your ${lead.service_name?.toLowerCase() ?? "lawn care"} estimate is ${lead.estimate}. `
             : ""}
-          We will call within one business day to confirm the details and set your start date.
+          {site.demoMode
+            ? "This is a demo, so nothing was sent and nobody will call. On a working site, here is what would happen next."
+            : "We will call within one business day to confirm the details and set your start date."}
         </p>
-        {site.demoMode && (
-          <p className="mx-auto mt-4 max-w-md rounded-2xl bg-wheat-100 px-4 py-3 text-sm text-foreground/80">
-            This is a demo site by {site.builtBy.name}. Nothing was sent. Connect a form endpoint in the site config to
-            receive real leads.
-          </p>
-        )}
 
         <ol className="mt-12 grid gap-4 text-left sm:grid-cols-3">
           {[
