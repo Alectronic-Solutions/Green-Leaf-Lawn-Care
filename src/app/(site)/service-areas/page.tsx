@@ -19,6 +19,7 @@ export default function ServiceAreasPage() {
     <>
       <PageHero
         crumbs={[{ name: "Service Areas", path: "/service-areas" }]}
+        job="mow"
         title={`Lawn care across ${site.region}`}
         lead={`Our shop is in ${site.address.city}, and every city below is on a weekly route. Short drives mean crews spend their time on your lawn, not in traffic.`}
       >
@@ -35,7 +36,7 @@ export default function ServiceAreasPage() {
             <ServiceMap />
           </Reveal>
           <div>
-            <RevealGroup className="grid gap-3">
+            <RevealGroup className="grid gap-x-8 sm:grid-cols-2">
               {cities.map((c) => (
                 <RevealItem key={c.slug}>
                   <CityCard city={c} />

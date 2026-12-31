@@ -21,10 +21,9 @@ export default function QuotePage() {
         aside={
           <ol className="hidden space-y-4 lg:block">
             {steps.map((s, i) => (
-              <li key={s.title} className="flex items-center gap-4 rounded-2xl border border-border bg-card/80 p-4 shadow-soft backdrop-blur-sm">
+              <li key={s.title} className="border-t border-forest-700/40 pt-3">
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground">Step {i + 1}</p>
-                  <p className="font-semibold">{s.title}</p>
+                  <p className="text-lg font-semibold">{i + 1}. {s.title}</p>
                 </div>
               </li>
             ))}

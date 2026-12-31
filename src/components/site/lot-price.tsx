@@ -7,6 +7,7 @@ import { getService, services } from "@/content/services";
 import { FREQUENCIES, LOT_TIERS, firstVisitPrice, visitPrice } from "@/lib/pricing";
 import { site, phoneHref } from "@/config/site";
 import { track } from "@/lib/analytics";
+import { House, TREES } from "@/components/site/house";
 import { cn } from "@/lib/utils";
 
 // The homepage opening: a lot seen from above, drawn to scale. Every light and
@@ -81,31 +82,6 @@ function Plan({ index }: { index: number }) {
       ))}
       <path d="M262 404h150v76H262z" fill="var(--forest-950)" opacity="0.28" />
     </svg>
-  );
-}
-
-const TREES = [
-  [246, 366, 19],
-  [392, 384, 15],
-  [226, 508, 12],
-  [418, 498, 13],
-] as const;
-
-/** The house, folded up from flat pieces with CSS 3D transforms. */
-function House() {
-  return (
-    <div className="lot-house">
-      <span className="wall front"><b /><b /><b /></span>
-      <span className="wall side" />
-      <span className="wall west" />
-      <span className="gable east" />
-      <span className="gable west" />
-      <span className="roof back" />
-      <span className="roof fore" />
-      <span className="wall garage"><b /></span>
-      <span className="wall garage-side" />
-      <span className="roof garage-roof" />
-    </div>
   );
 }
 

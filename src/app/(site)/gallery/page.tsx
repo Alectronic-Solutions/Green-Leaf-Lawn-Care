@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { CtaBand, PageHero } from "@/components/site/page-parts";
 import { BeforeAfterSlider } from "@/components/site/before-after-slider";
@@ -11,22 +10,15 @@ import { site } from "@/config/site";
 
 export const metadata = buildMetadata({
   title: "Our Work",
-  description: `Before and after photos of lawns we care for in ${site.region}.`,
+  description: `Example before and after lawn photos for ${site.name}, a concept site.`,
   path: "/gallery",
 });
 
-function Tags({ city, services }: { city: string; services: string[] }) {
+function Where({ city, services }: { city: string; services: string[] }) {
   return (
-    <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
-      <Link href={`/service-areas/${city}`} className="flex items-center gap-1.5 rounded-full bg-sage-100 px-3 py-1 text-forest-800 transition-colors hover:bg-sage-200">
-        {getCity(city)?.name}
-      </Link>
-      {services.map((s) => (
-        <Link key={s} href={`/services/${s}`} className="rounded-full border border-border px-3 py-1 text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground">
-          {getService(s)?.name}
-        </Link>
-      ))}
-    </div>
+    <p className="mt-3 text-[15px] text-muted-foreground">
+      {getCity(city)?.name}. {services.map((s) => getService(s)?.name).join(", ")}.
+    </p>
   );
 }
 
@@ -36,8 +28,9 @@ export default function GalleryPage() {
     <>
       <PageHero
         crumbs={[{ name: "Our Work", path: "/gallery" }]}
-        title="Lawns we take care of"
-        lead="Real properties on our routes. Drag the slider to compare before and after."
+        job="feed"
+        title="What a season can do"
+        lead="Drag the slider to compare before and after. These are example photos made for this concept site, not real customers."
       />
 
       <section className="py-16 lg:py-24">
@@ -48,22 +41,22 @@ export default function GalleryPage() {
                 <BeforeAfterSlider before={featured.before} after={featured.after} alt={featured.alt} />
               </Reveal>
               <Reveal delay={0.1}>
-                <Tags city={featured.city} services={featured.services} />
+                <Where city={featured.city} services={featured.services} />
                 <h2 className="font-display mt-4 text-3xl font-semibold leading-tight sm:text-4xl">{featured.title}</h2>
                 <p className="measure mt-4 text-lg leading-relaxed text-muted-foreground">{featured.summary}</p>
               </Reveal>
             </div>
           )}
 
-          <RevealGroup className="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <RevealGroup className="mt-20 grid gap-x-10 gap-y-14 sm:grid-cols-2">
             {rest.map((g) => (
-              <RevealItem key={g.title} as="article" className="group lift overflow-hidden rounded-3xl border border-border bg-card shadow-soft">
+              <RevealItem key={g.title} as="article" className="sm:even:mt-20">
                 <div className="relative aspect-4/3 overflow-hidden">
-                  <Image src={g.after} alt={g.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-(--dur-reveal) group-hover:scale-[1.04]" />
+                  <Image src={g.after} alt={g.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
                 </div>
-                <div className="p-6">
-                  <Tags city={g.city} services={g.services} />
-                  <h2 className="mt-4 text-lg font-semibold">{g.title}</h2>
+                <div className="pt-1">
+                  <Where city={g.city} services={g.services} />
+                  <h2 className="mt-1 font-display text-2xl font-semibold">{g.title}</h2>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{g.summary}</p>
                 </div>
               </RevealItem>

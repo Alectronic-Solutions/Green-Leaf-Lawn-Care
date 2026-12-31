@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -6,7 +5,8 @@ import { JsonLd } from "@/components/site/json-ld";
 import { Faq } from "@/components/site/faq";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { CtaBand, IconList, PageHero, SectionHeading } from "@/components/site/page-parts";
-import { CityCard, ReviewCard, ServiceCard } from "@/components/site/cards";
+import { CityCard, ReviewCard, ServiceRows } from "@/components/site/cards";
+import { JOB_BY_SERVICE } from "@/components/site/yard-scene";
 import { buildMetadata, faqLd, serviceLd } from "@/lib/seo";
 import { services, getService, formatFrom, unitLabel } from "@/content/services";
 import { cities } from "@/content/cities";
@@ -49,18 +49,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         ]}
         title={service.name}
         lead={service.summary}
-        aside={
-          <div className="relative hidden aspect-4/3 overflow-hidden rounded-3xl shadow-lift lg:block">
-            <Image src={service.image} alt={service.imageAlt} fill priority sizes="40vw" className="object-cover" />
-          </div>
-        }
+        job={JOB_BY_SERVICE[service.slug]}
       >
         <Button asChild variant="cta" size="lg">
           <Link href={`/quote?service=${service.slug}`}>
             Price my lawn
           </Link>
         </Button>
-        <Button asChild variant="outline" size="lg">
+        <Button asChild variant="glass" size="lg">
           <a href={phoneHref} className="group">
             <span className="nowrap">{site.phone.display}</span>
           </a>
@@ -80,7 +76,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </p>
             ))}
           </Reveal>
-          <Reveal delay={0.1} className="rounded-3xl border border-border bg-card p-7 shadow-soft sm:p-9">
+          <Reveal delay={0.1} className="border-t-2 border-forest-700 pt-6">
             <div className="flex items-center gap-3">
               <h2 className="text-xl font-semibold">What is included</h2>
             </div>
@@ -93,9 +89,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="bg-cream-deep py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading title="What to expect" />
-          <RevealGroup as="ol" className="mt-12 grid gap-5 md:grid-cols-3">
+          <RevealGroup as="ol" className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {service.process.map((step, i) => (
-              <RevealItem as="li" key={step.title} className="rounded-3xl border border-border bg-card p-7 shadow-soft">
+              <RevealItem as="li" key={step.title} className="border-t-2 border-forest-700 pt-5">
                 <span className="font-display text-4xl font-semibold text-forest-500">{i + 1}</span>
                 <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{step.desc}</p>
@@ -145,7 +141,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <section className="bg-cream-deep py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading title="Sample reviews" lead="Written for this concept site. Not real customers." />
-            <RevealGroup className="mt-10 grid gap-5 md:grid-cols-2">
+            <RevealGroup className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
               {serviceReviews.map((r) => (
                 <RevealItem key={r.name}>
                   <ReviewCard review={r} />
@@ -170,7 +166,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="bg-card py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading title={`${service.name} near you`} />
-          <RevealGroup className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <RevealGroup className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {cities.map((c) => (
               <RevealItem key={c.slug}>
                 <CityCard city={c} />
@@ -179,13 +175,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </RevealGroup>
 
           <SectionHeading title="Related services" className="mt-24" />
-          <RevealGroup className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((s) => (
-              <RevealItem key={s.slug}>
-                <ServiceCard service={s} />
-              </RevealItem>
-            ))}
-          </RevealGroup>
+          <ServiceRows services={related} className="mt-8" />
         </div>
       </section>
 

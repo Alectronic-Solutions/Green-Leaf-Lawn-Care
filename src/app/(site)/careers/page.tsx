@@ -30,6 +30,7 @@ export default function CareersPage() {
     <>
       <PageHero
         crumbs={[{ name: "Careers", path: "/careers" }]}
+        job="leaves"
         title="Work outside with a crew that shows up"
         lead={`We are hiring for the season in ${site.address.city}. Steady routes, weekly pay, and people who do the job right.`}
       />
@@ -37,15 +38,15 @@ export default function CareersPage() {
       <section className="py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading title="Now hiring" />
-          <RevealGroup className="mt-10 grid gap-5 md:grid-cols-2">
+          <RevealGroup className="mt-10 border-b border-forest-700/40">
             {roles.map((r) => (
-              <RevealItem key={r.title} className="group lift flex gap-5 rounded-3xl border border-border bg-card p-7 shadow-soft">
-                <div>
-                  <h3 className="text-lg font-semibold">{r.title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {r.type}, <span className="font-semibold text-forest-800 nowrap">{r.pay}</span>
+              <RevealItem key={r.title} className="border-t border-forest-700/40 py-6">
+                <div className="grid gap-x-10 gap-y-2 md:grid-cols-[1.1fr_1fr_1.4fr]">
+                  <h3 className="font-display text-2xl font-semibold">{r.title}</h3>
+                  <p className="text-muted-foreground">
+                    {r.type}<span className="block font-semibold text-forest-800 nowrap">{r.pay}</span>
                   </p>
-                  <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{r.desc}</p>
+                  <p className="leading-relaxed text-muted-foreground">{r.desc}</p>
                 </div>
               </RevealItem>
             ))}

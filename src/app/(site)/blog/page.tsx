@@ -3,7 +3,7 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { CtaBand, PageHero } from "@/components/site/page-parts";
 import { RevealGroup, RevealItem } from "@/components/site/reveal";
-import { formatPostDate, getPosts } from "@/lib/blog";
+import { getPosts } from "@/lib/blog";
 import { site } from "@/config/site";
 
 export const metadata = buildMetadata({
@@ -18,23 +18,22 @@ export default function BlogPage() {
     <>
       <PageHero
         crumbs={[{ name: "Lawn Care Tips", path: "/blog" }]}
+        job="aerate"
         title="Advice from the crew"
         lead="What we have learned from mowing, feeding and seeding thousands of Minnesota lawns. No sales pitch, just what works here."
       />
       <section className="py-16 lg:py-24">
-        <RevealGroup className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
+        <RevealGroup className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {posts.map((p) => (
             <RevealItem key={p.slug} as="article">
-              <Link href={`/blog/${p.slug}`} className="group lift flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft hover:border-primary/30">
+              <Link href={`/blog/${p.slug}`} className="group grid items-center gap-x-12 gap-y-5 border-t-2 border-forest-700 py-8 md:grid-cols-[1fr_1.3fr]">
                 <div className="relative aspect-16/10 overflow-hidden">
-                  <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-(--dur-reveal) group-hover:scale-[1.04]" />
+                  <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
                 </div>
-                <div className="relative flex flex-1 flex-col p-6 pt-9">
-                  <p className="text-xs font-medium text-muted-foreground">
-                    <time dateTime={p.date}>{formatPostDate(p.date)}</time>, {p.readingMinutes} min read
-                  </p>
-                  <h2 className="mt-2 text-xl font-semibold leading-snug">{p.title}</h2>
-                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted-foreground">{p.description}</p>
+                <div className="flex flex-col">
+                  <p className="text-sm text-muted-foreground">{p.readingMinutes} minute read</p>
+                  <h2 className="mt-2 font-display text-3xl font-semibold leading-tight group-hover:underline underline-offset-4">{p.title}</h2>
+                  <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{p.description}</p>
                   <span className="mt-5 text-sm font-semibold text-primary">Read the guide</span>
                 </div>
               </Link>

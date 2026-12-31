@@ -23,7 +23,7 @@ export const site = {
     display: "(763) 555-0142",
     e164: "+17635550142",
   },
-  email: "hello@greenleaflawncare.com",
+  email: "hello@greenleaflawncare.example",
   address: {
     street: "1482 Oak Ridge Avenue",
     city: "Maple Grove",
@@ -40,12 +40,6 @@ export const site = {
   ],
   foundedYear: 2014,
   priceRange: "$$",
-
-  social: {
-    google: "https://g.page/r/greenleaflawncare-maplegrovemn",
-    facebook: "https://facebook.com/greenleaflawncare",
-    instagram: "https://instagram.com/greenleaflawncare",
-  },
 
   stats: {
     years: new Date().getFullYear() - 2014,

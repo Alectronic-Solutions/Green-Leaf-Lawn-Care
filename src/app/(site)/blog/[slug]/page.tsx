@@ -5,7 +5,7 @@ import { buildMetadata, articleLd } from "@/lib/seo";
 import { Breadcrumbs, CtaBand } from "@/components/site/page-parts";
 import { JsonLd } from "@/components/site/json-ld";
 import { Reveal } from "@/components/site/reveal";
-import { formatPostDate, getPost, getPosts } from "@/lib/blog";
+import { getPost, getPosts } from "@/lib/blog";
 import { site } from "@/config/site";
 
 export const dynamicParams = false;
@@ -31,7 +31,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <>
       <JsonLd data={articleLd(post)} />
       <article>
-        <header className="relative overflow-hidden border-b border-border/70 bg-linear-to-b from-sage-50 to-cream pb-12 pt-28 lg:pt-36">
+        <header className="relative overflow-hidden border-b border-border/70 bg-sage-50 pb-12 pt-28 lg:pt-36">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <Breadcrumbs
               items={[
@@ -42,12 +42,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <h1 className="font-display mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">{post.title}</h1>
             <p className="measure mt-4 text-lg leading-relaxed text-muted-foreground">{post.description}</p>
             <p className="mt-5 text-sm text-muted-foreground">
-              <time dateTime={post.date}>{formatPostDate(post.date)}</time>, {post.readingMinutes} min read, By the {site.shortName} crew
+              {post.readingMinutes} minute read by the {site.shortName} crew
             </p>
           </div>
         </header>
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <Reveal className="relative mb-10 aspect-16/9 overflow-hidden rounded-3xl shadow-lift">
+          <Reveal className="relative mb-10 aspect-16/9 overflow-hidden">
             <Image src={post.image} alt={post.imageAlt} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
           </Reveal>
           <div className="prose-site" dangerouslySetInnerHTML={{ __html: post.html }} />
@@ -60,10 +60,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <h2 className="font-display text-2xl font-semibold">Keep reading</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {more.map((p) => (
-                <Link key={p.slug} href={`/blog/${p.slug}`} className="group lift flex items-start gap-4 rounded-3xl border border-border bg-cream p-5 hover:border-primary/30">
+                <Link key={p.slug} href={`/blog/${p.slug}`} className="group border-t-2 border-forest-700 pt-4">
                   <span>
-                    <span className="block font-semibold leading-snug">{p.title}</span>
-                    <span className="mt-1 block text-sm text-muted-foreground">{p.readingMinutes} min read</span>
+                    <span className="block text-lg font-semibold leading-snug underline-offset-4 group-hover:underline">{p.title}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{p.readingMinutes} minute read</span>
                   </span>
                 </Link>
               ))}

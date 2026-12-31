@@ -697,3 +697,69 @@
   .lot-view { --s: 1.3; grid-column: 2; grid-row: 1 / 3; height: auto; margin-block: -8rem -3rem; }
   .lot-scene { transform: translate(-20px, -10px) scale3d(var(--s), var(--s), var(--s)) rotateX(56deg) rotateZ(-17deg); }
 }
+
+/* ------------------------------------------------------------------
+   The front yard on inner pages (src/components/site/yard-scene.tsx).
+   --p is how much of the job is done. It follows the scroll where the
+   browser supports scroll timelines and otherwise rests at 0.55.
+   ------------------------------------------------------------------ */
+.yard-hero { --muted-foreground: oklch(0.93 0.02 100); --foreground: var(--cream); }
+.yard-hero nav a:hover { color: var(--wheat-400); }
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0.55; }
+.yard {
+  --s: 0.62;
+  --rough: oklch(0.5 0.1 128);
+  --cut-a: var(--stripe-light);
+  --cut-b: var(--stripe-dark);
+  --leaf-1: #c65a1e; --leaf-2: #e0962c; --leaf-3: #a63d23; --leaf-4: #d9b13f;
+  position: relative;
+  height: 15rem;
+  perspective: 1100px;
+  perspective-origin: 50% 10%;
+}
+.yard-scene {
+  position: absolute; left: 50%; bottom: 0; width: 640px; height: 600px; margin-left: -320px;
+  transform-origin: 50% 62%; transform-style: preserve-3d;
+  transform: translateY(var(--drop, 70px)) scale3d(var(--s), var(--s), var(--s)) rotateX(calc(60deg - var(--p) * 14deg)) rotateZ(calc(-32deg + var(--p) * 22deg));
+}
+.yard-lawn { position: absolute; left: 130px; top: 172px; width: 380px; height: 356px; background: var(--rough); transform-style: preserve-3d; }
+.yard-edge { position: absolute; left: 130px; top: 528px; width: 380px; height: 34px; background: linear-gradient(var(--forest-500) 0 5px, var(--mulch) 5px, var(--soil)); transform-origin: 0 0; transform: rotateX(-90deg); }
+.yard-edge-side { left: 510px; top: 172px; width: 34px; height: 356px; background: linear-gradient(90deg, var(--forest-500) 0 5px, var(--soil) 5px); transform: rotateY(90deg); }
+.yard-row { position: absolute; top: 0; bottom: 0; background: var(--cut-a); transform-origin: 50% 100%; transform: scaleY(clamp(0, var(--p) * var(--rows) - var(--n), 1)); }
+.yard-row.odd { background: var(--cut-b); transform-origin: 50% 0; }
+.yard-drive, .yard-path { position: absolute; display: block; background: var(--concrete); }
+.yard-drive { left: 227px; top: 298px; width: 30px; height: 58px; }
+.yard-path { left: 164px; top: 312px; width: 11px; height: 44px; }
+.yard-feed { --rough: oklch(0.74 0.11 105); --cut-a: oklch(0.6 0.14 140); --cut-b: oklch(0.55 0.135 142); }
+.yard-spring { --rough: oklch(0.7 0.07 88); --leaf-1: #7a5a38; --leaf-2: #97764a; --leaf-3: #5f4630; --leaf-4: #a88a5c; }
+.yard-leaves .yard-row, .yard-aerate .yard-row { transform: none; }
+.yard-aerate { --cut-a: oklch(0.68 0.12 126); --cut-b: oklch(0.6 0.115 134); }
+.yard-plug { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #2c2117; transform-style: preserve-3d; opacity: clamp(0, var(--p) * 9 - var(--n), 1); }
+.yard-plug s { position: absolute; left: 13px; top: 3px; width: 9px; height: 17px; border-radius: 4px; background: linear-gradient(90deg, #8a6442, #5d412b); transform: translateZ(calc(3px + 60px * clamp(0, 1.6 - abs(var(--p) * 9 - var(--n) - 0.9), 1))) rotate(24deg); }
+.yard-leaf { position: absolute; width: 13px; height: 10px; border-radius: 80% 10% 80% 10%; background: var(--leaf);
+  --t: clamp(0, var(--p) * 1.9 - var(--late), 1);
+  transform: translate3d(calc(var(--dx) * var(--t)), calc(var(--dy) * var(--t)), calc(3px + var(--z) * var(--t) + 150px * var(--t) * (1 - var(--t)))) rotate(calc(var(--turn) + var(--t) * 400deg)); }
+.yard-snow { --rough: oklch(0.955 0.012 235); }
+.yard-snow .yard-drive:not(.yard-cover), .yard-snow .yard-path:not(.yard-cover) { background: #59646b; }
+.yard-snow .lot-house .roof { background: #f7fafc; }
+.yard-snow .lot-house .back { filter: brightness(0.92); }
+.yard-snow .lot-tree > i:nth-child(n + 4) { background: #f2f6f8; }
+.yard-snow .yard-edge { background: linear-gradient(#fff 0 10px, var(--mulch) 10px, var(--soil)); }
+.yard-snow .yard-edge-side { background: linear-gradient(90deg, #dfe8ee 0 10px, var(--soil) 10px); }
+.yard-cover { background: oklch(0.955 0.012 235); transform-origin: 50% 0; transform: scaleY(calc(1 - var(--p))); }
+.yard-bank { position: absolute; left: 392px; top: 478px; width: 26px; height: 50px; border-radius: 13px; background: radial-gradient(circle at 40% 30%, #fff, #cfdde6); transform: translateZ(calc(var(--p) * 14px)) scale(calc(0.3 + var(--p) * 0.7)); box-shadow: 0 0 0 5px #e6eef3; }
+.yard-bank.two { left: 322px; }
+.yard .yard-mower { left: 130px; top: 516px;
+  --i: round(down, min(var(--p) * var(--rows), var(--rows) - 0.01), 1);
+  --f: calc(var(--p) * var(--rows) - var(--i));
+  transform: translate(calc((var(--i) + 0.5) * var(--w) - 6px), calc(-344px * abs(mod(var(--i), 2) - var(--f)))) scale3d(1.5, 1.5, 1.5); animation: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .yard { animation: yard-job linear both; animation-timeline: scroll(root); animation-range: 0 46vh; }
+  }
+}
+@keyframes yard-job { from { --p: 0.2; } to { --p: 1; } }
+@media (min-width: 640px) { .yard { --s: 0.85; height: 22rem; } }
+@media (min-width: 1024px) {
+  .yard { --s: 1.02; --drop: -30px; height: auto; align-self: stretch; margin-block: -9rem -5rem; }
+}

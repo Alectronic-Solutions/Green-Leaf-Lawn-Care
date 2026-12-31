@@ -29,7 +29,7 @@ export function ReviewBrowser() {
           </button>
         ))}
       </div>
-      <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
         {shown.map((r) => (
           <ReviewCard key={r.name + r.date} review={r} />
         ))}

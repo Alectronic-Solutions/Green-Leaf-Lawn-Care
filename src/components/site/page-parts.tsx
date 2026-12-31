@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/site/json-ld";
 import { Reveal } from "@/components/site/reveal";
+import { YardScene, type YardJob } from "@/components/site/yard-scene";
 import { breadcrumbLd } from "@/lib/seo";
 import { site, phoneHref } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -42,18 +43,25 @@ export function PageHero({
   lead,
   children,
   aside,
+  job,
 }: {
   crumbs: Crumb[];
   title: React.ReactNode;
   lead?: React.ReactNode;
   children?: React.ReactNode;
   aside?: React.ReactNode;
+  /** Shows the yard with this job getting done as the page scrolls. */
+  job?: YardJob;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border/70 bg-linear-to-b from-sage-50 to-cream pt-28 pb-14 lg:pt-36 lg:pb-20">
-      <div aria-hidden className="stripes absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:px-8">
-        <div>
+    <section
+      className={cn(
+        "relative overflow-hidden pt-28 lg:pt-36",
+        job ? "yard-hero on-dark bg-forest-800 text-cream lg:pb-20" : "border-b border-border/70 bg-sage-50 pb-14 lg:pb-16"
+      )}
+    >
+      <div className={cn("relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:px-8", job ? "gap-2 lg:min-h-[26rem] lg:grid-cols-2" : "gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end")}>
+        <div className="relative z-2">
           <Breadcrumbs items={crumbs} />
           <h1 className={cn("font-display max-w-[20ch] text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl", "mt-8")}>
             {title}
@@ -61,6 +69,7 @@ export function PageHero({
           {lead && <p className="measure mt-5 text-lg leading-relaxed text-muted-foreground">{lead}</p>}
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
+        {job && <YardScene job={job} />}
         {aside}
       </div>
     </section>

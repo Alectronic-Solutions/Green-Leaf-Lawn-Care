@@ -83,7 +83,6 @@ export function localBusinessLd() {
         opens: h.opens,
         closes: h.closes,
       })),
-    sameAs: Object.values(site.social),
   };
 }
 
