@@ -6,7 +6,7 @@ import { Faq } from "@/components/site/faq";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { CtaBand, IconList, PageHero, SectionHeading } from "@/components/site/page-parts";
 import { CityCard, ReviewCard, ServiceRows } from "@/components/site/cards";
-import { JOB_BY_SERVICE } from "@/components/site/yard-scene";
+import { JOB_BY_SERVICE } from "@/components/site/yard-jobs";
 import { buildMetadata, faqLd, serviceLd } from "@/lib/seo";
 import { services, getService, formatFrom, unitLabel } from "@/content/services";
 import { cities } from "@/content/cities";
