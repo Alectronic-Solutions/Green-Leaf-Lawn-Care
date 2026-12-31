@@ -51,7 +51,7 @@ export function GameSection() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div>
-            <h2 className="font-display max-w-[18ch] text-3xl font-semibold leading-[1.1] sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="font-display max-w-[18ch] text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-[2.75rem]">
               Think you can stripe a lawn?
             </h2>
             <p className="measure mt-4 text-lg leading-relaxed text-muted-foreground">

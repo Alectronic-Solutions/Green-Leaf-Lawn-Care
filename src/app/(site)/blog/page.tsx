@@ -32,7 +32,7 @@ export default function BlogPage() {
                 </div>
                 <div className="flex flex-col">
                   <p className="text-sm text-muted-foreground">{p.readingMinutes} minute read</p>
-                  <h2 className="mt-2 font-display text-3xl font-semibold leading-tight group-hover:underline underline-offset-4">{p.title}</h2>
+                  <h2 className="mt-2 font-display text-3xl font-extrabold leading-tight group-hover:underline underline-offset-4">{p.title}</h2>
                   <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{p.description}</p>
                   <span className="mt-5 text-sm font-semibold text-primary">Read the guide</span>
                 </div>

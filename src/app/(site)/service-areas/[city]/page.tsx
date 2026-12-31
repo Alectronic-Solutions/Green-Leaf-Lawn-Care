@@ -79,7 +79,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       <section className="py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8">
           <Reveal>
-            <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">Lawns in {city.name}</h2>
+            <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">Lawns in {city.name}</h2>
             <div className="mt-5 space-y-5 text-lg leading-relaxed text-muted-foreground">
               {city.local.map((p) => (
                 <p key={p} className="measure">

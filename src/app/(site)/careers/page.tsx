@@ -42,7 +42,7 @@ export default function CareersPage() {
             {roles.map((r) => (
               <RevealItem key={r.title} className="border-t border-forest-700/40 py-6">
                 <div className="grid gap-x-10 gap-y-2 md:grid-cols-[1.1fr_1fr_1.4fr]">
-                  <h3 className="font-display text-2xl font-semibold">{r.title}</h3>
+                  <h3 className="font-display text-2xl font-extrabold">{r.title}</h3>
                   <p className="text-muted-foreground">
                     {r.type}<span className="block font-semibold text-forest-800 nowrap">{r.pay}</span>
                   </p>
@@ -73,7 +73,7 @@ export default function CareersPage() {
             </Reveal>
           </div>
           <Reveal>
-            <h2 className="font-display text-3xl font-semibold">Apply in two minutes</h2>
+            <h2 className="font-display text-3xl font-extrabold">Apply in two minutes</h2>
             <p className="mt-2 text-muted-foreground">No resume needed. Tell us a little about yourself and we will call you.</p>
             <div className="mt-6">
               <ContactForm kind="careers" cta="Send my application" />

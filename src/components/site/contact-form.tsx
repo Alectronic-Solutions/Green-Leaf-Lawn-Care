@@ -36,7 +36,7 @@ export function ContactForm({ kind = "contact", cta = "Send message" }: { kind?:
   if (status === "sent") {
     return (
       <div role="status" className="flex flex-col items-center rounded-3xl border border-border bg-card p-10 text-center shadow-soft">
-        <p className="font-display mt-4 text-2xl font-semibold">Message received</p>
+        <p className="font-display mt-4 text-2xl font-extrabold">Message received</p>
         <p className="measure-narrow mt-2 text-muted-foreground">
           Thanks, {values.name.split(" ")[0]}. We reply within one business day.
           {site.demoMode ? " (Demo site: nothing was actually sent.)" : ""}

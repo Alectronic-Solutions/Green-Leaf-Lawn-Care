@@ -28,7 +28,7 @@ export default function AboutPage() {
             <Image src="/images/technician.webp" alt={`A ${site.shortName} crew member holding a clipboard in front of a house`} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </Reveal>
           <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-muted-foreground">
-            <h2 className="font-display max-w-[18ch] text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+            <h2 className="font-display max-w-[18ch] text-3xl font-extrabold leading-tight text-foreground sm:text-4xl">
               Started on one street, still run like it
             </h2>
             <p className="measure">
@@ -50,7 +50,7 @@ export default function AboutPage() {
           <RevealGroup className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {values.map((v) => (
               <RevealItem key={v.title} className="border-t-2 border-forest-700 pt-5">
-                <h3 className="font-display text-2xl font-semibold">{v.title}</h3>
+                <h3 className="font-display text-2xl font-extrabold">{v.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{v.desc}</p>
               </RevealItem>
             ))}
@@ -64,7 +64,7 @@ export default function AboutPage() {
           <RevealGroup className="mt-12 grid gap-x-12 gap-y-8 sm:grid-cols-2">
             {team.map((m) => (
               <RevealItem key={m.name} className="border-t border-forest-700/40 pt-5">
-                <h3 className="font-display text-2xl font-semibold">{m.name}</h3>
+                <h3 className="font-display text-2xl font-extrabold">{m.name}</h3>
                 <p className="font-medium text-primary">{m.role}</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{m.bio}</p>
               </RevealItem>

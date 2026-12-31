@@ -23,8 +23,8 @@ function ServicesMenu({ overHero, active }: { overHero: boolean; active: boolean
         href="/services"
         className={cn(
           "flex items-center gap-1.5 py-2 text-sm font-medium transition-colors",
-          overHero ? "text-cream/85 hover:text-cream" : "text-foreground/75 hover:text-foreground",
-          active && (overHero ? "text-cream" : "text-foreground")
+          overHero ? "text-foreground/85 hover:text-foreground" : "text-foreground/75 hover:text-foreground",
+          active && "text-foreground"
         )}
       >
         Services
@@ -81,7 +81,7 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color,color] duration-(--dur-ui)",
         overHero
-          ? "border-b border-transparent text-cream text-shadow-sm"
+          ? "border-b border-transparent text-foreground"
           : "border-b border-border/70 bg-cream/85 text-foreground shadow-soft backdrop-blur-xl"
       )}
     >
@@ -90,7 +90,7 @@ export function SiteHeader() {
           <LogoMark className="h-9 w-9" />
           <span className="flex flex-col leading-none">
             <span className="text-[15px] font-bold tracking-tight">{site.shortName}</span>
-            <span className={cn("text-xs font-semibold", overHero ? "text-cream/80" : "text-primary")}>
+            <span className={cn("text-xs font-semibold", overHero ? "text-forest-900" : "text-primary")}>
               Lawn Care
             </span>
           </span>
@@ -105,7 +105,7 @@ export function SiteHeader() {
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
               className={cn(
                 "relative py-2 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-current after:transition-transform after:duration-(--dur-ui) hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
-                overHero ? "text-cream/85 hover:text-cream" : "text-foreground/75 hover:text-foreground aria-[current=page]:text-foreground"
+                overHero ? "text-foreground/85 hover:text-foreground" : "text-foreground/75 hover:text-foreground aria-[current=page]:text-foreground"
               )}
             >
               {link.label}

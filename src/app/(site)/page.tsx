@@ -66,7 +66,7 @@ export default function Home() {
           <ol className="space-y-7">
             {steps.map((s, i) => (
               <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-x-3">
-                <span aria-hidden className="font-display text-3xl font-semibold leading-none text-forest-700">
+                <span aria-hidden className="font-display text-3xl font-extrabold leading-none text-forest-700">
                   {i + 1}
                 </span>
                 <div>

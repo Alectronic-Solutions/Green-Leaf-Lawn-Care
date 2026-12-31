@@ -23,11 +23,11 @@ export default function FaqPage() {
         lead="The questions homeowners ask us most, answered the same way we would on the phone."
       />
       <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-4xl space-y-14 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl space-y-16 px-4 sm:px-6 lg:px-8">
           {faqTopics.map((topic) => (
-            <Reveal key={topic}>
-              <h2 className="font-display text-2xl font-semibold">{topic}</h2>
-              <Faq className="mt-5" items={faqs.filter((f) => f.topic === topic)} />
+            <Reveal key={topic} className="grid gap-5 lg:grid-cols-[1fr_2fr] lg:gap-16">
+              <h2 className="font-display text-2xl font-extrabold">{topic}</h2>
+              <Faq items={faqs.filter((f) => f.topic === topic)} />
             </Reveal>
           ))}
         </div>

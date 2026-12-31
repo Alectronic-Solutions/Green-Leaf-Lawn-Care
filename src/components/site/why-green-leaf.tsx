@@ -6,7 +6,7 @@ export function WhyGreenLeaf() {
     <section id="why-us" className="scroll-mt-20 bg-cream-deep py-16 lg:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20 lg:px-8">
         <div>
-          <h2 className="font-display max-w-[16ch] text-3xl font-semibold leading-[1.1] sm:text-4xl lg:text-[2.75rem]">
+          <h2 className="font-display max-w-[16ch] text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-[2.75rem]">
             What you can hold us to
           </h2>
           <p className="measure mt-5 text-lg leading-relaxed text-muted-foreground">

@@ -18,7 +18,7 @@ export function ServiceRows({ services, className }: { services: Service[]; clas
               <Image src={service.image} alt="" fill sizes="(min-width: 640px) 176px, 104px" className="object-cover" />
             </span>
             <span>
-              <span className="font-display block text-xl font-semibold leading-snug underline-offset-4 group-hover:underline sm:text-2xl">{service.name}</span>
+              <span className="font-display block text-xl font-extrabold leading-snug underline-offset-4 group-hover:underline sm:text-2xl">{service.name}</span>
               <span className="measure mt-1.5 block leading-relaxed text-muted-foreground">{service.summary}</span>
             </span>
             <span className="text-lg font-semibold text-primary nowrap sm:text-right">From {formatFrom(service)}</span>

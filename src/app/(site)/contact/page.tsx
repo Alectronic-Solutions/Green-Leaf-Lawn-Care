@@ -45,7 +45,7 @@ export default function ContactPage() {
           </div>
 
           <Reveal delay={0.1}>
-            <h2 className="font-display text-3xl font-semibold">Send us a note</h2>
+            <h2 className="font-display text-3xl font-extrabold">Send us a note</h2>
             <p className="mt-2 text-muted-foreground">
               Looking for a price? The <Link href="/quote" className="font-semibold text-primary underline-offset-4 hover:underline">instant quote</Link> is faster.
             </p>

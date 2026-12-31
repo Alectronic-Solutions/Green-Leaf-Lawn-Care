@@ -57,13 +57,13 @@ export function PageHero({
     <section
       className={cn(
         "relative overflow-hidden pt-28 lg:pt-36",
-        job ? "yard-hero on-dark bg-forest-800 text-cream lg:pb-20" : "border-b border-border/70 bg-sage-50 pb-14 lg:pb-16"
+        job ? "yard-hero fresh lg:pb-20" : "border-b border-border/70 bg-sage-50 pb-14 lg:pb-16"
       )}
     >
       <div className={cn("relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:px-8", job ? "gap-2 lg:min-h-[26rem] lg:grid-cols-2" : "gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end")}>
         <div className="relative z-2">
           <Breadcrumbs items={crumbs} />
-          <h1 className={cn("font-display max-w-[20ch] text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl", "mt-8")}>
+          <h1 className={cn("font-display max-w-[20ch] text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl", "mt-8")}>
             {title}
           </h1>
           {lead && <p className="measure mt-5 text-lg leading-relaxed text-muted-foreground">{lead}</p>}
@@ -89,7 +89,7 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className={cn(align === "center" && "mx-auto text-center", className)}>
-      <h2 className={cn("font-display max-w-[22ch] text-3xl font-semibold leading-[1.1] sm:text-4xl lg:text-[2.75rem]", align === "center" && "mx-auto")}>
+      <h2 className={cn("font-display max-w-[22ch] text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-[2.75rem]", align === "center" && "mx-auto")}>
         {title}
       </h2>
       {lead && (
@@ -113,8 +113,8 @@ export function CtaBand({
 }) {
   return (
     <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <Reveal className="mown on-dark relative mx-auto max-w-7xl overflow-hidden rounded-3xl px-6 py-12 text-cream sm:px-12 lg:py-16">
-        <h2 className="font-display relative max-w-[18ch] text-3xl font-semibold leading-[1.1] sm:text-5xl">{title}</h2>
+      <Reveal className="fresh mown relative mx-auto max-w-7xl overflow-hidden rounded-xl px-6 py-12 sm:px-12 lg:py-16">
+        <h2 className="font-display relative max-w-[18ch] text-3xl font-extrabold leading-[1.1] sm:text-5xl">{title}</h2>
         <p className="measure-narrow relative mt-5 text-lg leading-relaxed text-cream/80">{lead}</p>
         <div className="relative mt-9 flex flex-col gap-3 sm:flex-row">
           <Button asChild variant="cta" size="lg">
@@ -153,7 +153,7 @@ export function Monogram({ name, className }: { name: string; className?: string
     <span
       aria-hidden
       className={cn(
-        "font-display flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-sage-100 to-sage-200 text-sm font-semibold text-forest-800 ring-1 ring-inset ring-paper/60",
+        "font-display flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-sage-100 to-sage-200 text-sm font-extrabold text-forest-800 ring-1 ring-inset ring-paper/60",
         className
       )}
     >

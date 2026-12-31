@@ -45,8 +45,8 @@ function Plan({ index }: { index: number }) {
       <g className="lot-fade" style={{ opacity: index < 2 ? 1 : 0 }}>
         {[34, 506].map((x) => (
           <g key={x} transform={`translate(${x} 404)`}>
-            <rect width="100" height="72" fill="var(--forest-900)" />
-            <path d="M0 0 36 36H64L100 0M0 72 36 36M100 72 64 36" stroke="var(--forest-700)" strokeWidth="2" fill="none" />
+            <rect width="100" height="72" fill="#a98d6d" />
+            <path d="M0 0 36 36H64L100 0M0 72 36 36M100 72 64 36" stroke="#7d6349" strokeWidth="2" fill="none" />
           </g>
         ))}
       </g>
@@ -92,10 +92,10 @@ export function LotPrice() {
   const price = visitPrice(mowing, lot, freq);
 
   return (
-    <section className="lot-hero on-dark text-cream">
+    <section className="lot-hero fresh">
       <div className="lot-grid">
         <div className="lot-head">
-          <h1 className="font-display text-[2.1rem] font-semibold leading-[1.05] sm:text-5xl lg:text-[3.75rem]">
+          <h1 className="font-display text-[2.1rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.75rem]">
             Slide to your lot size. That&rsquo;s your mowing price.
           </h1>
           <p className="mt-5 hidden max-w-[27rem] text-lg leading-relaxed text-cream/90 lg:block">
@@ -119,7 +119,7 @@ export function LotPrice() {
 
         <div className="lot-controls">
           <p className="flex flex-wrap items-baseline gap-x-3" aria-live="polite">
-            <span className="font-display text-6xl font-semibold leading-none tabular-nums lg:text-7xl">${price}</span>
+            <span className="font-display text-6xl font-extrabold leading-none tabular-nums lg:text-7xl">${price}</span>
             <span className="text-lg">{freq === "onetime" ? "for one visit" : "a visit"}</span>
             <span className="basis-full pt-2 text-[15px] text-cream/90">
               {fmt(lot.sqft)} sq ft is {passesFor(lot.sqft)} passes of a 52 inch mower.
@@ -150,7 +150,7 @@ export function LotPrice() {
                   className={cn(
                     "flex min-h-11 cursor-pointer items-center justify-center px-3 text-center text-sm font-medium transition-colors has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-focus-visible:outline-current sm:px-4",
                     i > 0 && "border-l border-cream/40",
-                    freq === key ? "bg-cream text-forest-950" : "hover:bg-cream/10"
+                    freq === key ? "bg-forest-950 text-paper" : "hover:bg-cream/10"
                   )}
                 >
                   <input type="radio" name="lot-frequency" value={key} checked={freq === key} onChange={() => setFreq(key)} className="sr-only" />

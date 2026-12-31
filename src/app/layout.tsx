@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist, Fraunces } from "next/font/google";
+import { Bricolage_Grotesque, Onest } from "next/font/google";
 import "./globals.css";
 import { site } from "@/config/site";
 import { DemoChat } from "@/components/site/DemoChat";
 import DemoNotice from "./DemoNotice";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const onest = Onest({
+  variable: "--font-onest",
   subsets: ["latin"],
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#26492f",
+  themeColor: "#c9ec54",
   width: "device-width",
   initialScale: 1,
 };
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const { ga4Id, plausibleDomain } = site.analytics;
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${fraunces.variable} font-sans antialiased`}>
+      <body className={`${onest.variable} ${bricolage.variable} font-sans antialiased`}>
         {children}
         <DemoNotice />
         <DemoChat
@@ -70,9 +70,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "--chat-card": "#e6eedd",
             "--chat-ink": "#14261b",
             "--chat-line": "rgb(20 38 27 / 0.25)",
-            "--chat-radius": "16px",
-            "--chat-font": "var(--font-geist-sans), system-ui, sans-serif",
-            "--chat-head-font": "var(--font-fraunces), Georgia, serif",
+            "--chat-radius": "10px",
+            "--chat-font": "var(--font-onest), system-ui, sans-serif",
+            "--chat-head-font": "var(--font-bricolage), system-ui, sans-serif",
             "--chat-lift": "3.6rem",
           }}
         />

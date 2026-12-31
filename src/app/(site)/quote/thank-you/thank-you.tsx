@@ -22,7 +22,7 @@ export function ThankYou() {
     <section className="relative overflow-hidden bg-linear-to-b from-sage-50 to-cream px-4 pb-24 pt-32 sm:px-6 lg:pt-40">
       <div aria-hidden className="stripes absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div className="relative mx-auto max-w-2xl text-center">
-        <h1 className="font-display mt-6 text-4xl font-semibold leading-tight sm:text-5xl">
+        <h1 className="font-display mt-6 text-4xl font-extrabold leading-tight sm:text-5xl">
           {first ? `Thanks, ${first}. We got it.` : "Thanks. We got your request."}
         </h1>
         <p className="measure mx-auto mt-5 text-lg leading-relaxed text-muted-foreground">

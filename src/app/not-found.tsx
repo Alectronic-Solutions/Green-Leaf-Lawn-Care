@@ -19,7 +19,7 @@ export default function NotFound() {
           <section className="relative overflow-hidden bg-linear-to-b from-sage-50 to-cream px-4 pb-24 pt-32 text-center sm:px-6 lg:pt-40">
             <div aria-hidden className="stripes absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
             <div className="relative mx-auto max-w-2xl">
-              <h1 className="font-display mt-3 text-4xl font-semibold leading-tight sm:text-5xl">This patch of lawn does not exist</h1>
+              <h1 className="font-display mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">This patch of lawn does not exist</h1>
               <p className="measure mx-auto mt-4 text-lg leading-relaxed text-muted-foreground">
                 The page may have moved, or the link was mowed over. Try one of these instead.
               </p>

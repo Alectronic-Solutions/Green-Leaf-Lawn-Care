@@ -39,7 +39,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 { name: post.title, path: `/blog/${post.slug}` },
               ]}
             />
-            <h1 className="font-display mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">{post.title}</h1>
+            <h1 className="font-display mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl">{post.title}</h1>
             <p className="measure mt-4 text-lg leading-relaxed text-muted-foreground">{post.description}</p>
             <p className="mt-5 text-sm text-muted-foreground">
               {post.readingMinutes} minute read by the {site.shortName} crew
@@ -57,7 +57,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       {more.length > 0 && (
         <section className="bg-card py-16">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-semibold">Keep reading</h2>
+            <h2 className="font-display text-2xl font-extrabold">Keep reading</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {more.map((p) => (
                 <Link key={p.slug} href={`/blog/${p.slug}`} className="group border-t-2 border-forest-700 pt-4">

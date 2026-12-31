@@ -67,7 +67,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-20 lg:px-8">
           <Reveal className="space-y-5 text-lg leading-relaxed text-muted-foreground">
-            <h2 className="font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+            <h2 className="font-display text-3xl font-extrabold leading-tight text-foreground sm:text-4xl">
               How we handle {service.short.toLowerCase()} in {site.region}
             </h2>
             {service.intro.map((p) => (
@@ -92,7 +92,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <RevealGroup as="ol" className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {service.process.map((step, i) => (
               <RevealItem as="li" key={step.title} className="border-t-2 border-forest-700 pt-5">
-                <span className="font-display text-4xl font-semibold text-forest-500">{i + 1}</span>
+                <span className="font-display text-4xl font-extrabold text-forest-500">{i + 1}</span>
                 <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{step.desc}</p>
               </RevealItem>

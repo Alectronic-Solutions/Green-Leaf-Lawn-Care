@@ -42,7 +42,7 @@ export default function GalleryPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <Where city={featured.city} services={featured.services} />
-                <h2 className="font-display mt-4 text-3xl font-semibold leading-tight sm:text-4xl">{featured.title}</h2>
+                <h2 className="font-display mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">{featured.title}</h2>
                 <p className="measure mt-4 text-lg leading-relaxed text-muted-foreground">{featured.summary}</p>
               </Reveal>
             </div>
@@ -56,7 +56,7 @@ export default function GalleryPage() {
                 </div>
                 <div className="pt-1">
                   <Where city={g.city} services={g.services} />
-                  <h2 className="mt-1 font-display text-2xl font-semibold">{g.title}</h2>
+                  <h2 className="mt-1 font-display text-2xl font-extrabold">{g.title}</h2>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{g.summary}</p>
                 </div>
               </RevealItem>

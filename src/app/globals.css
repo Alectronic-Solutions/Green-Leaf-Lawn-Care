@@ -3,13 +3,15 @@
 
 /* ------------------------------------------------------------------
    Palette
-   One earthy family. Every color on the site comes from these tokens;
+   A June morning: new grass, deep shade and one red mower. Every color on the site comes from these tokens;
    components never use raw Tailwind palette classes or inline colors.
    forest  brand greens, text and dark bands
    moss    soft mid greens for highlights on dark surfaces
    sage    pale green surfaces and borders
    cream   warm page background
-   wheat   the call-to-action gold and star ratings
+   lime    new grass, behind the 3D lawns
+   mower   the call-to-action red, the same as the mower in the drawings
+   wheat   small highlights
    ember   autumn accent, used sparingly (fall, leaf trail)
    berry   errors only
    ------------------------------------------------------------------ */
@@ -23,9 +25,12 @@
   --sage-200: oklch(0.9 0.035 128);
   --sage-100: oklch(0.935 0.028 125);
   --sage-50: oklch(0.958 0.018 115);
-  --cream: oklch(0.977 0.012 92);
-  --cream-deep: oklch(0.955 0.02 90);
-  --paper: oklch(0.992 0.006 95);
+  --cream: oklch(0.985 0.008 125);
+  --cream-deep: oklch(0.952 0.038 120);
+  --paper: oklch(0.997 0.003 125);
+  --lime: oklch(0.89 0.165 121);
+  --mower: oklch(0.54 0.195 31);
+  --mower-deep: oklch(0.47 0.175 31);
   --wheat-500: oklch(0.77 0.14 76);
   --wheat-400: oklch(0.83 0.13 84);
   --wheat-100: oklch(0.95 0.045 92);
@@ -52,7 +57,7 @@
   --steel-light: oklch(0.7 0.01 150);
   --rubber: oklch(0.22 0.01 150);
 
-  --radius: 0.875rem;
+  --radius: 0.625rem;
 
   /* shadcn/ui semantic tokens, mapped onto the palette */
   --background: var(--cream);
@@ -73,9 +78,9 @@
   --border: oklch(0.9 0.02 110);
   --input: oklch(0.88 0.022 115);
   --ring: var(--forest-700);
-  --cta: var(--wheat-400);
-  --cta-hover: var(--wheat-500);
-  --cta-foreground: var(--forest-950);
+  --cta: var(--mower);
+  --cta-hover: var(--mower-deep);
+  --cta-foreground: var(--paper);
   --star: var(--wheat-500);
   --ink: var(--forest-950);
   --ink-foreground: var(--cream);
@@ -126,6 +131,7 @@
   --color-sage-100: var(--sage-100);
   --color-sage-50: var(--sage-50);
   --color-cream: var(--cream);
+  --color-lime: var(--lime);
   --color-cream-deep: var(--cream-deep);
   --color-paper: var(--paper);
   --color-wheat-400: var(--wheat-400);
@@ -133,8 +139,8 @@
   --color-wheat-100: var(--wheat-100);
   --color-ember: var(--ember);
 
-  --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-fraunces);
+  --font-sans: var(--font-onest);
+  --font-serif: var(--font-bricolage);
 
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);
@@ -238,9 +244,9 @@
     box-shadow: 0 -8px 24px -12px color-mix(in oklch, var(--forest-950) 25%, transparent);
   }
   .font-display {
-    font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+    font-family: var(--font-bricolage), system-ui, sans-serif;
     font-optical-sizing: auto;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.03em;
   }
   /* Comfortable reading width for running text. */
   .measure {
@@ -317,7 +323,17 @@
 
   /* Freshly mown band: wide alternating passes, like the lot in the hero. */
   .mown {
-    background: repeating-linear-gradient(90deg, var(--forest-800) 0 56px, color-mix(in oklch, var(--forest-800) 88%, white) 56px 112px);
+    background: repeating-linear-gradient(90deg, var(--lime) 0 56px, color-mix(in oklch, var(--lime) 90%, var(--forest-500)) 56px 112px);
+  }
+
+  /* Dark ink on new grass. Anything written for a dark band (text-cream and
+     friends) turns to ink in here. */
+  .fresh {
+    --cream: var(--forest-950);
+    --muted-foreground: oklch(0.33 0.05 150);
+    --ring: var(--forest-950);
+    background-color: var(--lime);
+    color: var(--forest-950);
   }
 
   .blade-list > li {
@@ -358,7 +374,7 @@
 }
 .prose-site h2 {
   margin-top: 2.2em;
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
   font-size: 1.6rem;
   font-weight: 600;
   line-height: 1.2;
@@ -518,7 +534,6 @@
    it stands still.
    ------------------------------------------------------------------ */
 .lot-hero {
-  background: var(--forest-800);
   overflow: hidden;
   padding-top: 4.75rem;
 }
@@ -533,7 +548,7 @@
   padding-inline: 1rem;
 }
 .lot-controls {
-  background: var(--forest-950);
+  background: var(--lime);
   padding-block: 1.25rem 1.75rem;
 }
 .lot-view {
@@ -660,19 +675,21 @@
   width: 2rem;
   height: 2rem;
   margin-top: -0.625rem;
-  border: 4px solid var(--cream);
+  border: 4px solid var(--paper);
+  box-shadow: 0 1px 4px oklch(0.23 0.035 155 / 0.5);
   border-radius: 50%;
-  background: var(--wheat-400);
+  background: var(--mower);
 }
 .lot-range::-moz-range-thumb {
   width: 1.6rem;
   height: 1.6rem;
-  border: 4px solid var(--cream);
+  border: 4px solid var(--paper);
+  box-shadow: 0 1px 4px oklch(0.23 0.035 155 / 0.5);
   border-radius: 50%;
-  background: var(--wheat-400);
+  background: var(--mower);
 }
 .lot-range:focus-visible {
-  outline: 3px solid var(--wheat-400);
+  outline: 3px solid var(--forest-950);
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -703,8 +720,6 @@
    --p is how much of the job is done. It follows the scroll where the
    browser supports scroll timelines and otherwise rests at 0.55.
    ------------------------------------------------------------------ */
-.yard-hero { --muted-foreground: oklch(0.93 0.02 100); --foreground: var(--cream); }
-.yard-hero nav a:hover { color: var(--wheat-400); }
 @property --p { syntax: "<number>"; inherits: true; initial-value: 0.55; }
 .yard {
   --s: 0.62;

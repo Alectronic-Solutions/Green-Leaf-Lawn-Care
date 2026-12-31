@@ -161,7 +161,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         {!compact && (
           <div className="flex items-start gap-4">
             <div>
-              <h2 className="font-display text-2xl font-semibold">Tell us about your lawn</h2>
+              <h2 className="font-display text-2xl font-extrabold">Tell us about your lawn</h2>
               <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">Your price updates as you go.</p>
             </div>
           </div>
@@ -347,7 +347,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             >
               <div>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-display text-6xl font-semibold tabular-nums">${estimate.perVisit}</span>
+                  <span className="font-display text-6xl font-extrabold tabular-nums">${estimate.perVisit}</span>
                   <span className="text-sm text-cream/85 nowrap">{estimate.unit || "flat"}</span>
                 </div>
                 <p className="mt-1 text-sm text-cream/85">{estimate.name}</p>
