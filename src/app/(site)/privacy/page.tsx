@@ -85,6 +85,12 @@ export default function PrivacyPage() {
         protect the safety of our customers or employees.
       </p>
 
+      <h2>The chat</h2>
+      <p>
+        Questions you type into the chat go to an AI service so it can answer from this website. Please leave out anything private.
+        To book or change a visit, call or text the office.
+      </p>
+
       <h2>Data retention</h2>
       <p>
         We retain customer records for as long as your account is active and for
