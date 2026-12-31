@@ -56,8 +56,8 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "relative overflow-hidden pt-28 lg:pt-36",
-        job ? "yard-hero fresh lg:pb-20" : "border-b border-border/70 bg-sage-50 pb-14 lg:pb-16"
+        "fresh relative overflow-hidden pt-28 lg:pt-36",
+        job ? "yard-hero lg:pb-20" : "pb-14 lg:pb-16"
       )}
     >
       <div className={cn("relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:px-8", job ? "gap-2 lg:min-h-[26rem] lg:grid-cols-2" : "gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end")}>

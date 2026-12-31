@@ -178,34 +178,6 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         <div className={compact ? "space-y-5" : "mt-7 space-y-5"}>
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="q-name">Full name</Label>
-              <Input id="q-name" ref={nameRef} autoComplete="name" placeholder="Jordan Smith" value={form.name} onChange={(e) => update("name", e.target.value)} {...field("name")} />
-              {errorText("name")}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="q-phone">Phone</Label>
-              <Input id="q-phone" type="tel" autoComplete="tel" placeholder="(763) 555-0123" value={form.phone} onChange={(e) => update("phone", e.target.value)} {...field("phone")} />
-              {errorText("phone")}
-            </div>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="q-email">
-                Email <span className="font-normal text-muted-foreground">(optional)</span>
-              </Label>
-              <Input id="q-email" type="email" autoComplete="email" placeholder="you@email.com" value={form.email} onChange={(e) => update("email", e.target.value)} {...field("email")} />
-              {errorText("email")}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="q-address">Service address</Label>
-              <Input id="q-address" autoComplete="street-address" placeholder={`123 Maple St, ${site.address.city}`} value={form.address} onChange={(e) => update("address", e.target.value)} {...field("address")} />
-              {errorText("address")}
-            </div>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
               <Label id="q-service-label">Service</Label>
               <Select value={serviceSlug} onValueChange={(v) => update("service", v)}>
                 <SelectTrigger aria-labelledby="q-service-label" className="w-full">
@@ -288,6 +260,45 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
                 />
                 <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">sq ft</span>
               </div>
+            </div>
+          </div>
+
+          {/* Phones see the price before anyone asks who they are. */}
+          <p className="flex items-baseline justify-between gap-3 rounded-lg bg-ink px-5 py-4 text-ink-foreground lg:hidden">
+            <span className="text-[15px]">Your price</span>
+            <span>
+              <span className="font-display text-4xl font-extrabold tabular-nums">${estimate.perVisit}</span>{" "}
+              <span className="text-sm">{estimate.unit || "flat"}</span>
+            </span>
+          </p>
+
+          <h3 className="font-display border-t border-border pt-6 text-xl font-extrabold">Want it? Tell us where to come</h3>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="q-name">Full name</Label>
+              <Input id="q-name" ref={nameRef} autoComplete="name" placeholder="Jordan Smith" value={form.name} onChange={(e) => update("name", e.target.value)} {...field("name")} />
+              {errorText("name")}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="q-phone">Phone</Label>
+              <Input id="q-phone" type="tel" autoComplete="tel" placeholder="(763) 555-0123" value={form.phone} onChange={(e) => update("phone", e.target.value)} {...field("phone")} />
+              {errorText("phone")}
+            </div>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="q-email">
+                Email <span className="font-normal text-muted-foreground">(optional)</span>
+              </Label>
+              <Input id="q-email" type="email" autoComplete="email" placeholder="you@email.com" value={form.email} onChange={(e) => update("email", e.target.value)} {...field("email")} />
+              {errorText("email")}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="q-address">Service address</Label>
+              <Input id="q-address" autoComplete="street-address" placeholder={`123 Maple St, ${site.address.city}`} value={form.address} onChange={(e) => update("address", e.target.value)} {...field("address")} />
+              {errorText("address")}
             </div>
           </div>
 
