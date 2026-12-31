@@ -1,95 +1,49 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getService, services } from "@/content/services";
 import { FREQUENCIES, LOT_TIERS, firstVisitPrice, visitPrice } from "@/lib/pricing";
 import { site, phoneHref } from "@/config/site";
 import { track } from "@/lib/analytics";
-import { House, TREES } from "@/components/site/house";
+import { SceneFrames, type SceneHandle } from "@/components/site/scene-frames";
 import { cn } from "@/lib/utils";
 
-// The homepage opening: a lot seen from above, drawn to scale. Every light and
-// dark stripe is one real pass of a 52-inch mower, so a bigger lot shows
-// exactly how much more mowing it takes, next to what that costs.
+// The homepage opening: a lot modeled to scale. Every light and dark stripe is
+// one real pass of a 52-inch mower, so a bigger lot shows exactly how much more
+// mowing it takes, next to what that costs. The mower cuts it as you scroll.
 
-const FT = 2.4; // drawing units per foot
 const DECK_FT = 52 / 12;
-const CX = 320;
-const FRONT = 528; // front edge of every lot, along the sidewalk
-const MAX_SIDE = Math.sqrt(LOT_TIERS[LOT_TIERS.length - 1].sqft);
-const PASS = DECK_FT * FT;
-const MAX_PASSES = Math.round(MAX_SIDE / DECK_FT);
+/** Pictures per lot size in public/scenes/lot, from the first pass to the last. */
+const STEPS = 7;
 
 const passesFor = (sqft: number) => Math.round(Math.sqrt(sqft) / DECK_FT);
 const fmt = (n: number) => n.toLocaleString("en-US");
 const mowing = getService("lawn-mowing") ?? services[0];
 const OPTIONS = ["weekly", "biweekly", "onetime"] as const;
 
-function Plan({ index }: { index: number }) {
-  const side = Math.sqrt(LOT_TIERS[index].sqft) * FT;
-  const full = MAX_SIDE * FT;
-  const passes = passesFor(LOT_TIERS[index].sqft);
-  const first = Math.floor((MAX_PASSES - passes) / 2);
-  const left = CX - (MAX_PASSES * PASS) / 2;
-
-  return (
-    <svg viewBox="0 0 640 600" className="lot-plan" aria-hidden focusable="false">
-      {/* Street and sidewalk run the full width of the page. */}
-      <rect x="-1600" y="534" width="4000" height="9" fill="var(--concrete)" />
-      <rect x="-1600" y="553" width="4000" height="400" fill="var(--steel)" />
-      <path d="M-1600 588H2400" stroke="var(--wheat-400)" strokeWidth="2.5" strokeDasharray="26 20" />
-
-      {/* Neighbors, until the lot grows over them. */}
-      <g className="lot-fade" style={{ opacity: index < 2 ? 1 : 0 }}>
-        {[34, 506].map((x) => (
-          <g key={x} transform={`translate(${x} 404)`}>
-            <rect width="100" height="72" fill="#a98d6d" />
-            <path d="M0 0 36 36H64L100 0M0 72 36 36M100 72 64 36" stroke="#7d6349" strokeWidth="2" fill="none" />
-          </g>
-        ))}
-      </g>
-
-      {/* The lawn, one stripe per pass. */}
-      <g>
-        {Array.from({ length: MAX_PASSES }, (_, i) => {
-          const on = i >= first && i < first + passes;
-          return (
-            <rect
-              key={i}
-              className="lot-pass"
-              x={left + i * PASS}
-              y={FRONT - full}
-              width={PASS + 0.4}
-              height={full}
-              fill={i % 2 ? "var(--stripe-dark)" : "var(--stripe-light)"}
-              style={{
-                transform: `scaleY(${on ? side / full : 0})`,
-                transitionDelay: `${Math.abs(i - MAX_PASSES / 2) * 9}ms`,
-              }}
-            />
-          );
-        })}
-      </g>
-
-      {/* Driveway, path and beds. */}
-      <path d="M357 470h30v83h-30z" fill="var(--concrete)" />
-      <path d="M296 486h9v48h-9z" fill="var(--concrete)" />
-      <path d="M252 484h40v13h-40zM309 484h47v13h-47z" fill="var(--mulch)" />
-      {[260, 272, 284, 317, 330, 343].map((x) => (
-        <circle key={x} cx={x} cy="491" r="5" fill="var(--moss-300)" />
-      ))}
-      <path d="M262 404h150v76H262z" fill="var(--forest-950)" opacity="0.28" />
-    </svg>
-  );
-}
-
 export function LotPrice() {
   const [index, setIndex] = useState(1);
   const [freq, setFreq] = useState<(typeof OPTIONS)[number]>("weekly");
   const lot = LOT_TIERS[index];
   const price = visitPrice(mowing, lot, freq);
+  const scene = useRef<SceneHandle>(null);
+  const shown = useRef(index);
+
+  useEffect(() => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = () => (still ? 3 : Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.85))) * (STEPS - 1));
+    const base = index * STEPS;
+    if (shown.current !== index) {
+      shown.current = index;
+      scene.current?.swap(base + step(), base, base + STEPS - 1);
+    } else scene.current?.to(base + step(), true);
+    if (still) return;
+    const onScroll = () => scene.current?.to(base + step());
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [index]);
 
   return (
     <section className="lot-hero fresh">
@@ -104,17 +58,8 @@ export function LotPrice() {
           </p>
         </div>
 
-        <div className="lot-view" data-lot={index} aria-hidden>
-          <div className="lot-scene">
-            <Plan index={index} />
-            <House />
-            {TREES.map(([x, y, r]) => (
-              <span key={x} className="lot-tree" style={{ left: x, top: y, "--r": `${r}px` } as React.CSSProperties}>
-                <i /><i /><i /><i /><i />
-              </span>
-            ))}
-            <span className="lot-mower"><i /><i /></span>
-          </div>
+        <div className="lot-view">
+          <SceneFrames handle={scene} dir="lot" count={LOT_TIERS.length * STEPS} first={STEPS} range={[STEPS, 2 * STEPS - 1]} phoneStep={1} width={1200} height={1050} className="lot-picture" />
         </div>
 
         <div className="lot-controls">
