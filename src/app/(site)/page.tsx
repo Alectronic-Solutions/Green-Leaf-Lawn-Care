@@ -76,23 +76,6 @@ export default function Home() {
                 </a>
               </Button>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <Stars size={18} />
-                  <span className="font-semibold tabular-nums text-cream">{site.rating.value}</span>
-                </div>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-cream/75">
-                  <GoogleGIcon className="h-3 w-3" />
-                  {site.rating.count} Google reviews
-                </p>
-              </div>
-              <div className="h-9 w-px bg-cream/20" aria-hidden />
-              <div>
-                <p className="font-semibold tabular-nums text-cream">{site.stats.lawns}</p>
-                <p className="mt-1 text-xs text-cream/75">lawns maintained since {site.foundedYear}</p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -101,7 +84,7 @@ export default function Home() {
       <section aria-label="Why homeowners choose us" className="border-b border-border bg-card">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-6 px-4 py-8 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
-            { icon: "shield" as const, label: "Licensed and insured", sub: site.license },
+            { icon: "shield" as const, label: "Insured crews", sub: "Proof sent before we start" },
             { icon: "calendar" as const, label: "Same crew, same day", sub: "Every week, all season" },
             { icon: "paw" as const, label: "Pet and family safe", sub: "Re-entry times texted to you" },
             { icon: "handshake" as const, label: "No contracts", sub: "Pause or cancel anytime" },
@@ -202,10 +185,10 @@ export default function Home() {
       <section className="bg-cream-deep py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Google reviews" title={`Rated ${site.rating.value} by ${site.rating.count} neighbors`} />
+            <SectionHeading title="What a good season sounds like" lead="Sample reviews written for this demo. Green Leaf is fictional and these are not real customers." />
             <Reveal className="shrink-0">
               <Link href="/reviews" className="arrow-link text-sm font-semibold text-primary">
-                Read all reviews
+                Read all sample reviews
               </Link>
             </Reveal>
           </div>

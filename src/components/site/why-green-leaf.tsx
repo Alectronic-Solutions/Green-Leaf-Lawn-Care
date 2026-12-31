@@ -13,8 +13,7 @@ type Stat = { value: number; decimals?: number; suffix?: string; label: string }
 
 const STATS: Stat[] = [
   { value: site.stats.years, suffix: " yrs", label: `serving ${site.region}` },
-  { value: 1800, suffix: "+", label: "lawns maintained" },
-  { value: site.rating.value, decimals: 1, label: `across ${site.rating.count} Google reviews` },
+  { value: 48, suffix: " hr", label: "to make a missed visit right" },
   { value: cities.length, label: "cities, one local crew" },
 ];
 

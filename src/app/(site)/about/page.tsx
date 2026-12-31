@@ -36,8 +36,7 @@ export default function AboutPage() {
             </h2>
             <p className="measure">
               {site.shortName} started in {site.foundedYear} with a handful of lawns in {site.address.city}. Neighbors told
-              neighbors, and the routes grew one street at a time. Today our crews care for more than {site.stats.lawns}{" "}
-              lawns across {site.region}.
+              neighbors, and the routes grew one street at a time. Today our crews work across {site.region}.
             </p>
             <p className="measure">
               We have grown, but the way we work has not changed. Every customer gets the same crew on the same day, a text

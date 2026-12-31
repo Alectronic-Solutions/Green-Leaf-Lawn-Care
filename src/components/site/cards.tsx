@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon3D } from "@/components/site/icon-3d";
-import { Monogram, Stars } from "@/components/site/page-parts";
+import { Monogram } from "@/components/site/page-parts";
 import { formatFrom, type Service } from "@/content/services";
 import type { City } from "@/content/cities";
 import { getCity } from "@/content/cities";
@@ -67,11 +67,7 @@ export function ReviewCard({ review, className }: { review: Review; className?: 
   const service = getService(review.service);
   return (
     <figure className={cn("lift flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-soft", className)}>
-      <div className="flex items-center justify-between gap-3">
-        <Stars rating={review.rating} size={18} />
-        <span className="text-xs text-muted-foreground">{formatReviewDate(review.date)}</span>
-      </div>
-      <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-foreground/85">
+      <blockquote className="flex-1 text-[15px] leading-relaxed text-foreground/85">
         “{review.text}”
       </blockquote>
       <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4">
@@ -79,8 +75,8 @@ export function ReviewCard({ review, className }: { review: Review; className?: 
         <span className="min-w-0">
           <span className="block text-sm font-semibold">{review.name}</span>
           <span className="block text-xs text-muted-foreground">
-            {city?.name ?? ""}
-            {service ? ` · ${service.short.charAt(0).toUpperCase() + service.short.slice(1)}` : ""}
+            Sample review{city ? `, ${city.name}` : ""}
+            {service ? `, ${service.short.charAt(0).toUpperCase() + service.short.slice(1)}` : ""}
           </span>
         </span>
       </figcaption>

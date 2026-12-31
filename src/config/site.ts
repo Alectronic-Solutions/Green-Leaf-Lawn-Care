@@ -39,7 +39,6 @@ export const site = {
     { days: "Sunday", schemaDays: [], opens: null, closes: null, label: "Closed" },
   ],
   foundedYear: 2014,
-  license: "MN Lic. #LC-2024-1482",
   priceRange: "$$",
 
   social: {
@@ -48,13 +47,7 @@ export const site = {
     instagram: "https://instagram.com/greenleaflawncare",
   },
 
-  // Rating shown on the site. Only turn on `showInSchema` once these are
-  // real numbers pulled from the Google Business Profile: Google treats
-  // self-served review markup on a LocalBusiness as spam.
-  rating: { value: 4.9, count: 187, showInSchema: false },
-
   stats: {
-    lawns: "1,800+",
     years: new Date().getFullYear() - 2014,
   },
 

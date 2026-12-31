@@ -84,15 +84,6 @@ export function localBusinessLd() {
         closes: h.closes,
       })),
     sameAs: Object.values(site.social),
-    ...(site.rating.showInSchema
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: String(site.rating.value),
-            reviewCount: String(site.rating.count),
-          },
-        }
-      : {}),
   };
 }
 
