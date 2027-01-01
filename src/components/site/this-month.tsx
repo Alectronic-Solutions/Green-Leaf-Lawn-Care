@@ -9,6 +9,7 @@ export function ThisMonth() {
   useEffect(() => {
     const d = new Date();
     const days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the visitor's own date is only known in the browser
     setAt(((d.getMonth() + (d.getDate() - 0.5) / days) / 12) * 100);
   }, []);
   return at === null ? null : <i className={css.now} style={{ left: `${at}%` }} />;

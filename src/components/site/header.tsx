@@ -32,7 +32,7 @@ function ServicesMenu({ overHero, active }: { overHero: boolean; active: boolean
       </Link>
       {/* Invisible bridge keeps the menu open while the pointer crosses the gap. */}
       <div className="pointer-events-none invisible absolute left-1/2 top-full w-136 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-[opacity,transform,visibility] duration-(--dur-ui) group-hover/menu:pointer-events-auto group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:pointer-events-auto group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100">
-        <div className="grid grid-cols-2 gap-1 rounded-2xl border border-border bg-card p-2 text-foreground shadow-lift text-shadow-none">
+        <div className="grid grid-cols-2 gap-1 rounded-lg border border-border bg-card p-2 text-foreground  text-shadow-none">
           {services.map((s) => (
             <Link
               key={s.slug}
@@ -41,7 +41,7 @@ function ServicesMenu({ overHero, active }: { overHero: boolean; active: boolean
             >
               <span className="min-w-0">
                 <span className="block text-sm font-semibold">{s.name}</span>
-                <span className="block text-xs text-muted-foreground">From {formatFrom(s)}</span>
+                <span className="block text-sm text-muted-foreground">From {formatFrom(s)}</span>
               </span>
             </Link>
           ))}
@@ -83,7 +83,7 @@ export function SiteHeader() {
         "absolute inset-x-0 top-0 transition-[background-color,box-shadow,border-color,color] duration-(--dur-ui)",
         overHero
           ? "border-b border-transparent text-foreground"
-          : "border-b border-border/70 bg-cream/85 text-foreground shadow-soft backdrop-blur-xl"
+          : "border-b border-border/70 bg-cream text-foreground"
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-18 lg:px-8">
@@ -91,7 +91,7 @@ export function SiteHeader() {
           <LogoMark className="h-9 w-9" />
           <span className="flex flex-col leading-none">
             <span className="text-[15px] font-bold tracking-tight">{site.shortName}</span>
-            <span className={cn("text-xs font-semibold", overHero ? "text-forest-900" : "text-primary")}>
+            <span className={cn("text-sm font-semibold", overHero ? "text-forest-900" : "text-primary")}>
               Lawn Care
             </span>
           </span>
@@ -141,9 +141,9 @@ export function SiteHeader() {
             </button>
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-80 bg-forest-950/35 backdrop-blur-sm data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden" />
+            <Dialog.Overlay className="fixed inset-0 z-80 bg-forest-950/35 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden" />
             <Dialog.Content
-              className="fixed inset-y-0 right-0 z-90 flex w-[86%] max-w-sm flex-col bg-cream shadow-lift duration-(--dur-ui) ease-soft data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right lg:hidden"
+              className="fixed inset-y-0 right-0 z-90 flex w-[86%] max-w-sm flex-col bg-cream  duration-(--dur-ui) ease-soft data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right lg:hidden"
             >
               <div className="flex h-16 items-center justify-between border-b border-border px-4">
                 <Dialog.Title className="flex items-center gap-2 font-bold">

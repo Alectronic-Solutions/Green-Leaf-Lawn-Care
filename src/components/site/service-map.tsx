@@ -58,7 +58,7 @@ const LABEL: Record<string, { dx: number; dy: number; anchor: "start" | "middle"
 export function ServiceMap({ active, className }: { active?: string; className?: string }) {
   const points = cities.map((c) => ({ ...c, ...project(c.geo.lat, c.geo.lng) }));
   return (
-    <figure className={cn("relative overflow-hidden rounded-3xl border border-border bg-sage-50 shadow-soft", className)}>
+    <figure className={cn("relative overflow-hidden rounded-lg border border-border bg-sage-50", className)}>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="group" aria-label="Map of the cities we serve">
         <defs>
           <pattern id="map-stripes" width="28" height="28" patternUnits="userSpaceOnUse">

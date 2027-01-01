@@ -157,7 +157,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
-      <form onSubmit={handleSubmit} noValidate className="relative rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-9">
+      <form onSubmit={handleSubmit} noValidate className="relative rounded-lg border border-border bg-card p-6 sm:p-9">
         {!compact && (
           <div className="flex items-start gap-4">
             <div>
@@ -210,7 +210,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border bg-sage-50/70 p-5">
+          <div className="rounded-lg border border-border bg-sage-50/70 p-5">
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
               <Label htmlFor="q-lot-size" className="flex items-center gap-2">
                 Lot size
@@ -231,7 +231,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
               value={[tier]}
               onValueChange={([v]) => setTier(v)}
             />
-            <div className="mt-2.5 flex justify-between text-xs">
+            <div className="mt-2.5 flex justify-between text-sm">
               {LOT_TIERS.map((t, i) => (
                 <button
                   key={t.key}
@@ -246,7 +246,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
               ))}
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <Label htmlFor="q-sqft" className="text-xs font-normal text-muted-foreground">
+              <Label htmlFor="q-sqft" className="text-sm font-normal text-muted-foreground">
                 Or enter square feet
               </Label>
               <div className="relative w-36">
@@ -258,7 +258,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
                   onChange={(e) => setSqft(e.target.value)}
                   className="h-10 pr-12 text-sm tabular-nums"
                 />
-                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">sq ft</span>
+                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-foreground">sq ft</span>
               </div>
             </div>
           </div>
@@ -345,10 +345,10 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
       {/* Live estimate panel */}
       <div className="flex flex-col">
-        <div className="grain on-dark relative flex h-full flex-col overflow-hidden rounded-3xl bg-ink p-6 text-ink-foreground shadow-lift sm:p-9">
+        <div className="grain on-dark relative flex h-full flex-col overflow-hidden rounded-lg bg-ink p-6 text-ink-foreground  sm:p-9">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-semibold text-cream/85">Your estimated price</p>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 px-3 py-1 text-xs font-medium text-cream/85">
+            <p className="text-sm font-semibold text-cream/85">Your estimated price</p>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 px-3 py-1 text-sm font-medium text-cream/85">
               {estimate.frequency}
             </span>
           </div>
@@ -366,7 +366,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
               {!estimate.isOneTime && (
                 <div className="text-right">
                   <p className="text-2xl font-semibold tabular-nums">~${fmt(estimate.total)}</p>
-                  <p className="text-xs text-cream/85">per month</p>
+                  <p className="text-sm text-cream/85">per month</p>
                 </div>
               )}
             </div>
@@ -428,7 +428,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
           <div className="mt-auto pt-6">
             <p className="text-sm leading-relaxed text-cream/85">A typical price for your area. We confirm the exact number on site.</p>
-            <a href={phoneHref} className="group mt-4 flex items-center justify-between gap-3 rounded-2xl bg-cream/8 px-4 py-3.5 text-sm transition-colors hover:bg-cream/12">
+            <a href={phoneHref} className="group mt-4 flex items-center justify-between gap-3 rounded-lg bg-cream/8 px-4 py-3.5 text-sm transition-colors hover:bg-cream/12">
               <span className="text-cream/85">Prefer to talk?</span>
               <span className="flex items-center gap-2 font-semibold text-cream nowrap">
                 {site.phone.display}

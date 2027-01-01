@@ -104,7 +104,7 @@ export function BeforeAfterSlider({ before, after, alt, className }: Props) {
       onPointerMove={onPointerMove}
       onPointerDown={onPointerDown}
       onKeyDown={onKeyDown}
-      className={`group relative aspect-5/4 cursor-ew-resize touch-pan-y overflow-hidden rounded-3xl shadow-lift ring-1 ring-border select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className ?? ""}`}
+      className={`group relative aspect-5/4 cursor-ew-resize touch-pan-y overflow-hidden rounded-lg  ring-1 ring-border select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className ?? ""}`}
     >
       {/* After (full frame, underneath) */}
       <Image
@@ -133,10 +133,10 @@ export function BeforeAfterSlider({ before, after, alt, className }: Props) {
       </div>
 
       {/* Labels */}
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-forest-950/60 px-3 py-1 text-xs font-semibold text-cream backdrop-blur-sm">
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-forest-950 px-3 py-1 text-sm font-semibold text-cream">
         Before
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-forest-950/60 px-3 py-1 text-xs font-semibold text-cream backdrop-blur-sm">
+      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-forest-950 px-3 py-1 text-sm font-semibold text-cream">
         After
       </span>
 
@@ -145,7 +145,7 @@ export function BeforeAfterSlider({ before, after, alt, className }: Props) {
         className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-cream ring-1 ring-forest-950/20"
         style={{ left: `${position}%` }}
       >
-        <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-forest-800 shadow-lift ring-1 ring-forest-950/10 transition-transform duration-(--dur-ui) group-hover:scale-110">
+        <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-forest-800  ring-1 ring-forest-950/10 transition-transform duration-(--dur-ui) group-hover:scale-110">
           <svg
             viewBox="0 0 24 24"
             className="h-5 w-5"

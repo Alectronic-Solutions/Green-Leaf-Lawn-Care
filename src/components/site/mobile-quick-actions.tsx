@@ -16,7 +16,7 @@ export function MobileQuickActions() {
   return (
     <nav
       aria-label="Quick actions"
-      className="fixed inset-x-0 bottom-0 z-40 flex items-stretch border-t border-border/80 bg-cream/95 pb-[env(safe-area-inset-bottom)] shadow-top backdrop-blur-lg lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex items-stretch border-t border-border/80 bg-cream pb-[env(safe-area-inset-bottom)] shadow-top lg:hidden"
     >
       <a href={phoneHref} onClick={() => track("call_click", { location: "quick_bar" })} className={cn(item, "text-foreground/80 active:bg-sage-100")}>
         Call

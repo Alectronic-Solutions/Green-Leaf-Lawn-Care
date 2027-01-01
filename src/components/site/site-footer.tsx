@@ -18,7 +18,7 @@ export function SiteFooter() {
               <LogoMark className="h-10 w-10" />
               <span className="flex flex-col leading-none">
                 <span className="text-base font-bold tracking-tight">{site.shortName}</span>
-                <span className="text-xs font-semibold text-moss-300">Lawn Care</span>
+                <span className="text-sm font-semibold text-moss-300">Lawn Care</span>
               </span>
             </Link>
             <p className="measure-narrow mt-5 text-sm leading-relaxed text-cream/85">
@@ -51,7 +51,7 @@ export function SiteFooter() {
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
             <div>
-              <h2 className="text-xs font-semibold text-moss-300">Services</h2>
+              <h2 className="text-sm font-semibold text-moss-300">Services</h2>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {services.map((s) => (
                   <li key={s.slug}>
@@ -63,7 +63,7 @@ export function SiteFooter() {
               </ul>
             </div>
             <div>
-              <h2 className="text-xs font-semibold text-moss-300">Service areas</h2>
+              <h2 className="text-sm font-semibold text-moss-300">Service areas</h2>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {cities.map((c) => (
                   <li key={c.slug}>
@@ -75,7 +75,7 @@ export function SiteFooter() {
               </ul>
             </div>
             <div>
-              <h2 className="text-xs font-semibold text-moss-300">Company</h2>
+              <h2 className="text-sm font-semibold text-moss-300">Company</h2>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {footerNav.company.map((l) => (
                   <li key={l.href}>
@@ -87,7 +87,7 @@ export function SiteFooter() {
               </ul>
             </div>
             <div>
-              <h2 className="text-xs font-semibold text-moss-300">Hours</h2>
+              <h2 className="text-sm font-semibold text-moss-300">Hours</h2>
               <dl className="mt-4 space-y-2.5 text-sm">
                 {site.hours.map((h) => (
                   <div key={h.days}>

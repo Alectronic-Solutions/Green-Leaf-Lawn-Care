@@ -104,7 +104,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* Pricing */}
       <section className="py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
-          <Reveal className="grain on-dark rounded-3xl bg-ink p-8 text-ink-foreground shadow-lift sm:p-10">
+          <Reveal className="grain on-dark rounded-lg bg-ink p-8 text-ink-foreground  sm:p-10">
             <div className="flex items-center gap-4">
               <div>
                 <p className="text-sm text-cream/85">Starting at</p>
