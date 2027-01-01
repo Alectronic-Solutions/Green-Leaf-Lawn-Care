@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { formatFrom, getService } from "@/content/services";
 import { cn } from "@/lib/utils";
+import { ThisMonth } from "./this-month";
+import css from "./alive.module.css";
 
 // The lawn year as a planting-chart: which months each service runs, with its
 // starting price. Months are 0 to 11.
@@ -43,10 +45,13 @@ export function YearChart() {
                   </span>
                 </span>
                 <span>
-                  <span aria-hidden className="grid h-7 grid-cols-12 bg-sage-100">
+                  <span aria-hidden className={cn(css.row, "grid h-7 grid-cols-12 bg-sage-100")}>
                     {MONTHS.map((m, i) => (
-                      <span key={m} className={cn("border-r border-card last:border-0", row.runs.includes(i) && row.tone)} />
+                      <span key={m} className="border-r border-card last:border-0">
+                        {row.runs.includes(i) && <span className={cn("block h-full", css.month, row.tone)} style={{ "--m": i } as React.CSSProperties} />}
+                      </span>
                     ))}
+                    <ThisMonth />
                   </span>
                   <span className="mt-2 block text-[15px] text-muted-foreground">{row.when}</span>
                 </span>
@@ -55,6 +60,7 @@ export function YearChart() {
           );
         })}
       </ul>
+      <p className="mt-4 text-[15px] text-muted-foreground">The dark line is today.</p>
     </div>
   );
 }

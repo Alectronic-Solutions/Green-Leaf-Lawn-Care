@@ -1,0 +1,26 @@
+/* Movement below the opening: the season bars grow in, and the closing lawn gets mown a pass at a time.
+   Both follow the scroll. Without scroll timelines, or with reduced motion, they are simply finished. */
+.row { position: relative; }
+.month { transform-origin: left; }
+.now { position: absolute; z-index: 1; top: -0.35rem; bottom: -0.35rem; width: 2px; margin-left: -1px; background: var(--forest-950); pointer-events: none; }
+
+.lawn { position: relative; isolation: isolate; overflow: hidden; color: var(--forest-950); background: color-mix(in oklch, var(--lime) 62%, var(--forest-500)); }
+.grass { position: absolute; inset: 0; z-index: -1; background: var(--blades) center / 340px; mix-blend-mode: soft-light; opacity: 0.9; }
+.passes { position: absolute; inset: 0; z-index: -2; display: grid; grid-template-columns: repeat(var(--n), 1fr); --n: 12; }
+.pass { background: var(--lime); transform-origin: bottom; margin-right: -1px; }
+.pass:nth-child(even) { background: color-mix(in oklch, var(--lime) 84%, var(--forest-500)); transform-origin: top; }
+@media (max-width: 767px) { .passes { --n: 6; } .pass:nth-child(n + 7) { display: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .row { view-timeline: --row; }
+    .month { animation: sprout linear both; animation-timeline: --row; animation-range: cover calc(6% + var(--m) * 2.2%) cover calc(13% + var(--m) * 2.2%); }
+    .lawn { view-timeline: --lawn; }
+    .pass { animation: mow linear both; animation-timeline: --lawn; animation-range: entry calc(25% + var(--i) * 6%) entry calc(37% + var(--i) * 6%); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  @supports (animation-timeline: view()) { .pass { animation-range: entry calc(25% + var(--i) * 11%) entry calc(38% + var(--i) * 11%); } }
+}
+@keyframes sprout { from { transform: scaleX(0); } }
+@keyframes mow { from { transform: scaleY(0); } }

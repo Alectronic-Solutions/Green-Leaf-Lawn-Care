@@ -7,6 +7,7 @@ import type { YardJob } from "@/components/site/yard-jobs";
 import { breadcrumbLd } from "@/lib/seo";
 import { site, phoneHref } from "@/config/site";
 import { cn } from "@/lib/utils";
+import css from "./alive.module.css";
 
 export type Crumb = { name: string; path: string };
 
@@ -113,10 +114,16 @@ export function CtaBand({
   service?: string;
 }) {
   return (
-    <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <Reveal className="fresh mown relative mx-auto max-w-7xl overflow-hidden rounded-xl px-6 py-12 sm:px-12 lg:py-16">
-        <h2 className="font-display relative max-w-[18ch] text-3xl font-extrabold leading-[1.1] sm:text-5xl">{title}</h2>
-        <p className="measure-narrow relative mt-5 text-lg leading-relaxed text-cream/80">{lead}</p>
+    <section className={cn("fresh", css.lawn)} style={{ "--blades": "url(/images/turf.avif)" } as React.CSSProperties}>
+      <div aria-hidden className={css.passes}>
+        {Array.from({ length: 12 }, (_, i) => (
+          <i key={i} className={css.pass} style={{ "--i": i } as React.CSSProperties} />
+        ))}
+      </div>
+      <div aria-hidden className={css.grass} />
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-32">
+        <h2 className="font-display relative max-w-[18ch] text-4xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">{title}</h2>
+        <p className="measure-narrow relative mt-5 text-lg font-medium leading-relaxed">{lead}</p>
         <div className="relative mt-9 flex flex-col gap-3 sm:flex-row">
           <Button asChild variant="cta" size="lg">
             <Link href={service ? `/quote?service=${service}` : "/quote"}>
@@ -129,14 +136,14 @@ export function CtaBand({
             </a>
           </Button>
         </div>
-        <p className="relative mt-8 text-sm text-cream/85">
+        <p className="relative mt-8 text-[15px] font-medium">
           Open {site.hours
             .filter((h) => h.opens)
             .map((h) => `${h.days} ${h.label}`)
             .join(", ")}
           . Estimates are free.
         </p>
-      </Reveal>
+      </div>
     </section>
   );
 }
