@@ -13,7 +13,7 @@ export function ServiceRows({ services, className }: { services: Service[]; clas
     <ul className={cn("border-b-2 border-forest-700", className)}>
       {services.map((service) => (
         <li key={service.slug} className="border-t-2 border-forest-700">
-          <Link href={`/services/${service.slug}`} className="group grid grid-cols-[6.5rem_1fr] gap-x-5 gap-y-2 py-5 sm:grid-cols-[11rem_1fr_auto] sm:items-center sm:gap-x-8">
+          <Link href={`/services/${service.slug}`} className="group grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 min-[375px]:grid-cols-[6.5rem_minmax(0,1fr)] min-[375px]:gap-x-5 gap-y-2 py-5 sm:grid-cols-[11rem_1fr_auto] sm:items-center sm:gap-x-8">
             <span className="relative row-span-2 aspect-4/3 overflow-hidden sm:row-span-1">
               <Image src={service.image} alt="" fill sizes="(min-width: 640px) 176px, 104px" className="object-cover" />
             </span>
