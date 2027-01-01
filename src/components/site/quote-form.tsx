@@ -339,7 +339,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
           </p>
         )}
         <p className="mt-4 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
-          We call once, within one business day. No spam, no obligation.
+          We call once, within one business day. That is the only call you get.
         </p>
       </form>
 

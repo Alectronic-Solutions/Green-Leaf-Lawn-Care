@@ -115,6 +115,16 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
+        <p className="pb-7 text-sm leading-relaxed text-cream/85">
+          Some of the photos are from Pexels, by{" "}
+          {[["Gustavo Fring", 5163431], ["Pew Nguyen", 29952458], ["Yena Kwon", 8200446], ["Max Vakhtbovych", 7031581], ["Paris Lopez", 9620213], ["Clay Elliot", 5524205], ["Kirill Moiseev", 32831211]].map(([name, id], i, all) => (
+            <span key={id}>
+              {i > 0 && (i === all.length - 1 ? " and " : ", ")}
+              <a href={`https://www.pexels.com/photo/${id}/`} target="_blank" rel="noopener noreferrer" className="underline-offset-4 transition-colors hover:text-cream hover:underline">{name}</a>
+            </span>
+          ))}
+          .
+        </p>
       </div>
     </footer>
   );

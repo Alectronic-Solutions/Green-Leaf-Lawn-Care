@@ -234,10 +234,6 @@
   }
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklch, var(--forest-700) 40%, transparent) transparent;
-}
 
 @layer utilities {
   .shadow-top {

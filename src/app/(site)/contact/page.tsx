@@ -17,7 +17,7 @@ export default function ContactPage() {
     <>
       <PageHero
         crumbs={[{ name: "Contact", path: "/contact" }]}
-        job="mow"
+        job="feed"
         title="Talk to a real person"
         lead="Call, text, or send a note. Our office answers during business hours and replies to messages within one business day."
       />

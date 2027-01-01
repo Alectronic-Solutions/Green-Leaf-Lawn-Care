@@ -10,7 +10,7 @@ export const features: { title: string; desc: string; icon: Icon3DName }[] = [
   },
   {
     title: "Re-do guarantee",
-    desc: "If a visit is not right, the crew comes back within 48 hours and fixes it. No charge, no pushback.",
+    desc: "If a visit is not right, the crew comes back within 48 hours and fixes it. You pay nothing for the second trip.",
     icon: "repeat",
   },
   {
@@ -89,7 +89,7 @@ export const values: { title: string; desc: string }[] = [
   },
   {
     title: "Show up when we said we would",
-    desc: "A fixed day, a text on the way, and a text when we finish. Reliability is the product.",
+    desc: "A fixed day, a text on the way, and a text when we finish. If we are running late, you hear it from us first.",
   },
   {
     title: "Leave it cleaner than we found it",
@@ -119,9 +119,9 @@ export const gallery: {
     title: "Crisp edges on a corner lot",
     city: "stockton",
     services: ["lawn-mowing"],
-    summary: "Weekly mowing with hard edging along 300 feet of sidewalk and drive.",
+    summary: "Weekly mowing, with hard edging down both sides of 300 feet of sidewalk.",
     after: "/images/gallery-2.webp",
-    alt: "A manicured front yard with crisp edging along the sidewalk",
+    alt: "A straight sidewalk between trimmed lawn and flower beds",
   },
   {
     title: "Backyard spring reset",
@@ -129,7 +129,7 @@ export const gallery: {
     services: ["spring-cleanup"],
     summary: "Storm debris hauled, beds re-edged, perennials cut back, and the first cut of the season.",
     after: "/images/gallery-1.webp",
-    alt: "A landscaped backyard with green grass and trimmed beds",
+    alt: "A stone path curving through a green backyard",
   },
   {
     title: "Peak-summer color",
@@ -137,7 +137,7 @@ export const gallery: {
     services: ["fertilization", "lawn-mowing"],
     summary: "Heat-safe summer feeding and a raised cut height kept this lawn green through a dry July.",
     after: "/images/summer.webp",
-    alt: "A thick, healthy lawn during peak summer",
+    alt: "A green lawn either side of a paver path in full sun",
   },
   {
     title: "Two-pass fall cleanup",
@@ -145,7 +145,7 @@ export const gallery: {
     services: ["leaf-removal"],
     summary: "One visit in mid-November, a final pass after the oaks dropped, and a lower last cut.",
     after: "/images/fall.webp",
-    alt: "A residential yard during fall leaf cleanup",
+    alt: "A man in a red shirt clearing leaves with a blower beside a house",
   },
   {
     title: "First green-up of the season",
@@ -153,6 +153,6 @@ export const gallery: {
     services: ["fertilization"],
     summary: "February feed with crabgrass pre-emergent, applied before the soil hit 55 degrees.",
     after: "/images/hero.webp",
-    alt: "A striped, deep green front lawn after the first fertilization",
+    alt: "A bright green front lawn in front of a shingled house",
   },
 ];

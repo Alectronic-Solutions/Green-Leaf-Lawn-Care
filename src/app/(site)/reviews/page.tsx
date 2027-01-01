@@ -14,7 +14,7 @@ export default function ReviewsPage() {
     <>
       <PageHero
         crumbs={[{ name: "Reviews", path: "/reviews" }]}
-        job="mow"
+        job="spring"
         title="What customers would tell you"
         lead="Sample reviews written for this demo. Green Leaf is a fictional company, so none of these are real customers or Google reviews."
       />

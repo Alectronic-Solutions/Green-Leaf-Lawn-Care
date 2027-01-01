@@ -1,0 +1,24 @@
+/* A mown stripe along the top with the mower at the end of it.
+   Made by demo-site-tools/scroll.py: edit that and rerun. The bar is the browser's own, so dragging and keys still work. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(html, body)::-webkit-scrollbar { width: 13px; height: 13px; }
+  :is(html, body)::-webkit-scrollbar-track { background: #e3ecd3; }
+  :is(html, body)::-webkit-scrollbar-thumb { min-height: 72px; border: 3px solid #0000; border-radius: 99px; background: #1f5a34; background-clip: padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:is(:hover, :active) { border-width: 2px; background: #0f2417; background-clip: padding-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #0000; }
+  ::-webkit-scrollbar-thumb { border: 3px solid #0000; border-radius: 99px; background: #6f8f6f padding-box; }
+  /* Firefox has its own two settings. In Chrome they would win over the rules above. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: #1f5a34 #e3ecd3; }
+    body * { scrollbar-color: #6f8f6f #0000; scrollbar-width: thin; }
+  }
+}
+@keyframes read-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes read-ride { from { left: -40px; } to { left: calc(100% - 40px); } }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: scroll(root)) {
+    header.absolute::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(90deg, #2f7d3f 0 20px, #74b84b 20px 40px); transform-origin: 0 50%; pointer-events: none; animation: read-line linear both; animation-timeline: scroll(root); }
+    header.absolute::before { content: ""; position: absolute; z-index: 1; top: 100%; left: 0; width: 40px; height: 24px; margin-top: -19px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24' viewBox='0 0 40 24'%3E%3Cpath d='M4 3h3l8 11' fill='none' stroke='%230f2417' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M12 13c0-3 3-4 6-4h10c5 0 7 3 8 8H12z' fill='%23c92a1a'/%3E%3Cpath d='M20 5h8v4h-8z' fill='%230f2417'/%3E%3Ccircle cx='15' cy='19' r='4' fill='%230f2417'/%3E%3Ccircle cx='33' cy='19' r='4' fill='%230f2417'/%3E%3Ccircle cx='15' cy='19' r='1.4' fill='%23c9ef62'/%3E%3Ccircle cx='33' cy='19' r='1.4' fill='%23c9ef62'/%3E%3C/svg%3E"); pointer-events: none; animation: read-ride linear both; animation-timeline: scroll(root); }
+  }
+}

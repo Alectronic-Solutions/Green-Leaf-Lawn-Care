@@ -159,7 +159,7 @@ export const services: Service[] = [
     short: "Leaf removal",
     icon: "fallen-leaf",
     image: "/images/fall.webp",
-    imageAlt: "A residential yard during fall leaf cleanup",
+    imageAlt: "A man in a red shirt clearing leaves with a blower beside a house",
     price: { from: 90, unit: "visit" },
     seasons: ["fall"],
     summary:

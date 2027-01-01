@@ -17,15 +17,15 @@ export default function AboutPage() {
     <>
       <PageHero
         crumbs={[{ name: "About", path: "/about" }]}
-        job="mow"
+        job="aerate"
         title={`A ${site.address.city} company since ${site.foundedYear}`}
-        lead="One truck, one push mower, and a promise to show up when we said we would. That promise is still the whole business plan."
+        lead="One truck, one push mower, and a promise to show up when we said we would. We have more trucks now, and the same promise."
       />
 
       <section className="py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
           <Reveal className="relative aspect-4/5 overflow-hidden sm:aspect-4/3 lg:aspect-4/5">
-            <Image src="/images/technician.webp" alt={`A ${site.shortName} crew member holding a clipboard in front of a house`} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/technician.webp" alt={`A ${site.shortName} crew member in work gloves checking a mower engine`} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </Reveal>
           <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-muted-foreground">
             <h2 className="font-display max-w-[18ch] text-3xl font-extrabold leading-tight text-foreground sm:text-4xl">

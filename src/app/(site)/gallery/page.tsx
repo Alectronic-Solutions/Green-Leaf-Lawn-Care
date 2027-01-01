@@ -30,7 +30,7 @@ export default function GalleryPage() {
         crumbs={[{ name: "Our Work", path: "/gallery" }]}
         job="feed"
         title="What a season can do"
-        lead="Drag the slider to compare before and after. These are example photos made for this concept site, not real customers."
+        lead="Drag the slider to compare before and after. These are example photos, not real customers."
       />
 
       <section className="py-16 lg:py-24">

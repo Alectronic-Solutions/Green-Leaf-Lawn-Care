@@ -35,7 +35,7 @@ export default function NotFound() {
                   </Button>
                 </div>
               </div>
-              <YardScene job="mow" />
+              <YardScene job="storm" />
             </div>
           </section>
           <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">

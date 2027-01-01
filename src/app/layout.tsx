@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Onest } from "next/font/google";
 import "./globals.css";
 import "./reveal.css";
 import "./lines.css";
+import "./scroll.css";
 import { site } from "@/config/site";
 import { DemoChat } from "@/components/site/DemoChat";
 import DemoNotice from "./DemoNotice";
