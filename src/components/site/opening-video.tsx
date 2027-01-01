@@ -22,10 +22,26 @@ export function OpeningVideo() {
     const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || net?.saveData || /2g/.test(net?.effectiveType ?? '')) return
     let wait = 0
-    const go = () => { wait = window.setTimeout(() => setSrc(window.matchMedia(UPRIGHT).matches ? '/video/opening-p.mp4' : '/video/opening.mp4'), 250) }
+    let blob = ''
+    const stop = new AbortController()
+    // iPhones only play a file from a server that can send it in pieces, and this host sends it whole. So it is fetched first, then played from memory.
+    const load = async () => {
+      const file = assetPath(window.matchMedia(UPRIGHT).matches ? '/video/opening-p.mp4' : '/video/opening.mp4')
+      try {
+        const answer = await fetch(file, { signal: stop.signal })
+        if (!answer.ok) throw new Error(String(answer.status))
+        const film = new Blob([await answer.arrayBuffer()], { type: 'video/mp4' })
+        if (stop.signal.aborted) return
+        blob = URL.createObjectURL(film)
+        setSrc(blob)
+      } catch {
+        if (!stop.signal.aborted) setSrc(file)
+      }
+    }
+    const go = () => { wait = window.setTimeout(load, 250) }
     if (document.readyState === 'complete') go()
     else window.addEventListener('load', go, { once: true })
-    return () => { clearTimeout(wait); window.removeEventListener('load', go) }
+    return () => { stop.abort(); clearTimeout(wait); window.removeEventListener('load', go); if (blob) URL.revokeObjectURL(blob) }
   }, [])
 
   // Plays only while it is on screen, and stays stopped once someone has paused it.
@@ -59,7 +75,7 @@ export function OpeningVideo() {
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
           <img {...props} alt="" />
         </picture>
-        {src && <video ref={film} src={assetPath(src)} muted loop playsInline preload="auto" tabIndex={-1} data-on={shown || undefined} onPlaying={() => { setShown(true); setPlaying(true) }} />}
+        {src && <video ref={film} src={src} muted loop playsInline preload="auto" tabIndex={-1} data-on={shown || undefined} onPlaying={() => { setShown(true); setPlaying(true) }} />}
       </div>
       {shown && (
         <button type="button" className="opening-pause" onClick={toggle} aria-label={playing ? 'Pause the video' : 'Play the video'}>
