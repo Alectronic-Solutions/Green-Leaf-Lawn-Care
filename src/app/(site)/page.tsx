@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { OpeningVideo } from "@/components/site/opening-video";
 import { LotPrice } from "@/components/site/lot-price";
 import { YearChart } from "@/components/site/year-chart";
 import { BeforeAfterSlider } from "@/components/site/before-after-slider";
@@ -22,7 +24,27 @@ export default function Home() {
     <>
       <JsonLd data={faqLd(featuredFaqs)} />
 
-      <LotPrice />
+      <section className="opening" aria-labelledby="hero-heading">
+        <OpeningVideo />
+        <div className="opening-words">
+          <h1 id="hero-heading" className="max-w-[11ch] font-display text-[3.1rem] font-extrabold leading-[1] sm:text-7xl xl:text-[5.75rem]">
+            Let us push the mower.
+          </h1>
+          <p className="mt-5 max-w-[27rem] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+            We mow, feed and clean up lawns in {site.address.city} and across {site.region}. Same crew, same day, every week.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button asChild variant="cta" size="lg">
+              <a href="#price">See my price</a>
+            </Button>
+            <a href={phoneHref} className="py-2 text-lg font-semibold underline underline-offset-4">Call {site.phone.display}</a>
+          </div>
+        </div>
+      </section>
+
+      <div id="price" className="follow scroll-mt-4">
+        <LotPrice />
+      </div>
 
       <section className="bg-card py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
