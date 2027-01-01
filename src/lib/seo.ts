@@ -25,7 +25,7 @@ export function buildMetadata({
   const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Lawn Care in ${site.address.city}, ${site.address.region}`;
   const images = image
     ? [{ url: image, alt: title ?? site.name }]
-    : [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}, lawn care in ${site.address.city}, ${site.address.region}` }];
+    : [{ url: "/og.jpg", width: 1200, height: 630, alt: `${site.name}, lawn care in ${site.address.city}, ${site.address.region}` }];
   return {
     title: title ?? { absolute: fullTitle },
     description: desc,

@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/careers", 0.4, "monthly"],
     ["/privacy", 0.2, "yearly"],
     ["/terms", 0.2, "yearly"],
+    ["/accessibility", 0.2, "yearly"],
   ];
 
   return [
