@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { GrassHeight } from "@/components/site/grass-height";
 import { JsonLd } from "@/components/site/json-ld";
 import { Faq } from "@/components/site/faq";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
@@ -84,6 +85,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </Reveal>
         </div>
       </section>
+
+      {service.slug === "lawn-mowing" && <GrassHeight />}
 
       {/* Process */}
       <section className="bg-cream-deep py-20 lg:py-24">

@@ -4,7 +4,7 @@
 .month { transform-origin: left; }
 .now { position: absolute; z-index: 1; top: -0.35rem; bottom: -0.35rem; width: 2px; margin-left: -1px; background: var(--forest-950); pointer-events: none; }
 
-.lawn { position: relative; isolation: isolate; overflow: hidden; color: var(--forest-950); background: color-mix(in oklch, var(--lime) 62%, var(--forest-500)); }
+.lawn { position: relative; isolation: isolate; overflow: clip; color: var(--forest-950); background: color-mix(in oklch, var(--lime) 62%, var(--forest-500)); }
 .grass { position: absolute; inset: 0; z-index: -1; background: var(--blades) center / 340px; mix-blend-mode: soft-light; opacity: 0.9; }
 .passes { position: absolute; inset: 0; z-index: -2; display: grid; grid-template-columns: repeat(var(--n), 1fr); --n: 12; }
 .pass { background: var(--lime); transform-origin: bottom; margin-right: -1px; }
