@@ -10,7 +10,7 @@ const linkClass = "text-cream/85 transition-colors hover:text-cream";
 
 export function SiteFooter() {
   return (
-    <footer className="grain on-dark mt-auto bg-ink pb-24 text-ink-foreground lg:pb-0">
+    <footer className="grain on-dark mt-auto bg-ink pb-24 text-ink-foreground lg:pb-16 min-[1600px]:pb-0">
       <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>

@@ -40,14 +40,17 @@ export function PhotoScene({ dir, count = 1, first = 0, width = 1920, height = 1
   const box = useRef<HTMLSpanElement>(null)
   const stage = useRef<PhotoStage | null>(null)
   const last = useRef<[number, number]>([first, 0])
+  const wake = useRef<(() => void) | null>(null)
   const [ax, ay] = at
 
   useImperativeHandle(handle, () => ({
     to(n, p = 0, jump) {
       last.current = [n, p]
       stage.current?.to(n, p, jump)
+      // A photo other than the plain one is wanted, so the canvas has to run now.
+      if (n !== first) wake.current?.()
     },
-  }), [])
+  }), [first])
 
   useEffect(() => {
     const small = window.matchMedia(phone)
@@ -71,12 +74,22 @@ export function PhotoScene({ dir, count = 1, first = 0, width = 1920, height = 1
       seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen?.disconnect(); start() } }, { rootMargin: '300px' })
       if (box.current?.parentElement) seen.observe(box.current.parentElement)
     }
-    const begin = () => { wait = window.setTimeout(near, 200) }
-    if (document.readyState === 'complete') begin()
-    else window.addEventListener('load', begin, { once: true })
+    // The plain photo is enough until someone moves, so loading the page stays light.
+    const signs = ['pointermove', 'pointerdown', 'wheel', 'keydown', 'scroll'] as const
+    const quiet = () => signs.forEach((s) => window.removeEventListener(s, begin))
+    const begin = () => {
+      quiet()
+      wake.current = null
+      const go = () => { wait = window.setTimeout(near, 0) }
+      if (document.readyState === 'complete') go()
+      else window.addEventListener('load', go, { once: true })
+    }
+    signs.forEach((s) => window.addEventListener(s, begin, { passive: true }))
+    wake.current = begin
+    if (last.current[0] !== first || window.scrollY > 0) begin()
     const change = () => { if (stage.current) start() }
     small.addEventListener('change', change)
-    return () => { clearTimeout(wait); seen?.disconnect(); window.removeEventListener('load', begin); small.removeEventListener('change', change); stage.current?.stop(); stage.current = null }
+    return () => { clearTimeout(wait); seen?.disconnect(); quiet(); wake.current = null; small.removeEventListener('change', change); stage.current?.stop(); stage.current = null }
   }, [dir, count, turn, path, phone, ax, ay])
 
   const { props } = getImageProps({ src: asset(`/photos/${dir}/${first}.avif`), width, height, alt: '', unoptimized: true, ...(lazy ? { loading: 'lazy' as const } : { fetchPriority: 'high' as const, loading: 'eager' as const }) })
