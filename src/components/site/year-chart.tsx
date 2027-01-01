@@ -9,12 +9,12 @@ import css from "./alive.module.css";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const ROWS: { slug: string; runs: number[]; when: string; tone: string }[] = [
-  { slug: "spring-cleanup", runs: [2, 3], when: "March and April", tone: "bg-moss-300" },
-  { slug: "lawn-mowing", runs: [3, 4, 5, 6, 7, 8, 9], when: "Late April through October", tone: "bg-forest-500" },
-  { slug: "fertilization", runs: [3, 4, 5, 6, 7, 8, 9, 10], when: "April through November, five visits", tone: "bg-forest-700" },
-  { slug: "aeration-overseeding", runs: [3, 4, 8, 9], when: "Spring, or best in September and October", tone: "bg-wheat-500" },
-  { slug: "leaf-removal", runs: [9, 10], when: "October and November", tone: "bg-ember" },
-  { slug: "snow-removal", runs: [0, 1, 2, 10, 11], when: "November through March", tone: "bg-[oklch(0.66_0.06_230)]" },
+  { slug: "spring-cleanup", runs: [1, 2], when: "February and March", tone: "bg-moss-300" },
+  { slug: "lawn-mowing", runs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], when: "Weekly March through October, every two or three weeks in winter", tone: "bg-forest-500" },
+  { slug: "fertilization", runs: [1, 3, 5, 8, 10], when: "February, April, June, September and November", tone: "bg-forest-700" },
+  { slug: "aeration-overseeding", runs: [2, 8, 9], when: "Best in September and October, or March", tone: "bg-wheat-500" },
+  { slug: "leaf-removal", runs: [10, 11], when: "November and December", tone: "bg-ember" },
+  { slug: "storm-cleanup", runs: [0, 1, 2, 10, 11], when: "November through March", tone: "bg-[oklch(0.66_0.06_230)]" },
 ];
 
 export function YearChart() {

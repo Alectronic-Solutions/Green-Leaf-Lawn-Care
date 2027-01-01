@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/site/json-ld";
@@ -60,7 +61,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           { name: "Service Areas", path: "/service-areas" },
           { name: city.name, path: `/service-areas/${city.slug}` },
         ]}
-        job={(["mow", "leaves", "feed", "snow", "aerate", "spring"] as const)[cities.indexOf(city) % 6]}
+        job={(["mow", "leaves", "feed", "storm", "aerate", "spring"] as const)[cities.indexOf(city) % 6]}
         title={`Lawn care in ${city.name}, ${site.address.region}`}
         lead={city.home ? `${site.name} is based right here in ${city.name}.` : `Weekly routes through ${city.name}, from our shop in ${site.address.city}.`}
       >
@@ -106,7 +107,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       <section className="py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading title="Sample reviews" lead="Written for this concept site. Not real customers." />
-          <RevealGroup className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+          <RevealGroup className={cn("mt-10 grid gap-x-10 gap-y-8", shown.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2")}>
             {shown.map((r) => (
               <RevealItem key={r.name}>
                 <ReviewCard review={r} />

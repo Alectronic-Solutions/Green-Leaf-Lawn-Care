@@ -1,13 +1,13 @@
 ---
-title: When to aerate your lawn in Minnesota
-description: Why late summer beats spring for core aeration in the Twin Cities, and how to tell whether your lawn needs it.
+title: When to aerate your lawn in the Central Valley
+description: Why early fall beats spring for core aeration around Lodi, and how to tell whether your lawn needs it.
 date: 2026-08-04
 icon: herb
 image: /images/transformation-after.webp
 imageAlt: A thick, even lawn after core aeration and overseeding
 ---
 
-Core aeration is the single most effective thing you can do for a thin lawn in the Twin Cities. Most of the metro sits on clay that packs down under foot traffic, mowers, and months of snow load.
+Core aeration is the single most effective thing you can do for a thin lawn around here. Stockton sits on heavy clay, and even Lodi's sandy loam packs down under foot traffic, mowers, and a wet winter.
 
 ## Signs your lawn needs aeration
 
@@ -16,19 +16,19 @@ Core aeration is the single most effective thing you can do for a thin lawn in t
 - The lawn thins out every summer no matter how much you feed it.
 - There is a spongy layer of thatch more than half an inch thick.
 
-## Why late summer beats spring
+## Why early fall beats spring
 
-The best window is late August through September.
+The best window is mid-September through October.
 
-- **Warm soil, cool air.** Seed germinates fast and new roots grow without heat stress.
+- **Warm soil, cool air.** Seed germinates fast and new roots grow without a 100 degree afternoon to fight.
 - **Fewer weeds.** Crabgrass is finishing its life cycle, so new grass does not have to compete.
-- **A full fall to establish.** New grass has two months to root in before winter.
+- **A full fall to establish.** New grass has until the next June to root in before real heat.
 
 Spring aeration works, but it breaks up the crabgrass pre-emergent barrier. If you aerate in spring, skip the pre-emergent or use one that is safe for new seed.
 
 ## Always overseed afterward
 
-Aeration opens thousands of small holes, which are perfect seed beds. Overseeding right behind the aerator is how you turn a thin lawn into a thick one. Use a Kentucky bluegrass and perennial rye blend for sun, or add fine fescue for shade.
+Aeration opens thousands of small holes, which are perfect seed beds. Overseeding right behind the aerator is how you turn a thin lawn into a thick one. Use a turf-type tall fescue blend for sun, or add fine fescue for shade. Bermuda lawns are the exception: aerate those in late spring, when they are growing.
 
 ## Leave the plugs
 

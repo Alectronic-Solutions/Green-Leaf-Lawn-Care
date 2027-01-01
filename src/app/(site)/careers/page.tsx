@@ -12,10 +12,10 @@ export const metadata = buildMetadata({
 });
 
 const roles: { title: string; type: string; pay: string; icon: Icon3DName; desc: string }[] = [
-  { title: "Lawn care crew member", type: "Seasonal, April to November", pay: "$19 to $23 / hour", icon: "tractor", desc: "Mow, trim, edge and clean up on a steady weekly route. No experience needed. We train you." },
+  { title: "Lawn care crew member", type: "Seasonal, March to November", pay: "$19 to $23 / hour", icon: "tractor", desc: "Mow, trim, edge and clean up on a steady weekly route. No experience needed. We train you." },
   { title: "Crew lead", type: "Full time", pay: "$24 to $29 / hour", icon: "medal", desc: "Run a two-person crew, own your route, and be the face customers know by name." },
-  { title: "Licensed applicator", type: "Seasonal", pay: "$25 to $31 / hour", icon: "seedling", desc: "Handle fertilization and weed control. We pay for your Minnesota applicator license." },
-  { title: "Snow plow operator", type: "Winter, on call", pay: "$28 / hour + storm bonus", icon: "snowflake", desc: "Clear driveways on overnight routes after two-inch snowfalls." },
+  { title: "Licensed applicator", type: "Seasonal", pay: "$25 to $31 / hour", icon: "seedling", desc: "Handle fertilization and weed control. We pay for your California applicator license." },
+  { title: "Storm cleanup crew", type: "Winter, on call", pay: "$26 / hour + storm bonus", icon: "tree", desc: "Clear limbs, leaves and drains the first dry morning after a storm." },
 ];
 
 const perks: { icon: Icon3DName; title: string }[] = [
@@ -68,7 +68,7 @@ export default function CareersPage() {
             <Reveal delay={0.15}>
               <IconList
                 className="mt-10 text-muted-foreground"
-                items={["Must be 18 or older", "Valid driver's license for crew lead and plow roles", "Reliable, on time, and good with customers"]}
+                items={["Must be 18 or older", "Valid driver's license for crew lead and storm roles", "Reliable, on time, and good with customers"]}
               />
             </Reveal>
           </div>

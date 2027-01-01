@@ -5,7 +5,7 @@ import type { Icon3DName } from "@/components/site/icon-3d";
 export const features: { title: string; desc: string; icon: Icon3DName }[] = [
   {
     title: "Licensed and insured",
-    desc: "Licensed for fertilizer and herbicide application in Minnesota. Certificate of insurance on request.",
+    desc: "Licensed for fertilizer and herbicide application in California. Certificate of insurance on request.",
     icon: "shield",
   },
   {
@@ -20,7 +20,7 @@ export const features: { title: string; desc: string; icon: Icon3DName }[] = [
   },
   {
     title: "Local crews",
-    desc: "Based in Maple Grove. Our crews know the soil, the grass, and the weather here.",
+    desc: "Based in Lodi. Our crews know the soil, the grass, and the weather here.",
     icon: "pin",
   },
   {
@@ -70,8 +70,8 @@ export const team: { name: string; role: string; bio: string; icon: Icon3DName }
   },
   {
     name: "Jake Thompson",
-    role: "Crew lead, Maple Grove routes",
-    bio: "Seven seasons with Green Leaf. Knows which Arbor Lakes gates stick and which dogs want a treat.",
+    role: "Crew lead, Lodi routes",
+    bio: "Seven seasons with Green Leaf. Knows which side gates stick and which dogs want a treat.",
     icon: "tractor",
   },
   {
@@ -108,16 +108,16 @@ export const gallery: {
 }[] = [
   {
     title: "Thin lawn to thick turf in six weeks",
-    city: "maple-grove",
+    city: "lodi",
     services: ["aeration-overseeding", "fertilization", "lawn-mowing"],
-    summary: "Core aeration with Kentucky bluegrass overseed, a five-step feeding program, and weekly mowing at 3.5 inches.",
+    summary: "Core aeration with tall fescue overseed, a five-step feeding program, and weekly mowing at 3.5 inches.",
     before: "/images/transformation-before.webp",
     after: "/images/transformation-after.webp",
-    alt: "A Maple Grove lawn before and after six weeks of care",
+    alt: "A Lodi lawn before and after six weeks of care",
   },
   {
     title: "Crisp edges on a corner lot",
-    city: "champlin",
+    city: "stockton",
     services: ["lawn-mowing"],
     summary: "Weekly mowing with hard edging along 300 feet of sidewalk and drive.",
     after: "/images/gallery-2.webp",
@@ -125,15 +125,15 @@ export const gallery: {
   },
   {
     title: "Backyard spring reset",
-    city: "plymouth",
+    city: "woodbridge",
     services: ["spring-cleanup"],
-    summary: "Winter debris hauled, beds re-edged, perennials cut back, and the first cut of the season.",
+    summary: "Storm debris hauled, beds re-edged, perennials cut back, and the first cut of the season.",
     after: "/images/gallery-1.webp",
     alt: "A landscaped backyard with green grass and trimmed beds",
   },
   {
     title: "Peak-summer color",
-    city: "brooklyn-park",
+    city: "galt",
     services: ["fertilization", "lawn-mowing"],
     summary: "Heat-safe summer feeding and a raised cut height kept this lawn green through a dry July.",
     after: "/images/summer.webp",
@@ -141,17 +141,17 @@ export const gallery: {
   },
   {
     title: "Two-pass fall cleanup",
-    city: "new-hope",
+    city: "lockeford",
     services: ["leaf-removal"],
-    summary: "One visit in mid-October, a final pass after the oaks dropped, and a lower last cut.",
+    summary: "One visit in mid-November, a final pass after the oaks dropped, and a lower last cut.",
     after: "/images/fall.webp",
     alt: "A residential yard during fall leaf cleanup",
   },
   {
     title: "First green-up of the season",
-    city: "osseo",
+    city: "morada",
     services: ["fertilization"],
-    summary: "Early spring feed with crabgrass pre-emergent, applied as soon as soil hit 55 degrees.",
+    summary: "February feed with crabgrass pre-emergent, applied before the soil hit 55 degrees.",
     after: "/images/hero.webp",
     alt: "A striped, deep green front lawn after the first fertilization",
   },

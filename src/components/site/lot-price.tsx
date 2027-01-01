@@ -89,7 +89,7 @@ export function LotPrice() {
 
           <fieldset className="mt-3">
             <legend className="sr-only">How often</legend>
-            <div className="grid grid-cols-[auto_1fr_auto] overflow-hidden rounded-xl border border-cream/40">
+            <div className="grid grid-cols-[auto_1fr_auto] overflow-hidden rounded-xl sm:grid-cols-3 border border-cream/40">
               {OPTIONS.map((key, i) => (
                 <label
                   key={key}

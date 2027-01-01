@@ -18,7 +18,7 @@ export default function FaqPage() {
       <JsonLd data={faqLd(faqs)} />
       <PageHero
         crumbs={[{ name: "FAQ", path: "/faq" }]}
-        job="snow"
+        job="storm"
         title="Straight answers before you call"
         lead="The questions homeowners ask us most, answered the same way we would on the phone."
       />

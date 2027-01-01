@@ -41,7 +41,7 @@ export default function ContactPage() {
                 </div>
               ))}
             </dl>
-            <ServiceMap active="maple-grove" className="mt-10" />
+            <ServiceMap active="lodi" className="mt-10" />
           </div>
 
           <Reveal delay={0.1}>

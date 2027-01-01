@@ -1,17 +1,17 @@
 ---
-title: How high should you mow Kentucky bluegrass?
-description: The right mowing height for Minnesota lawns through the season, and why cutting short costs you in July.
+title: How high should you mow tall fescue?
+description: The right mowing height for Central Valley lawns through the year, and why cutting short costs you in July.
 date: 2026-05-22
 icon: tractor
 image: /images/gallery-2.webp
 imageAlt: A freshly mowed lawn with clean stripes and edging
 ---
 
-Kentucky bluegrass is the backbone of most Minnesota lawns, and the most common mistake we see is cutting it too short.
+Most lawns around Lodi are tall fescue, and the most common mistake we see is cutting it too short.
 
 ## The short answer
 
-Mow at **3 to 3.5 inches** for most of the season, and never remove more than one third of the blade in a single cut.
+Mow at **3 to 3.5 inches** for most of the year, and never remove more than one third of the blade in a single cut.
 
 ## Why taller is better
 
@@ -23,10 +23,12 @@ Mow at **3 to 3.5 inches** for most of the season, and never remove more than on
 
 | Season | Height | Why |
 | --- | --- | --- |
-| Spring | 3 inches | Encourages the lawn to thicken as it wakes up |
+| Spring | 3 inches | Keeps up with fast growth without scalping |
 | Summer | 3.5 inches | Shades the soil and reduces heat stress |
-| Fall | 3 inches | Keeps the lawn dense while it stores energy |
-| Last cut | 2.5 inches | Discourages snow mold and voles over winter |
+| Fall | 3 inches | Lets light reach new seed while it fills in |
+| Winter | 2.5 to 3 inches | Helps wet grass dry out between storms |
+
+If your lawn goes straw-colored every winter, it is probably bermuda, not fescue. Bermuda likes to be cut much lower, around 1 to 1.5 inches. Ask us if you are not sure which one you have.
 
 ## Keep the blade sharp
 

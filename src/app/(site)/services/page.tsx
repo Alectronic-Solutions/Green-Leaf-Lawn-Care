@@ -10,7 +10,7 @@ import { site } from "@/config/site";
 
 export const metadata = buildMetadata({
   title: "Lawn Care Services",
-  description: `Mowing, fertilization, aeration, leaf removal, spring cleanup and snow removal in ${site.address.city} and ${site.region}. See starting prices and the seasonal calendar.`,
+  description: `Mowing, fertilization, aeration, leaf removal, spring cleanup and storm cleanup in ${site.address.city} and ${site.region}. See starting prices and the seasonal calendar.`,
   path: "/services",
 });
 
@@ -40,7 +40,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="What your lawn needs, when it needs it"
-            lead="Minnesota turf has a short growing window. This is the calendar our crews follow for most lawns in the metro."
+            lead="Valley grass grows hardest in spring and fall. This is the calendar our crews follow for most lawns around here."
           />
           <Reveal className="mt-12">
             <YearChart />

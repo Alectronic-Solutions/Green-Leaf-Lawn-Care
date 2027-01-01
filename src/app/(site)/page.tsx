@@ -27,7 +27,7 @@ export default function Home() {
       <section className="bg-card py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            title="A Minnesota lawn, month by month"
+            title="A Lodi lawn, month by month"
             lead="Six services, each at the time of year it actually works. Book one, or hand us the whole year."
           />
           <div className="mt-10">
@@ -45,8 +45,8 @@ export default function Home() {
           />
           <div>
             <SectionHeading
-              title="Thin in April, thick by June"
-              lead="Drag across the photo. This is the plan we use on a lawn coming out of a rough winter: aerate and overseed with Kentucky bluegrass, feed it in five steps, and mow at 3.5 inches so the new grass shades out weeds."
+              title="Thin in September, thick by November"
+              lead="Drag across the photo. This is the plan we use on a lawn coming out of a hard summer: aerate and overseed with tall fescue, feed it in five steps, and mow at 3.5 inches so the new grass shades out weeds."
             />
             <p className="mt-5 text-[15px] text-muted-foreground">Example images made for this concept site.</p>
             <p className="mt-6">
@@ -82,7 +82,7 @@ export default function Home() {
       <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            title="Nine cities, nine kinds of soil"
+            title="Nine towns, nine kinds of soil"
             lead={`We are based in ${site.address.city}. Pick your city to see what we watch for on lawns there.`}
           />
           <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">

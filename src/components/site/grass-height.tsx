@@ -39,7 +39,7 @@ const ROOTS = Array.from({ length: 5 }, (_, k) => ({
 function read(h: number) {
   if (h < 2) return ["Scalped", "Too little leaf to feed the roots. Bare soil heats up and weeds get the light."];
   if (h < 2.5) return ["Too short for summer", "Fine for the last cut in fall. In July it browns first."];
-  if (h < 3) return ["Last cut of the year", "About 2.5 inches going into winter helps keep snow mold and voles away."];
+  if (h < 3) return ["A little short", "Fine in the cool months. By June it leaves the soil bare to the sun."];
   if (h <= 3.5) return ["Right where we mow", "3 inches in spring and fall, 3.5 in the heat. It shades its own soil and holds water."];
   return ["Getting long", "It starts to lie down and stay damp. Take off a third at most, then the rest next week."];
 }

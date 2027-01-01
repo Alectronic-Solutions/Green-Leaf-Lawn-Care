@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       <p>
         {site.legalName} (&ldquo;{site.shortName},&rdquo; &ldquo;we,&rdquo;
         &ldquo;us,&rdquo; or &ldquo;our&rdquo;) provides residential lawn care
-        services in the northwest Twin Cities metro. Our principal place of
+        services in and around Lodi, California. Our principal place of
         business is {addressLine}. You can reach
         us at{" "}
         <a href={mailHref}>{site.email}</a>{" "}

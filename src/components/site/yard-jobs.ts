@@ -1,4 +1,4 @@
-export type YardJob = "mow" | "feed" | "aerate" | "leaves" | "spring" | "snow";
+export type YardJob = "mow" | "feed" | "aerate" | "leaves" | "spring" | "storm";
 
 export const JOB_BY_SERVICE: Record<string, YardJob> = {
   "lawn-mowing": "mow",
@@ -6,5 +6,5 @@ export const JOB_BY_SERVICE: Record<string, YardJob> = {
   "aeration-overseeding": "aerate",
   "leaf-removal": "leaves",
   "spring-cleanup": "spring",
-  "snow-removal": "snow",
+  "storm-cleanup": "storm",
 };

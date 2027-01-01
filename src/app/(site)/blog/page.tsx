@@ -8,7 +8,7 @@ import { site } from "@/config/site";
 
 export const metadata = buildMetadata({
   title: "Lawn Care Tips",
-  description: `Practical lawn care advice for Minnesota homeowners from the crews at ${site.name}.`,
+  description: `Practical lawn care advice for Central Valley homeowners from the crews at ${site.name}.`,
   path: "/blog",
 });
 
@@ -20,7 +20,7 @@ export default function BlogPage() {
         crumbs={[{ name: "Lawn Care Tips", path: "/blog" }]}
         job="aerate"
         title="Advice from the crew"
-        lead="What we have learned from mowing, feeding and seeding thousands of Minnesota lawns. No sales pitch, just what works here."
+        lead="What we have learned from mowing, feeding and seeding thousands of Valley lawns. No sales pitch, just what works here."
       />
       <section className="py-16 lg:py-24">
         <RevealGroup className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

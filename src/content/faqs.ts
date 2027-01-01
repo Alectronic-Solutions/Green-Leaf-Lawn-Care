@@ -14,7 +14,7 @@ export const faqs: Faq[] = [
     topic: "Getting started",
     featured: true,
     q: "Which areas do you serve?",
-    a: "Maple Grove, Plymouth, Brooklyn Park, Osseo, Champlin, Dayton, Brooklyn Center, New Hope, and Crystal. If you are just outside those cities, call us. We add neighborhoods as crews expand.",
+    a: "Lodi, Woodbridge, Acampo, Lockeford, Clements, Galt, Morada, Linden, and north and central Stockton. If you are just outside those towns, call us. We add neighborhoods as crews expand.",
   },
   {
     topic: "Getting started",
@@ -47,7 +47,7 @@ export const faqs: Faq[] = [
     topic: "Products and safety",
     featured: true,
     q: "Are you licensed and insured?",
-    a: "Yes. We carry general liability insurance and are licensed for fertilizer and herbicide application in Minnesota. We can send a certificate of insurance to your HOA or property manager on request.",
+    a: "Yes. We carry general liability insurance and are licensed for fertilizer and herbicide application in California. We can send a certificate of insurance to your HOA or property manager on request.",
   },
   {
     topic: "Products and safety",

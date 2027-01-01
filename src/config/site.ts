@@ -10,7 +10,7 @@ export const site = {
   legalName: "Green Leaf Lawn Care, LLC",
   tagline: "Residential lawn care, done right the first time.",
   description:
-    "Residential lawn care for Maple Grove and the northwest Twin Cities. Weekly mowing, fertilization, aeration, and seasonal cleanup with upfront pricing and the same crew every visit.",
+    "Residential lawn care for Lodi and the towns around it. Weekly mowing, fertilization, aeration, and seasonal cleanup with upfront pricing and the same crew every visit.",
 
   // Public URL of the deployed site, without a trailing slash. Set
   // NEXT_PUBLIC_SITE_URL at build time when moving to a custom domain.
@@ -20,19 +20,19 @@ export const site = {
   basePath,
 
   phone: {
-    display: "(763) 555-0142",
-    e164: "+17635550142",
+    display: "(209) 555-0154",
+    e164: "+12095550154",
   },
   email: "hello@greenleaflawncare.example",
   address: {
     street: "1482 Oak Ridge Avenue",
-    city: "Maple Grove",
-    region: "MN",
-    postalCode: "55369",
+    city: "Lodi",
+    region: "CA",
+    postalCode: "95242",
     country: "US",
   },
-  geo: { lat: 45.0725, lng: -93.4555 },
-  region: "the northwest Twin Cities",
+  geo: { lat: 38.1302, lng: -121.2724 },
+  region: "northern San Joaquin County",
   hours: [
     { days: "Mon to Fri", schemaDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "18:00", label: "7am to 6pm" },
     { days: "Saturday", schemaDays: ["Saturday"], opens: "08:00", closes: "16:00", label: "8am to 4pm" },

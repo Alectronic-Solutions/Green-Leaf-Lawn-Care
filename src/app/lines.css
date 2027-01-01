@@ -1,0 +1,11 @@
+/* Softer lines. Rules thin out at both ends, like the edge of a mowed stripe.
+   Form fields, buttons and table cells keep solid lines so they stay easy to see. */
+@media (forced-colors: none) {
+  :is(main, footer) :is(.border-t, .border-b, .border-y):not(input, select, textarea, button, label, th, td, tr, [role="tab"], [role="radio"], [class*="rounded"], .border) { border-image: linear-gradient(to right, transparent, color-mix(in srgb, currentColor 28%, transparent) 10%, color-mix(in srgb, currentColor 28%, transparent) 60%, transparent) 1; }
+  :is(main, footer) :is(.border-t-2, .border-b-2, .border-y-2, .border-t-4, .border-b-4):not(input, select, textarea, button, label, th, td, tr, [role="tab"], [role="radio"], [class*="rounded"], .border) { border-image: linear-gradient(to right, var(--moss-500, #6a9a3a), color-mix(in srgb, currentColor 22%, transparent) 50%, transparent) 1; }
+  :is(main, footer) :is(.divide-y > * + *):not(input, select, textarea, button, label, th, td, tr, [role="tab"], [role="radio"], [class*="rounded"], .border) { border-image: linear-gradient(to right, transparent, color-mix(in srgb, currentColor 28%, transparent) 10%, color-mix(in srgb, currentColor 28%, transparent) 60%, transparent) 1; }
+  footer:is(.border-t, .border-t-2) { border-image: linear-gradient(to right, var(--moss-500, #6a9a3a), color-mix(in srgb, currentColor 22%, transparent) 50%, transparent) 1; }
+  :is(main, footer) :is(.border-l, .border-r):not(.border-t, .border-b, .border-y):not(input, select, textarea, button, label, th, td, tr, [role="tab"], [role="radio"], [class*="rounded"], .border) { border-image: linear-gradient(to bottom, transparent, color-mix(in srgb, currentColor 24%, transparent) 20%, color-mix(in srgb, currentColor 24%, transparent) 80%, transparent) 1; }
+  main .border:not(input, select, textarea, button, a, label, span, th, td, [role], [class*="border-t-"]) { border-color: color-mix(in srgb, currentColor 14%, transparent); }
+  main :is(tr, th, td) { border-color: color-mix(in srgb, currentColor 26%, transparent); }
+}

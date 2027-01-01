@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Bricolage_Grotesque, Onest } from "next/font/google";
 import "./globals.css";
 import "./reveal.css";
+import "./lines.css";
 import { site } from "@/config/site";
 import { DemoChat } from "@/components/site/DemoChat";
 import DemoNotice from "./DemoNotice";

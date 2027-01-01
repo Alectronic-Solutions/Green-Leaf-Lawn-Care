@@ -282,7 +282,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="q-phone">Phone</Label>
-              <Input id="q-phone" type="tel" autoComplete="tel" placeholder="(763) 555-0123" value={form.phone} onChange={(e) => update("phone", e.target.value)} {...field("phone")} />
+              <Input id="q-phone" type="tel" autoComplete="tel" placeholder="(209) 555-0123" value={form.phone} onChange={(e) => update("phone", e.target.value)} {...field("phone")} />
               {errorText("phone")}
             </div>
           </div>
