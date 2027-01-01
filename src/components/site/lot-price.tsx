@@ -7,16 +7,16 @@ import { getService, services } from "@/content/services";
 import { FREQUENCIES, LOT_TIERS, firstVisitPrice, visitPrice } from "@/lib/pricing";
 import { site, phoneHref } from "@/config/site";
 import { track } from "@/lib/analytics";
-import { SceneFrames, type SceneHandle } from "@/components/site/scene-frames";
+import { PhotoScene, type PhotoHandle } from "@/components/site/photo-scene";
+import type { Path } from "@/lib/photo-gl";
 import { cn } from "@/lib/utils";
 
-// The homepage opening: a lot modeled to scale. Every light and dark stripe is
-// one real pass of a 52-inch mower, so a bigger lot shows exactly how much more
-// mowing it takes, next to what that costs. The mower cuts it as you scroll.
+// The homepage opening: a real lot of the size you pick, seen from a drone, next to
+// what it costs. Every strip is a pass of the mower, and they get cut as you scroll.
 
 const DECK_FT = 52 / 12;
-/** Pictures per lot size in public/scenes/lot, from the first pass to the last. */
-const STEPS = 7;
+/** The drone drops a little closer as the page scrolls. */
+const drone: Path = (_, p) => ({ x: -0.03 * p, z: 0.22 * p, zoom: 1 + 0.08 * p });
 
 const passesFor = (sqft: number) => Math.round(Math.sqrt(sqft) / DECK_FT);
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -28,19 +28,18 @@ export function LotPrice() {
   const [freq, setFreq] = useState<(typeof OPTIONS)[number]>("weekly");
   const lot = LOT_TIERS[index];
   const price = visitPrice(mowing, lot, freq);
-  const scene = useRef<SceneHandle>(null);
-  const shown = useRef(index);
+  /** The lot picked before this one stays underneath until the new one has faded in. */
+  const [before, setBefore] = useState(index);
+  const scene = useRef<PhotoHandle>(null);
 
   useEffect(() => {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const step = () => (still ? 3 : Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.85))) * (STEPS - 1));
-    const base = index * STEPS;
-    if (shown.current !== index) {
-      shown.current = index;
-      scene.current?.swap(base + step(), base, base + STEPS - 1);
-    } else scene.current?.to(base + step(), true);
-    if (still) return;
-    const onScroll = () => scene.current?.to(base + step());
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return scene.current?.to(1, 0, true);
+    const show = (jump?: boolean) => {
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.55)));
+      scene.current?.to(p, p, jump);
+    };
+    show(true);
+    const onScroll = () => show();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [index]);
@@ -59,7 +58,9 @@ export function LotPrice() {
         </div>
 
         <div className="lot-view">
-          <SceneFrames handle={scene} dir="lot" count={LOT_TIERS.length * STEPS} first={STEPS} range={[STEPS, 2 * STEPS - 1]} phoneStep={1} width={1200} height={1050} className="lot-picture" />
+          {[...new Set([before, index])].map((i) => (
+            <PhotoScene key={i} handle={i === index ? scene : null} dir={`lot/${i}`} count={2} turn="mow" width={1500} height={1400} path={drone} phone="(max-width: 767px)" className={cn("lot-photo", i === index && before !== index && "lot-photo-in")} />
+          ))}
         </div>
 
         <div className="lot-controls">
@@ -82,7 +83,7 @@ export function LotPrice() {
             step={1}
             value={index}
             aria-valuetext={`${lot.label}, about ${fmt(lot.sqft)} square feet, $${price} a visit`}
-            onChange={(e) => setIndex(Number(e.target.value))}
+            onChange={(e) => { setBefore(index); setIndex(Number(e.target.value)); }}
             className="lot-range"
           />
 

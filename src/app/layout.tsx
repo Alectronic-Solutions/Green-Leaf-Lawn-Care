@@ -5,6 +5,7 @@ import "./globals.css";
 import { site } from "@/config/site";
 import { DemoChat } from "@/components/site/DemoChat";
 import DemoNotice from "./DemoNotice";
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/site/sample-bar';
 
 const onest = Onest({
   variable: "--font-onest",
@@ -45,8 +46,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { ga4Id, plausibleDomain } = site.analytics;
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
+      </head>
       <body className={`${onest.variable} ${bricolage.variable} font-sans antialiased`}>
+        <SampleBar />
         {children}
         <DemoNotice />
         <DemoChat

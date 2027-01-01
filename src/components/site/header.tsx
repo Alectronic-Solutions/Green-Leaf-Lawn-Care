@@ -74,12 +74,13 @@ export function SiteHeader() {
   }, []);
 
   // Transparent with light text only while sitting over the homepage hero.
-  const overHero = pathname === "/" && !scrolled && !open;
+  const overHero = false;
 
   return (
-    <header
+    <div className="sticky top-0 z-50 h-0">
+      <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color,color] duration-(--dur-ui)",
+        "absolute inset-x-0 top-0 transition-[background-color,box-shadow,border-color,color] duration-(--dur-ui)",
         overHero
           ? "border-b border-transparent text-foreground"
           : "border-b border-border/70 bg-cream/85 text-foreground shadow-soft backdrop-blur-xl"
@@ -184,5 +185,6 @@ export function SiteHeader() {
         </Dialog.Root>
       </div>
     </header>
+      </div>
   );
 }

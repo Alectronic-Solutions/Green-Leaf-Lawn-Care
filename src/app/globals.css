@@ -527,10 +527,8 @@
 }
 
 /* ------------------------------------------------------------------
-   Homepage lot (src/components/site/lot-price.tsx). A modeled
-   lot, one rendered picture per lot size and scroll step. The camera
-   swings around while the mower works. With reduced motion it stands
-   still.
+   Homepage lot (src/components/site/lot-price.tsx). An aerial photo of
+   a lot that size. It runs to the edge of the screen on computers.
    ------------------------------------------------------------------ */
 .lot-hero {
   overflow: hidden;
@@ -552,9 +550,11 @@
 }
 .lot-view {
   position: relative;
-  height: 15.5rem;
+  height: 17rem;
+  margin-top: 1rem;
 }
-.lot-picture { position: absolute !important; left: 50%; bottom: -3.4rem; width: 23rem; transform: translateX(-50%); }
+.lot-photo { position: absolute !important; inset: 0; }
+.lot-photo-in { animation: page-in 0.45s ease both; z-index: 1; }
 
 .lot-range {
   -webkit-appearance: none;
@@ -602,7 +602,6 @@
 @media (min-width: 640px) {
   .lot-head, .lot-controls { padding-inline: 1.5rem; }
   .lot-view { height: 26rem; }
-  .lot-picture { width: 36rem; bottom: -5rem; }
 }
 @media (min-width: 1024px) {
   .lot-hero { padding-top: 0; }
@@ -615,23 +614,87 @@
     padding: 8rem 2rem 3rem;
   }
   .lot-head, .lot-controls { grid-column: 1; padding-inline: 0; }
-  .lot-head { width: 34rem; }
+  .lot-head { width: auto; }
   .lot-controls { background: none; padding-block: 2rem 0; align-self: end; }
-  .lot-view { grid-column: 2; grid-row: 1 / 3; height: auto; margin-block: -8rem -3rem; }
-  .lot-picture { left: -2.5rem; width: calc(100% + 3.5rem + max(0px, 50vw - 40rem)); bottom: auto; top: 50%; transform: translateY(-46%); }
+  .lot-view { grid-column: 2; grid-row: 1 / 3; height: auto; margin-block: -8rem -3rem; margin-right: calc(-2rem - max(0px, 50vw - 40rem)); }
 }
 
-/* The front yard on inner pages (src/components/site/yard-scene.tsx). The picture has soft empty edges, so it runs past its box. */
-.yard { position: relative; height: 15rem; }
-.yard-picture { position: absolute !important; left: 50%; top: 50%; width: 23rem; transform: translate(-50%, -50%); }
-@media (min-width: 640px) { .yard { height: 22rem; } .yard-picture { width: 32rem; } }
+/* The front yard on inner pages (src/components/site/yard-scene.tsx). Full width under the words on phones, out to the edge beside them on computers. */
+.yard { height: 16rem; margin: 2rem -1rem 0; }
+@media (min-width: 640px) { .yard { height: 24rem; margin-inline: -1.5rem; } }
 @media (min-width: 1024px) {
-  .yard { height: auto; align-self: stretch; margin-block: -6rem -5rem; }
-  .yard-picture { left: 54%; width: min(46rem, 122%); }
+  .yard { height: auto; align-self: stretch; margin: -9rem calc(-2rem - max(0px, 50vw - 40rem)) -5rem 2rem; }
 }
 
-/* Rendered 3D scenes: the canvas sits exactly over the first picture and replaces it once a frame is drawn. */
-.scene-frames { position: relative; pointer-events: none; }
-.scene-frames img, .scene-frames canvas { display: block; width: 100%; height: auto; }
-.scene-frames canvas { position: absolute; inset: 0; }
-.scene-frames:has(canvas[data-on]) img { visibility: hidden; }
+/* Thin sample site bar. Set the three colors to match the site (text needs 4.5:1 on the background). */
+:root { --sample-bar: 32px; }
+html[data-sample-bar='closed'] { --sample-bar: 0px; }
+.sample-bar {
+  --sb-bg: #cdef5f;
+  --sb-text: #14261b;
+  --sb-link: #14261b;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 40px 0 12px;
+  overflow: hidden;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font-size: 14px;
+  line-height: 32px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sample-bar p { margin: 0; font: inherit; color: inherit; }
+.sample-bar a {
+  color: var(--sb-link);
+  font-weight: 600;
+  line-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sample-bar button {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sample-bar button:hover { opacity: 0.75; }
+.sample-bar :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.sample-bar svg { display: block; width: 12px; height: 12px; }
+.sample-bar .sb-short { display: none; }
+html[data-sample-bar='closed'] .sample-bar { display: none; }
+html:not([data-sample-bar]) .sample-bar button { display: none; }
+@media (max-width: 719px) {
+  .sample-bar .sb-long { display: none; }
+  .sample-bar .sb-short { display: inline; }
+}
+@media (max-width: 359px) {
+  .sample-bar { gap: 8px; font-size: 13px; padding-left: 8px; padding-right: 34px; }
+}
+@media print { .sample-bar { display: none; } }
+@media (forced-colors: active) { .sample-bar { border-bottom: 1px solid; } }
+
+/* Photographs with depth (PhotoScene). The canvas sits exactly over the picture and shows once it has drawn. */
+.photo-scene { position: relative; overflow: hidden; pointer-events: none; }
+.photo-scene picture, .photo-scene span { display: contents; }
+.photo-scene img, .photo-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
+.photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
+.photo-scene canvas[data-on] { opacity: 1; }
