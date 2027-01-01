@@ -29,3 +29,7 @@
 @media (min-width:768px){.launcher{right:1.5rem;bottom:calc(1.5rem + var(--chat-lift-tablet,0px))}.panel{inset:auto 1.5rem 1.5rem auto;width:24rem;height:min(38rem,calc(100dvh - 7rem));border:1px solid var(--chat-line);border-radius:var(--chat-radius);box-shadow:0 20px 60px rgb(0 0 0/.35)}}
 @media (min-width:1024px){.launcher{bottom:1.5rem}}
 @media print{.launcher,.panel{display:none}}
+
+/* On a phone the price picker fills the first screen, so the chat button waits until the page moves. */
+@media (max-width: 639px) { @supports (animation-timeline: scroll()) { .launcher { animation: late linear both; animation-timeline: scroll(root); animation-range: 0 120px; } } }
+@keyframes late { 0%, 99% { visibility: hidden; opacity: 0; } 100% { visibility: visible; opacity: 1; } }
