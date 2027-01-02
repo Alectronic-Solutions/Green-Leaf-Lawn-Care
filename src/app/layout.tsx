@@ -1,20 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist, Fraunces } from "next/font/google";
+import { Bricolage_Grotesque, Onest } from "next/font/google";
 import "./globals.css";
+import "./reveal.css";
+import "./lines.css";
+import "./scroll.css";
 import { site } from "@/config/site";
+import { DemoChat } from "@/components/site/DemoChat";
 import DemoNotice from "./DemoNotice";
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/site/sample-bar';
+import ThankYou from '@/components/site/ThankYou';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const onest = Onest({
+  variable: "--font-onest",
   subsets: ["latin"],
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -36,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#26492f",
+  themeColor: "#c9ec54",
   width: "device-width",
   initialScale: 1,
 };
@@ -44,10 +50,47 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { ga4Id, plausibleDomain } = site.analytics;
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${fraunces.variable} font-sans antialiased`}>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
+      </head>
+      <body className={`${onest.variable} ${bricolage.variable} font-sans antialiased`}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+        >
+          Skip to main content
+        </a>
+        <SampleBar />
         {children}
         <DemoNotice />
+        <ThankYou />
+        <DemoChat
+          site="green-leaf"
+          name="Green Leaf"
+          note="AI assistant for a fictional lawn company. It can make mistakes, and it cannot book a visit."
+          greeting="Hi! Tell me your lot size or what your lawn looks like, and I'll give you a price or a next step."
+          starters={["What does a 1/2 acre cost to mow?", "My lawn is patchy. What now?", "When should I aerate?"]}
+          base={site.basePath}
+          pages={{
+            "/quote": "the quote form",
+            "/services": "the Services page",
+            "/service-areas": "the Service Areas page",
+            "/faq": "the FAQ",
+            "/contact": "the Contact page",
+          }}
+          theme={{
+            "--chat-main": "#26492f",
+            "--chat-on-main": "#fdfbf4",
+            "--chat-paper": "#fdfcf7",
+            "--chat-card": "#e6eedd",
+            "--chat-ink": "#14261b",
+            "--chat-line": "rgb(20 38 27 / 0.25)",
+            "--chat-radius": "10px",
+            "--chat-font": "var(--font-onest), system-ui, sans-serif",
+            "--chat-head-font": "var(--font-bricolage), system-ui, sans-serif",
+          }}
+        />
         {ga4Id && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} strategy="afterInteractive" />

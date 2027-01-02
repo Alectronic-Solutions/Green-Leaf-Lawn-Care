@@ -1,63 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Icon3D } from "@/components/site/icon-3d";
-import { Monogram, Stars } from "@/components/site/page-parts";
 import { formatFrom, type Service } from "@/content/services";
 import type { City } from "@/content/cities";
 import { getCity } from "@/content/cities";
 import { getService } from "@/content/services";
-import { formatReviewDate, type Review } from "@/content/reviews";
+import { type Review } from "@/content/reviews";
 import { cn } from "@/lib/utils";
 
-export function ServiceCard({ service, className }: { service: Service; className?: string }) {
+/** Services as a ruled list: picture, what it is, where the price starts. */
+export function ServiceRows({ services, className }: { services: Service[]; className?: string }) {
   return (
-    <Link
-      href={`/services/${service.slug}`}
-      className={cn(
-        "group lift flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft hover:border-primary/30",
-        className
-      )}
-    >
-      <div className="relative aspect-16/10 overflow-hidden">
-        <Image
-          src={service.image}
-          alt={service.imageAlt}
-          fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-(--dur-reveal) group-hover:scale-[1.04]"
-        />
-        <div className="absolute inset-0 bg-linear-to-t from-forest-950/35 to-transparent" />
-      </div>
-      <div className="relative flex flex-1 flex-col p-6 pt-9">
-        <Icon3D name={service.icon} size={60} float className="absolute -top-9 left-5" />
-        <h3 className="text-lg font-semibold leading-snug">{service.name}</h3>
-        <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted-foreground">{service.summary}</p>
-        <div className="mt-5 flex items-center justify-between gap-4 border-t border-border pt-4">
-          <span className="text-sm text-muted-foreground">
-            From <span className="font-semibold text-foreground nowrap">{formatFrom(service)}</span>
-          </span>
-          <span className="arrow-link text-sm font-semibold text-primary">Details</span>
-        </div>
-      </div>
-    </Link>
+    <ul className={cn("border-b-2 border-forest-700", className)}>
+      {services.map((service) => (
+        <li key={service.slug} className="border-t-2 border-forest-700">
+          <Link href={`/services/${service.slug}`} className="group grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 min-[375px]:grid-cols-[6.5rem_minmax(0,1fr)] min-[375px]:gap-x-5 gap-y-2 py-5 sm:grid-cols-[11rem_1fr_auto] sm:items-center sm:gap-x-8">
+            <span className="relative row-span-2 aspect-4/3 overflow-hidden sm:row-span-1">
+              <Image src={service.image} alt="" fill sizes="(min-width: 640px) 176px, 104px" className="object-cover" />
+            </span>
+            <span>
+              <span className="font-display block text-xl font-extrabold leading-snug underline-offset-4 group-hover:underline sm:text-2xl">{service.name}</span>
+              <span className="measure mt-1.5 block leading-relaxed text-muted-foreground">{service.summary}</span>
+            </span>
+            <span className="text-lg font-semibold text-primary nowrap sm:text-right">From {formatFrom(service)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export function CityCard({ city, className }: { city: City; className?: string }) {
   return (
-    <Link
-      href={`/service-areas/${city.slug}`}
-      className={cn(
-        "group lift flex min-w-0 items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-soft hover:border-primary/30",
-        className
-      )}
-    >
-      <Icon3D name={city.home ? "house" : "pin"} size={36} float />
-      <span className="min-w-0 flex-1">
-        <span className="block font-semibold">{city.name}</span>
-        <span className="line-clamp-1 text-sm text-muted-foreground">{city.lawnNote}</span>
-      </span>
-      <span aria-hidden className="arrow-link text-primary" />
+    <Link href={`/service-areas/${city.slug}`} className={cn("group block border-t border-forest-700/40 py-3.5", className)}>
+      <span className="block text-lg font-semibold underline-offset-4 group-hover:underline">{city.name}</span>
+      <span className="block text-[15px] text-muted-foreground">{city.lawnNote}</span>
     </Link>
   );
 }
@@ -66,21 +42,16 @@ export function ReviewCard({ review, className }: { review: Review; className?: 
   const city = getCity(review.city);
   const service = getService(review.service);
   return (
-    <figure className={cn("lift flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-soft", className)}>
-      <div className="flex items-center justify-between gap-3">
-        <Stars rating={review.rating} size={18} />
-        <span className="text-xs text-muted-foreground">{formatReviewDate(review.date)}</span>
-      </div>
-      <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-foreground/85">
+    <figure className={cn("border-t-2 border-forest-700 pt-5", className)}>
+      <blockquote className="text-lg leading-relaxed">
         “{review.text}”
       </blockquote>
-      <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4">
-        <Monogram name={review.name} />
+      <figcaption className="mt-3">
         <span className="min-w-0">
           <span className="block text-sm font-semibold">{review.name}</span>
-          <span className="block text-xs text-muted-foreground">
-            {city?.name ?? ""}
-            {service ? ` · ${service.short.charAt(0).toUpperCase() + service.short.slice(1)}` : ""}
+          <span className="block text-sm text-muted-foreground">
+            Sample review{city ? `, ${city.name}` : ""}
+            {service ? `, ${service.short.charAt(0).toUpperCase() + service.short.slice(1)}` : ""}
           </span>
         </span>
       </figcaption>

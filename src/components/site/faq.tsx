@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 // server, so the markup lives next to the content it describes.
 export function Faq({ items, className }: { items: { q: string; a: string }[]; className?: string }) {
   return (
-    <Accordion type="single" collapsible className={cn("divide-y divide-border rounded-3xl border border-border bg-card px-5 shadow-soft sm:px-7", className)}>
+    <Accordion type="single" collapsible className={cn("divide-y divide-forest-800/25 border-y border-forest-800/25", className)}>
       {items.map((faq, i) => (
         <AccordionItem key={faq.q} value={`item-${i}`} className="border-0">
           <AccordionTrigger className="py-5 text-base font-semibold sm:text-[17px]">{faq.q}</AccordionTrigger>

@@ -1,12 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ReviewCard } from "@/components/site/cards";
 import { reviews } from "@/content/reviews";
 import { services } from "@/content/services";
 import { cn } from "@/lib/utils";
-import { DURATION, EASE_SOFT } from "@/lib/motion";
 
 export function ReviewBrowser() {
   const [service, setService] = useState("all");
@@ -31,22 +29,11 @@ export function ReviewBrowser() {
           </button>
         ))}
       </div>
-      <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {shown.map((r) => (
-            <motion.div
-              layout
-              key={r.name + r.date}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: DURATION.ui, ease: EASE_SOFT }}
-            >
-              <ReviewCard review={r} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      <div className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        {shown.map((r) => (
+          <ReviewCard key={r.name + r.date} review={r} />
+        ))}
+      </div>
     </div>
   );
 }

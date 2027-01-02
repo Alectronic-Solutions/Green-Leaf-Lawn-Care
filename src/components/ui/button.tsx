@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-[transform,background-color,box-shadow,color,border-color] duration-(--dur-ui) disabled:pointer-events-none disabled:opacity-50 [&_img]:pointer-events-none shrink-0 outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 aria-invalid:border-destructive hover:-translate-y-px active:translate-y-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-[transform,background-color,box-shadow,color,border-color] duration-(--dur-ui) disabled:pointer-events-none disabled:opacity-50 [&_img]:pointer-events-none shrink-0 outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 aria-invalid:border-destructive hover:-translate-y-px active:translate-y-0",
   {
     variants: {
       variant: {
@@ -22,7 +22,7 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-accent hover:text-accent-foreground hover:translate-y-0",
         glass:
-          "border border-cream/35 bg-cream/10 text-cream backdrop-blur-md hover:bg-cream/20",
+          "border border-cream/60 bg-cream/5 text-cream backdrop-blur-md hover:bg-cream/15",
         link: "text-primary underline-offset-4 hover:underline hover:translate-y-0",
       },
       size: {

@@ -5,12 +5,12 @@ import type { Icon3DName } from "@/components/site/icon-3d";
 export const features: { title: string; desc: string; icon: Icon3DName }[] = [
   {
     title: "Licensed and insured",
-    desc: "Licensed for fertilizer and herbicide application in Minnesota. Certificate of insurance on request.",
+    desc: "Licensed for fertilizer and herbicide application in California. Certificate of insurance on request.",
     icon: "shield",
   },
   {
     title: "Re-do guarantee",
-    desc: "If a visit is not right, the crew comes back within 48 hours and fixes it. No charge, no pushback.",
+    desc: "If a visit is not right, the crew comes back within 48 hours and fixes it. You pay nothing for the second trip.",
     icon: "repeat",
   },
   {
@@ -20,7 +20,7 @@ export const features: { title: string; desc: string; icon: Icon3DName }[] = [
   },
   {
     title: "Local crews",
-    desc: "Based in Maple Grove. Our crews know the soil, the grass, and the weather here.",
+    desc: "Based in Lodi. Our crews know the soil, the grass, and the weather here.",
     icon: "pin",
   },
   {
@@ -65,13 +65,13 @@ export const team: { name: string; role: string; bio: string; icon: Icon3DName }
   {
     name: "Maria Alvarez",
     role: "Licensed applicator",
-    bio: "Runs the fertilization and weed control program. Minnesota Department of Agriculture licensed since 2017.",
+    bio: "Runs the fertilization and weed control program. Decides what each lawn gets, and what it does not need.",
     icon: "herb",
   },
   {
     name: "Jake Thompson",
-    role: "Crew lead, Maple Grove routes",
-    bio: "Seven seasons with Green Leaf. Knows which Arbor Lakes gates stick and which dogs want a treat.",
+    role: "Crew lead, Lodi routes",
+    bio: "Seven seasons with Green Leaf. Knows which side gates stick and which dogs want a treat.",
     icon: "tractor",
   },
   {
@@ -89,7 +89,7 @@ export const values: { title: string; desc: string }[] = [
   },
   {
     title: "Show up when we said we would",
-    desc: "A fixed day, a text on the way, and a text when we finish. Reliability is the product.",
+    desc: "A fixed day, a text on the way, and a text when we finish. If we are running late, you hear it from us first.",
   },
   {
     title: "Leave it cleaner than we found it",
@@ -108,51 +108,51 @@ export const gallery: {
 }[] = [
   {
     title: "Thin lawn to thick turf in six weeks",
-    city: "maple-grove",
+    city: "lodi",
     services: ["aeration-overseeding", "fertilization", "lawn-mowing"],
-    summary: "Core aeration with Kentucky bluegrass overseed, a five-step feeding program, and weekly mowing at 3.5 inches.",
+    summary: "Core aeration with tall fescue overseed, a five-step feeding program, and weekly mowing at 3.5 inches.",
     before: "/images/transformation-before.webp",
     after: "/images/transformation-after.webp",
-    alt: "A Maple Grove lawn before and after six weeks of care",
+    alt: "A Lodi lawn before and after six weeks of care",
   },
   {
     title: "Crisp edges on a corner lot",
-    city: "champlin",
+    city: "stockton",
     services: ["lawn-mowing"],
-    summary: "Weekly mowing with hard edging along 300 feet of sidewalk and drive.",
+    summary: "Weekly mowing, with hard edging down both sides of 300 feet of sidewalk.",
     after: "/images/gallery-2.webp",
-    alt: "A manicured front yard with crisp edging along the sidewalk",
+    alt: "A straight sidewalk between trimmed lawn and flower beds",
   },
   {
     title: "Backyard spring reset",
-    city: "plymouth",
+    city: "woodbridge",
     services: ["spring-cleanup"],
-    summary: "Winter debris hauled, beds re-edged, perennials cut back, and the first cut of the season.",
+    summary: "Storm debris hauled, beds re-edged, perennials cut back, and the first cut of the season.",
     after: "/images/gallery-1.webp",
-    alt: "A landscaped backyard with green grass and trimmed beds",
+    alt: "A stone path curving through a green backyard",
   },
   {
     title: "Peak-summer color",
-    city: "brooklyn-park",
+    city: "galt",
     services: ["fertilization", "lawn-mowing"],
     summary: "Heat-safe summer feeding and a raised cut height kept this lawn green through a dry July.",
     after: "/images/summer.webp",
-    alt: "A thick, healthy lawn during peak summer",
+    alt: "A green lawn either side of a paver path in full sun",
   },
   {
     title: "Two-pass fall cleanup",
-    city: "new-hope",
+    city: "lockeford",
     services: ["leaf-removal"],
-    summary: "One visit in mid-October, a final pass after the oaks dropped, and a lower last cut.",
+    summary: "One visit in mid-November, a final pass after the oaks dropped, and a lower last cut.",
     after: "/images/fall.webp",
-    alt: "A residential yard during fall leaf cleanup",
+    alt: "A man in a red shirt clearing leaves with a blower beside a house",
   },
   {
     title: "First green-up of the season",
-    city: "osseo",
+    city: "morada",
     services: ["fertilization"],
-    summary: "Early spring feed with crabgrass pre-emergent, applied as soon as soil hit 55 degrees.",
+    summary: "February feed with crabgrass pre-emergent, applied before the soil hit 55 degrees.",
     after: "/images/hero.webp",
-    alt: "A striped, deep green front lawn after the first fertilization",
+    alt: "A bright green front lawn in front of a shingled house",
   },
 ];

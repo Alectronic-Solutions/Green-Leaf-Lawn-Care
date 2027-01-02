@@ -4,8 +4,8 @@
    Inline styles on purpose, so it renders the same whatever the site's theme. */
 export default function DemoNotice() {
   return (
-    <div
-      role="note"
+    <aside
+      className="above-bar"
       aria-label="Demo site notice"
       style={{
         background: "#0b1626",
@@ -25,6 +25,6 @@ export default function DemoNotice() {
         Alectronic Solutions
       </a>
       , not a real company.
-    </div>
+    </aside>
   );
 }

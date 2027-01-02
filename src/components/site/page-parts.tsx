@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Icon3D, type Icon3DName } from "@/components/site/icon-3d";
 import { JsonLd } from "@/components/site/json-ld";
 import { Reveal } from "@/components/site/reveal";
+import { YardScene } from "@/components/site/yard-scene";
+import type { YardJob } from "@/components/site/yard-jobs";
 import { breadcrumbLd } from "@/lib/seo";
 import { site, phoneHref } from "@/config/site";
 import { cn } from "@/lib/utils";
+import css from "./alive.module.css";
 
 export type Crumb = { name: string; path: string };
 
@@ -39,52 +41,49 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 /** Top of every inner page: breadcrumbs, title, lead, optional actions and icon. */
 export function PageHero({
   crumbs,
-  eyebrow,
   title,
   lead,
-  icon,
   children,
   aside,
+  job,
 }: {
   crumbs: Crumb[];
-  eyebrow?: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
-  icon?: Icon3DName;
   children?: React.ReactNode;
   aside?: React.ReactNode;
+  /** Shows the yard with this job getting done as the page scrolls. */
+  job?: YardJob;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border/70 bg-linear-to-b from-sage-50 to-cream pt-28 pb-14 lg:pt-36 lg:pb-20">
-      <div aria-hidden className="stripes absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:px-8">
-        <div>
+    <section
+      className={cn(
+        "fresh relative overflow-hidden pt-28 lg:pt-36",
+        job ? "yard-hero lg:pb-20" : "pb-14 lg:pb-16"
+      )}
+    >
+      <div className={cn("relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:px-8", job ? "gap-2 lg:min-h-[26rem] lg:grid-cols-2" : "gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end")}>
+        <div className="relative z-2">
           <Breadcrumbs items={crumbs} />
-          {eyebrow && <p className="eyebrow mt-8">{eyebrow}</p>}
-          <h1 className={cn("font-display max-w-[20ch] text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl", eyebrow ? "mt-3" : "mt-8")}>
+          <h1 className={cn("font-display max-w-[20ch] text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl", "mt-8")}>
             {title}
           </h1>
           {lead && <p className="measure mt-5 text-lg leading-relaxed text-muted-foreground">{lead}</p>}
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
-        {aside ?? (icon && (
-          <div className="hidden justify-end lg:flex">
-            <Icon3D name={icon} size={180} className="rotate-[-6deg]" />
-          </div>
-        ))}
+        {job && <YardScene job={job} />}
+        {aside}
       </div>
     </section>
   );
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   lead,
   align = "left",
   className,
 }: {
-  eyebrow?: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
   align?: "left" | "center";
@@ -92,8 +91,7 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className={cn(align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className={cn("font-display mt-3 max-w-[22ch] text-3xl font-semibold leading-[1.1] sm:text-4xl lg:text-[2.75rem]", align === "center" && "mx-auto")}>
+      <h2 className={cn("font-display max-w-[22ch] text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-[2.75rem]", align === "center" && "mx-auto")}>
         {title}
       </h2>
       {lead && (
@@ -116,48 +114,37 @@ export function CtaBand({
   service?: string;
 }) {
   return (
-    <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <Reveal className="grain on-dark relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-ink px-6 py-14 text-center text-ink-foreground shadow-lift sm:px-12 lg:py-20">
-        <div aria-hidden className="absolute -left-10 -top-8 opacity-90">
-          <Icon3D name="leaf" size={120} className="rotate-[-20deg]" />
-        </div>
-        <div aria-hidden className="absolute -bottom-6 -right-6 opacity-90">
-          <Icon3D name="herb" size={140} className="rotate-12" />
-        </div>
-        <h2 className="font-display relative mx-auto max-w-[18ch] text-3xl font-semibold leading-[1.1] sm:text-5xl">{title}</h2>
-        <p className="measure-narrow relative mx-auto mt-5 text-lg leading-relaxed text-cream/80">{lead}</p>
-        <div className="relative mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <section className={cn("fresh", css.lawn)} style={{ "--blades": "url(/images/turf.avif)" } as React.CSSProperties}>
+      <div aria-hidden className={css.passes}>
+        {Array.from({ length: 12 }, (_, i) => (
+          <i key={i} className={css.pass} style={{ "--i": i } as React.CSSProperties} />
+        ))}
+      </div>
+      <div aria-hidden className={css.grass} />
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-32">
+        <h2 className="font-display relative max-w-[18ch] text-4xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">{title}</h2>
+        <p className="measure-narrow relative mt-5 text-lg font-medium leading-relaxed">{lead}</p>
+        <div className="relative mt-9 flex flex-col gap-3 sm:flex-row">
           <Button asChild variant="cta" size="lg">
-            <Link href={service ? `/quote?service=${service}` : "/quote"} className="arrow-link">
+            <Link href={service ? `/quote?service=${service}` : "/quote"}>
               Get my free quote
             </Link>
           </Button>
           <Button asChild variant="glass" size="lg">
             <a href={phoneHref} className="group">
-              <Icon3D name="phone" size={22} float />
               <span className="nowrap">{site.phone.display}</span>
             </a>
           </Button>
         </div>
-        <p className="relative mt-8 text-sm text-cream/60">
-          {site.hours
+        <p className="relative mt-8 text-[15px] font-medium">
+          Open {site.hours
             .filter((h) => h.opens)
             .map((h) => `${h.days} ${h.label}`)
-            .join(" · ")}{" "}
-          · Free estimates · Licensed and insured
+            .join(", ")}
+          . Estimates are free.
         </p>
-      </Reveal>
+      </div>
     </section>
-  );
-}
-
-export function Stars({ rating = 5, size = 16, className }: { rating?: number; size?: number; className?: string }) {
-  return (
-    <span className={cn("inline-flex items-center gap-0.5", className)} role="img" aria-label={`${rating} out of 5 stars`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Icon3D key={i} name="star" size={size} className={i < rating ? "" : "opacity-25 grayscale"} />
-      ))}
-    </span>
   );
 }
 
@@ -174,7 +161,7 @@ export function Monogram({ name, className }: { name: string; className?: string
     <span
       aria-hidden
       className={cn(
-        "font-display flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-sage-100 to-sage-200 text-sm font-semibold text-forest-800 ring-1 ring-inset ring-paper/60",
+        "font-display flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-sage-100 to-sage-200 text-sm font-extrabold text-forest-800 ring-1 ring-inset ring-paper/60",
         className
       )}
     >
@@ -183,24 +170,13 @@ export function Monogram({ name, className }: { name: string; className?: string
   );
 }
 
-/** Numbered list replacement for check-mark lists. Uses a small 3D icon as the bullet. */
-export function IconList({
-  items,
-  icon = "seedling",
-  className,
-  itemClassName,
-}: {
-  items: string[];
-  icon?: Icon3DName;
-  className?: string;
-  itemClassName?: string;
-}) {
+/** A plain list with a small grass-blade tick, for what a service includes. */
+export function IconList({ items, className }: { items: string[]; className?: string }) {
   return (
-    <ul className={cn("space-y-3.5", className)}>
+    <ul className={cn("blade-list space-y-3", className)}>
       {items.map((item) => (
-        <li key={item} className={cn("flex items-start gap-3", itemClassName)}>
-          <Icon3D name={icon} size={22} className="mt-0.5" />
-          <span className="leading-relaxed">{item}</span>
+        <li key={item} className="leading-relaxed">
+          {item}
         </li>
       ))}
     </ul>

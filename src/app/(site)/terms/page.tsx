@@ -124,14 +124,14 @@ export default function TermsPage() {
       <p>
         We prefer to resolve disputes by phone or email before escalating. If a
         dispute cannot be resolved informally, you agree to binding arbitration
-        in Hennepin County, Minnesota, under the rules of the American
+        in San Joaquin County, California, under the rules of the American
         Arbitration Association. You waive the right to a jury trial or class
         action for any dispute arising from these terms.
       </p>
 
       <h2>Governing law</h2>
       <p>
-        These terms are governed by the laws of the State of Minnesota, without
+        These terms are governed by the laws of the State of California, without
         regard to conflict of law principles.
       </p>
 

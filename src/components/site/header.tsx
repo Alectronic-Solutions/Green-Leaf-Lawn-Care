@@ -7,7 +7,6 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "@/components/site/logo-mark";
-import { Icon3D } from "@/components/site/icon-3d";
 import { mainNav } from "@/config/nav";
 import { site, phoneHref } from "@/config/site";
 import { services, formatFrom } from "@/content/services";
@@ -24,8 +23,8 @@ function ServicesMenu({ overHero, active }: { overHero: boolean; active: boolean
         href="/services"
         className={cn(
           "flex items-center gap-1.5 py-2 text-sm font-medium transition-colors",
-          overHero ? "text-cream/85 hover:text-cream" : "text-foreground/75 hover:text-foreground",
-          active && (overHero ? "text-cream" : "text-foreground")
+          overHero ? "text-foreground/85 hover:text-foreground" : "text-foreground/75 hover:text-foreground",
+          active && "text-foreground"
         )}
       >
         Services
@@ -33,23 +32,22 @@ function ServicesMenu({ overHero, active }: { overHero: boolean; active: boolean
       </Link>
       {/* Invisible bridge keeps the menu open while the pointer crosses the gap. */}
       <div className="pointer-events-none invisible absolute left-1/2 top-full w-136 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-[opacity,transform,visibility] duration-(--dur-ui) group-hover/menu:pointer-events-auto group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:pointer-events-auto group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100">
-        <div className="grid grid-cols-2 gap-1 rounded-2xl border border-border bg-card p-2 text-foreground shadow-lift text-shadow-none">
+        <div className="grid grid-cols-2 gap-1 rounded-lg border border-border bg-card p-2 text-foreground  text-shadow-none">
           {services.map((s) => (
             <Link
               key={s.slug}
               href={`/services/${s.slug}`}
               className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-sage-50"
             >
-              <Icon3D name={s.icon} size={36} float />
               <span className="min-w-0">
                 <span className="block text-sm font-semibold">{s.name}</span>
-                <span className="block text-xs text-muted-foreground">From {formatFrom(s)}</span>
+                <span className="block text-sm text-muted-foreground">From {formatFrom(s)}</span>
               </span>
             </Link>
           ))}
           <Link
             href="/services"
-            className="arrow-link col-span-2 mt-1 justify-center rounded-xl bg-sage-50 px-3 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-sage-100"
+            className="col-span-2 mt-1 justify-center rounded-xl bg-sage-50 px-3 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-sage-100"
           >
             See the seasonal service calendar
           </Link>
@@ -76,15 +74,16 @@ export function SiteHeader() {
   }, []);
 
   // Transparent with light text only while sitting over the homepage hero.
-  const overHero = pathname === "/" && !scrolled && !open;
+  const overHero = false;
 
   return (
-    <header
+    <div className="sticky top-0 z-50 h-0">
+      <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color,color] duration-(--dur-ui)",
+        "absolute inset-x-0 top-0 transition-[background-color,box-shadow,border-color,color] duration-(--dur-ui)",
         overHero
-          ? "border-b border-transparent text-cream text-shadow-sm"
-          : "border-b border-border/70 bg-cream/85 text-foreground shadow-soft backdrop-blur-xl"
+          ? "border-b border-transparent text-foreground"
+          : "border-b border-border/70 bg-cream text-foreground"
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-18 lg:px-8">
@@ -92,7 +91,7 @@ export function SiteHeader() {
           <LogoMark className="h-9 w-9" />
           <span className="flex flex-col leading-none">
             <span className="text-[15px] font-bold tracking-tight">{site.shortName}</span>
-            <span className={cn("text-[10px] font-semibold uppercase tracking-[0.2em]", overHero ? "text-cream/80" : "text-primary")}>
+            <span className={cn("text-sm font-semibold", overHero ? "text-forest-900" : "text-primary")}>
               Lawn Care
             </span>
           </span>
@@ -107,7 +106,7 @@ export function SiteHeader() {
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
               className={cn(
                 "relative py-2 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-current after:transition-transform after:duration-(--dur-ui) hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
-                overHero ? "text-cream/85 hover:text-cream" : "text-foreground/75 hover:text-foreground aria-[current=page]:text-foreground"
+                overHero ? "text-foreground/85 hover:text-foreground" : "text-foreground/75 hover:text-foreground aria-[current=page]:text-foreground"
               )}
             >
               {link.label}
@@ -121,7 +120,6 @@ export function SiteHeader() {
             onClick={() => track("call_click", { location: "header" })}
             className="group flex items-center gap-2 text-sm font-semibold nowrap"
           >
-            <Icon3D name="phone" size={22} float />
             {site.phone.display}
           </a>
           <Button asChild variant="cta" size="sm">
@@ -143,9 +141,9 @@ export function SiteHeader() {
             </button>
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-80 bg-forest-950/35 backdrop-blur-sm data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden" />
+            <Dialog.Overlay className="fixed inset-0 z-80 bg-forest-950/35 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden" />
             <Dialog.Content
-              className="fixed inset-y-0 right-0 z-90 flex w-[86%] max-w-sm flex-col bg-cream shadow-lift duration-(--dur-ui) ease-soft data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right lg:hidden"
+              className="fixed inset-y-0 right-0 z-90 flex w-[86%] max-w-sm flex-col bg-cream  duration-(--dur-ui) ease-soft data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right lg:hidden"
             >
               <div className="flex h-16 items-center justify-between border-b border-border px-4">
                 <Dialog.Title className="flex items-center gap-2 font-bold">
@@ -168,7 +166,6 @@ export function SiteHeader() {
                     aria-current={pathname === link.href ? "page" : undefined}
                     className="group flex items-center gap-3.5 rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-sage-100 aria-[current=page]:bg-sage-100"
                   >
-                    <Icon3D name={link.icon} size={28} float />
                     {link.label}
                   </Link>
                 ))}
@@ -179,7 +176,6 @@ export function SiteHeader() {
                 </Button>
                 <Button asChild variant="outline" size="lg" className="w-full">
                   <a href={phoneHref} onClick={() => track("call_click", { location: "menu" })}>
-                    <Icon3D name="phone" size={20} />
                     Call {site.phone.display}
                   </a>
                 </Button>
@@ -189,5 +185,6 @@ export function SiteHeader() {
         </Dialog.Root>
       </div>
     </header>
+      </div>
   );
 }

@@ -160,11 +160,11 @@ export function MowerGame() {
       {/* HUD */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-border px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="font-display text-2xl font-semibold text-forest-500 tabular-nums">{levelIndex + 1}</span>
+          <span className="font-display text-2xl font-extrabold text-forest-500 tabular-nums">{levelIndex + 1}</span>
           <div className="min-w-0">
             <p className="truncate font-semibold leading-tight">{level.name}</p>
             <p className="text-xs text-muted-foreground">
-              {level.neighborhood} · par {level.par}s
+              {level.neighborhood}, par {level.par}s
             </p>
           </div>
         </div>
@@ -208,7 +208,7 @@ export function MowerGame() {
           setKeyboardHint(false);
           ctrlRef.current?.blur();
         }}
-        data-no-leaves
+       
         className="relative w-full touch-none select-none bg-sage-100 outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-wheat-400"
         style={{ aspectRatio: `${level.map[0].length} / ${level.map.length}` }}
       >
@@ -254,7 +254,7 @@ export function MowerGame() {
             >
               <div className="mx-auto max-w-3xl">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="font-display text-xl font-semibold">Pick a lawn</p>
+                  <p className="font-display text-xl font-extrabold">Pick a lawn</p>
                   <p className="flex items-center gap-1.5 text-sm font-semibold tabular-nums">
                     <Icon3D name="star" size={18} />
                     {totalStars} / {levels.length * 3}
@@ -277,7 +277,7 @@ export function MowerGame() {
                             )}
                           >
                             <span className="flex w-full items-center justify-between">
-                              <span className="font-display text-lg font-semibold text-forest-500">{i + 1}</span>
+                              <span className="font-display text-lg font-extrabold text-forest-500">{i + 1}</span>
                               {!isUnlocked(store.progress, i) && <Icon3D name="lock" size={18} label="Locked" />}
                             </span>
                             <span className="mt-0.5 text-sm font-semibold leading-tight">{l.name}</span>
@@ -328,13 +328,13 @@ export function MowerGame() {
                     </motion.span>
                   ))}
                 </div>
-                <p className="font-display mt-3 text-2xl font-semibold">
+                <p ref={(el) => el?.focus({ preventScroll: true })} tabIndex={-1} className="font-display mt-3 text-2xl font-extrabold outline-none">
                   {result.stars === 3 ? "Perfect finish" : result.stars === 2 ? "Clean cut" : "Lawn mowed"}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {seconds(result.ms)}
-                  {result.isBest ? " · new best" : ""}
-                  {level.target !== "any" ? ` · ${Math.round(result.accuracy * 100)}% pattern match` : ""}
+                  {result.isBest ? ", new best" : ""}
+                  {level.target !== "any" ? `, ${Math.round(result.accuracy * 100)}% pattern match` : ""}
                 </p>
 
                 <ul className="mt-4 space-y-2 text-left text-sm">

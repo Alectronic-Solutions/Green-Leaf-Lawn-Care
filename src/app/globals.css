@@ -3,13 +3,15 @@
 
 /* ------------------------------------------------------------------
    Palette
-   One earthy family. Every color on the site comes from these tokens;
+   A June morning: new grass, deep shade and one red mower. Every color on the site comes from these tokens;
    components never use raw Tailwind palette classes or inline colors.
    forest  brand greens, text and dark bands
    moss    soft mid greens for highlights on dark surfaces
    sage    pale green surfaces and borders
    cream   warm page background
-   wheat   the call-to-action gold and star ratings
+   lime    new grass, behind the 3D lawns
+   mower   the call-to-action red, the same as the mower in the drawings
+   wheat   small highlights
    ember   autumn accent, used sparingly (fall, leaf trail)
    berry   errors only
    ------------------------------------------------------------------ */
@@ -23,9 +25,12 @@
   --sage-200: oklch(0.9 0.035 128);
   --sage-100: oklch(0.935 0.028 125);
   --sage-50: oklch(0.958 0.018 115);
-  --cream: oklch(0.977 0.012 92);
-  --cream-deep: oklch(0.955 0.02 90);
-  --paper: oklch(0.992 0.006 95);
+  --cream: oklch(0.985 0.008 125);
+  --cream-deep: oklch(0.952 0.038 120);
+  --paper: oklch(0.997 0.003 125);
+  --lime: oklch(0.89 0.165 121);
+  --mower: oklch(0.54 0.195 31);
+  --mower-deep: oklch(0.47 0.175 31);
   --wheat-500: oklch(0.77 0.14 76);
   --wheat-400: oklch(0.83 0.13 84);
   --wheat-100: oklch(0.95 0.045 92);
@@ -52,7 +57,7 @@
   --steel-light: oklch(0.7 0.01 150);
   --rubber: oklch(0.22 0.01 150);
 
-  --radius: 0.875rem;
+  --radius: 0.625rem;
 
   /* shadcn/ui semantic tokens, mapped onto the palette */
   --background: var(--cream);
@@ -71,11 +76,11 @@
   --accent-foreground: var(--forest-800);
   --destructive: var(--berry);
   --border: oklch(0.9 0.02 110);
-  --input: oklch(0.88 0.022 115);
+  --input: oklch(0.58 0.03 130);
   --ring: var(--forest-700);
-  --cta: var(--wheat-400);
-  --cta-hover: var(--wheat-500);
-  --cta-foreground: var(--forest-950);
+  --cta: var(--mower);
+  --cta-hover: var(--mower-deep);
+  --cta-foreground: var(--paper);
   --star: var(--wheat-500);
   --ink: var(--forest-950);
   --ink-foreground: var(--cream);
@@ -126,6 +131,7 @@
   --color-sage-100: var(--sage-100);
   --color-sage-50: var(--sage-50);
   --color-cream: var(--cream);
+  --color-lime: var(--lime);
   --color-cream-deep: var(--cream-deep);
   --color-paper: var(--paper);
   --color-wheat-400: var(--wheat-400);
@@ -133,8 +139,8 @@
   --color-wheat-100: var(--wheat-100);
   --color-ember: var(--ember);
 
-  --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-fraunces);
+  --font-sans: var(--font-onest);
+  --font-serif: var(--font-bricolage);
 
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);
@@ -158,6 +164,7 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -228,19 +235,15 @@
   }
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklch, var(--forest-700) 40%, transparent) transparent;
-}
 
 @layer utilities {
   .shadow-top {
     box-shadow: 0 -8px 24px -12px color-mix(in oklch, var(--forest-950) 25%, transparent);
   }
   .font-display {
-    font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+    font-family: var(--font-bricolage), system-ui, sans-serif;
     font-optical-sizing: auto;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.03em;
   }
   /* Comfortable reading width for running text. */
   .measure {
@@ -251,18 +254,6 @@
   }
   .nowrap {
     white-space: nowrap;
-  }
-
-  /* Eyebrow label above section headings. */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--forest-700);
   }
 
   /* 3D icons: a soft contact shadow, no chip, and a gentle lift when the
@@ -292,27 +283,6 @@
   .lift:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-lift);
-  }
-
-  /* Arrow that slides on hover, drawn with CSS instead of an icon font. */
-  .arrow-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .arrow-link::after {
-    content: "";
-    width: 1em;
-    height: 1em;
-    flex-shrink: 0;
-    background: currentColor;
-    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat;
-    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat;
-    transition: transform var(--dur-ui) var(--ease-soft);
-  }
-  .arrow-link:hover::after,
-  .group:hover .arrow-link::after {
-    transform: translateX(4px);
   }
 
   /* Caret for accordions and selects: a rotated square corner. */
@@ -348,6 +318,36 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   }
 
+  /* Freshly mown band: wide alternating passes, like the lot in the hero. */
+  .mown {
+    background: repeating-linear-gradient(90deg, var(--lime) 0 56px, color-mix(in oklch, var(--lime) 90%, var(--forest-500)) 56px 112px);
+  }
+
+  /* Dark ink on new grass. Anything written for a dark band (text-cream and
+     friends) turns to ink in here. */
+  .fresh {
+    --cream: var(--forest-950);
+    --muted-foreground: oklch(0.33 0.05 150);
+    --ring: var(--forest-950);
+    background-color: var(--lime);
+    color: var(--forest-950);
+  }
+
+  .blade-list > li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+  .blade-list > li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.35em;
+    width: 0.55rem;
+    height: 0.95rem;
+    background: var(--forest-500);
+    clip-path: polygon(0 0, 45% 55%, 100% 5%, 62% 100%, 38% 100%);
+  }
+
   /* Faint mowed-stripe texture used behind feature bands. */
   .stripes {
     background-image: repeating-linear-gradient(
@@ -371,7 +371,7 @@
 }
 .prose-site h2 {
   margin-top: 2.2em;
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
   font-size: 1.6rem;
   font-weight: 600;
   line-height: 1.2;
@@ -514,51 +514,6 @@
   animation: spin-soft 900ms var(--ease-soft) infinite;
 }
 
-/* Live "we're open" pulse dot, on the site's easing. */
-@keyframes pulse-soft {
-  0%, 100% { transform: scale(1); opacity: 0.55; }
-  50% { transform: scale(2.2); opacity: 0; }
-}
-.pulse-dot {
-  position: relative;
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--moss-300);
-}
-.pulse-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: pulse-soft 2.4s var(--ease-soft) infinite;
-}
-
-/* Scroll-driven reveals (src/components/site/reveal.tsx). Elements rise
-   and fade in over the first part of their entry into the viewport. Items
-   inside a .reveal-group start a little later each, for a stagger. No
-   JavaScript, and nothing is hidden where scroll timelines are unsupported. */
-@keyframes reveal-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-rise linear both;
-      animation-timing-function: var(--ease-soft);
-      animation-timeline: view();
-      animation-range: entry calc(5% + var(--reveal-delay, 0%)) entry calc(75% + var(--reveal-delay, 0%));
-    }
-    .reveal-group > .reveal:nth-child(2) { --reveal-delay: 8%; }
-    .reveal-group > .reveal:nth-child(3) { --reveal-delay: 16%; }
-    .reveal-group > .reveal:nth-child(4) { --reveal-delay: 24%; }
-    .reveal-group > .reveal:nth-child(n + 5) { --reveal-delay: 30%; }
-  }
-}
-
 /* Page-to-page transition, driven by src/app/(site)/template.tsx. */
 @keyframes page-in {
   from { opacity: 0; transform: translateY(10px); }
@@ -566,4 +521,205 @@
 }
 .page-in {
   animation: page-in var(--dur-ui) var(--ease-soft) both;
+}
+
+/* ------------------------------------------------------------------
+   Homepage lot (src/components/site/lot-price.tsx). An aerial photo of
+   a lot that size. It runs to the edge of the screen on computers.
+   ------------------------------------------------------------------ */
+.lot-hero {
+  overflow: hidden;
+  padding-top: 4.75rem;
+}
+.lot-grid {
+  max-width: 80rem;
+  margin-inline: auto;
+}
+.lot-head,
+.lot-controls {
+  position: relative;
+  z-index: 2;
+  padding-inline: 1rem;
+}
+.lot-controls {
+  background: var(--lime);
+  padding-block: 1.25rem 1.75rem;
+}
+.lot-view {
+  position: relative;
+  height: 17rem;
+  margin-top: 1rem;
+}
+.lot-photo { position: absolute !important; inset: 0; }
+.lot-photo-in { animation: page-in 0.45s ease both; z-index: 1; }
+
+.lot-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: grab;
+}
+.lot-range::-webkit-slider-runnable-track {
+  height: 0.75rem;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, var(--stripe-light) 0 10px, var(--stripe-dark) 10px 20px);
+}
+.lot-range::-moz-range-track {
+  height: 0.75rem;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, var(--stripe-light) 0 10px, var(--stripe-dark) 10px 20px);
+}
+.lot-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2rem;
+  height: 2rem;
+  margin-top: -0.625rem;
+  border: 4px solid var(--paper);
+  box-shadow: 0 1px 4px oklch(0.23 0.035 155 / 0.5);
+  border-radius: 50%;
+  background: var(--mower);
+}
+.lot-range::-moz-range-thumb {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 4px solid var(--paper);
+  box-shadow: 0 1px 4px oklch(0.23 0.035 155 / 0.5);
+  border-radius: 50%;
+  background: var(--mower);
+}
+.lot-range:focus-visible {
+  outline: 3px solid var(--forest-950);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (min-width: 640px) {
+  .lot-head, .lot-controls { padding-inline: 1.5rem; }
+  .lot-view { height: 26rem; }
+}
+@media (min-width: 1024px) {
+  .lot-hero { padding-top: 0; }
+  .lot-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 2rem;
+    min-height: min(50rem, 100svh);
+    padding: 8rem 2rem 3rem;
+  }
+  .lot-head, .lot-controls { grid-column: 1; padding-inline: 0; }
+  .lot-head { width: auto; }
+  .lot-controls { background: none; padding-block: 2rem 0; align-self: end; }
+  .lot-view { grid-column: 2; grid-row: 1 / 3; height: auto; margin-block: -8rem -3rem; margin-right: calc(-2rem - max(0px, 50vw - 40rem)); }
+}
+
+/* The front yard on inner pages (src/components/site/yard-scene.tsx). Full width under the words on phones, out to the edge beside them on computers. */
+.yard { height: 16rem; margin: 2rem -1rem 0; }
+@media (min-width: 640px) { .yard { height: 24rem; margin-inline: -1.5rem; } }
+@media (min-width: 1024px) {
+  .yard { height: auto; align-self: stretch; margin: -9rem calc(-2rem - max(0px, 50vw - 40rem)) -5rem 2rem; }
+}
+
+/* Thin sample site bar. Set the three colors to match the site (text needs 4.5:1 on the background). */
+:root { --sample-bar: 32px; }
+html[data-sample-bar='closed'] { --sample-bar: 0px; }
+.sample-bar {
+  --sb-bg: #cdef5f;
+  --sb-text: #14261b;
+  --sb-link: #14261b;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 40px 0 12px;
+  overflow: hidden;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font-size: 14px;
+  line-height: 32px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sample-bar p { margin: 0; font: inherit; color: inherit; }
+.sample-bar a {
+  color: var(--sb-link);
+  font-weight: 600;
+  line-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sample-bar button {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sample-bar button:hover { opacity: 0.75; }
+.sample-bar :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.sample-bar svg { display: block; width: 12px; height: 12px; }
+.sample-bar .sb-short { display: none; }
+html[data-sample-bar='closed'] .sample-bar { display: none; }
+html:not([data-sample-bar]) .sample-bar button { display: none; }
+@media (max-width: 719px) {
+  .sample-bar .sb-long { display: none; }
+  .sample-bar .sb-short { display: inline; }
+}
+@media (max-width: 359px) {
+  .sample-bar { gap: 8px; font-size: 13px; padding-left: 8px; padding-right: 34px; }
+}
+@media print { .sample-bar { display: none; } }
+@media (forced-colors: active) { .sample-bar { border-bottom: 1px solid; } }
+
+/* Photographs with depth (PhotoScene). The canvas sits exactly over the picture and shows once it has drawn. */
+.photo-scene { position: relative; overflow: hidden; pointer-events: none; }
+.photo-scene picture, .photo-scene span { display: contents; }
+.photo-scene img, .photo-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
+.photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
+.photo-scene canvas[data-on] { opacity: 1; }
+
+/* On phones the last line of the page clears the fixed call bar. */
+@media (max-width: 1023px) {
+  .above-bar { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important; }
+}
+
+/* Windows high contrast mode drops the soft focus ring, so draw a solid one there. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px;
+  }
+}
+
+/* Windows high contrast. The system swaps the colors, so chosen options and filled links need their own marks. */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) :not(svg, svg *, img, input) {
+    background: transparent !important;
+    color: HighlightText !important;
+  }
+  a:is([class*="bg-"], [class*="btn"], [class*="button"]):not(:focus-visible) { outline: 1px solid LinkText; outline-offset: -1px; }
+  :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 2px; }
 }

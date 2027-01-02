@@ -1,0 +1,35 @@
+{
+ "name": "Green Leaf Lawn Care",
+ "phone": "(209) 555-0154",
+ "tz": "America/Los_Angeles",
+ "hours": {
+  "1": [
+   7,
+   18
+  ],
+  "2": [
+   7,
+   18
+  ],
+  "3": [
+   7,
+   18
+  ],
+  "4": [
+   7,
+   18
+  ],
+  "5": [
+   7,
+   18
+  ],
+  "6": [
+   8,
+   16
+  ]
+ },
+ "next": "the quote page or a call",
+ "pages": "/quote/, /services/, /service-areas/, /faq/, /contact/",
+ "rules": "- Mowing price for one visit by lot size (weekly / every other week / one time): 1/8 acre $41 / $43 / $45. 1/4 acre $49 / $51 / $54. 1/2 acre $61 / $64 / $68. 3/4 acre $75 / $79 / $83. 1 acre or more $89 / $94 / $99. First visit is 10% off. The crew confirms the price on site.\n- Other prices are starting prices.\n- Pets, children, chemicals: say re-entry times are texted after each treatment and to ask the applicator. Do not promise a product is harmless.\n- Mowing is weekly March through October and every two or three weeks in winter. In winter, also talk about storm cleanup or booking spring early.",
+ "facts": "Mowing, fertilization, aeration, leaf removal, spring cleanup and winter storm cleanup in Lodi, California and nearby towns. Monday to Friday 7 AM to 6 PM, Saturday 8 AM to 4 PM, closed Sunday.\n\nFrom the services page:\nLawn care for every season\nSix services, one local crew, and upfront pricing on all of them. Pick what you need or let us plan the whole year for your lawn in northern San Joaquin County.\nGet a free quote\nLawn Mowing & EdgingWeekly or bi-weekly mowing at the right height for the weather, with edging and cleanup on every visit.From $45 / visit\nFertilization & Weed ControlA five-step feeding and weed control program timed to the Central Valley's two growing seasons.From $65 / treatment\nAeration & OverseedingCore aeration to relieve compacted soil, paired with tall fescue seed for a thicker lawn.From $180 flat\nFall Leaf RemovalFull-property leaf cleanup with hauling, scheduled around when your trees actually drop.From $90 / visit\nSpring CleanupDebris removal, bed edging, winter weeds pulled, and the first weekly cut in one visit.From $120 flat\nWinter Storm CleanupFallen limbs, blown leaves and clogged yard drains cleared after winter wind and rain.From $60 / visit\nWhat your lawn needs, when it needs it\nValley grass grows hardest in spring and fall. This is the calendar our crews follow for most lawns around here.\nJanFebMarAprMayJunJulAugSepOctNovDec\nSpring CleanupFrom $120 flatFebruary and March\nLawn Mowing & EdgingFrom $45 / visitWeekly March through October, every two or three weeks in winter\nFertilization & Weed ControlFrom $65 / treatmentFebruary, April, June, September and November\nAeration & OverseedingFrom $180 flatBest in September and October, or March\nFall Leaf RemovalFrom $90 / visitNovember and December\nWinter Storm CleanupFrom $60 / visitNovember through March\nThe dark line is today.\nReady to hand off the lawn?\nGet a price in under a minute, or call and we will walk you through it.\nGet my free quote(209) 555-0154\nOpen Mon to Fri 7am to 6pm, Saturday 8am to 4pm. Estimates are free.\n\nFrom the faq page:\nStraight answers before you call\nThe questions homeowners ask us most, answered the same way we would on the phone.\nGetting started\nWhich areas do you serve?\nHow quickly can you start?\nIs the online estimate the final price?\nVisits and scheduling\nDo I need to be home during service?\nWhat is included in a mowing visit?\nWhat happens when it rains on my service day?\nProducts and safety\nAre you licensed and insured?\nAre your treatments safe for kids and pets?\nBilling and policies\nWhat if I am not happy with a visit?\nCan I pause or cancel service?\nHow does billing work?\nStill have a question?\nCall or text and a real person will answer. Or get your price online in under a minute.\n\nFrom the service-areas page:\nLawn care across northern San Joaquin County\nOur shop is in Lodi, and every city below is on a weekly route. Short drives mean crews spend their time on your lawn, not in traffic.\nCheck my address\nWe serve Lodi, Woodbridge, Acampo, Lockeford, Clements, Galt, Stockton, Morada, Linden.\nLodiSandy loam that drains fast, and long dry summers.\nWoodbridgeMature shade trees and river slopes.\nAcampoCountry lots, well water, long driveways.\nLockefordSmall in-town lots, narrow gates, late-dropping oaks.\nClementsRolling ground, wind, and dry grass at the fence.\nGaltNewer homes, sod over compacted fill.\nStocktonHeavy clay that cracks in summer and puddles in winter.\nMoradaLarge older lots, mature trees, thin turf.\nLindenOrchard edges, walnut leaves, loam soil.\nJust outside these cities? Give us a call. We add streets as routes grow."
+}

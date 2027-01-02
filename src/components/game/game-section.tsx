@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Icon3D } from "@/components/site/icon-3d";
 import { Reveal } from "@/components/site/reveal";
 import { site } from "@/config/site";
 import { levels, PROMO_LEVEL_INDEX } from "./levels";
@@ -48,12 +47,11 @@ export function GameSection() {
   }, []);
 
   return (
-    <section id="mow" className="scroll-mt-20 bg-cream-deep py-20 lg:py-28">
+    <section id="mow" className="bg-cream-deep py-20 lg:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
+        <Reveal>
           <div>
-            <p className="eyebrow">Just for fun</p>
-            <h2 className="font-display mt-3 max-w-[18ch] text-3xl font-semibold leading-[1.1] sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="font-display max-w-[18ch] text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-[2.75rem]">
               Think you can stripe a lawn?
             </h2>
             <p className="measure mt-4 text-lg leading-relaxed text-muted-foreground">
@@ -61,10 +59,6 @@ export function GameSection() {
               like our crews. Clear lawn {PROMO_LEVEL_INDEX + 1} to unlock {site.offers.gamePromo.pct}% off your first
               mow.
             </p>
-          </div>
-          <div className="hidden items-center gap-2 md:flex" aria-hidden>
-            <Icon3D name="trophy" size={72} className="-rotate-6" />
-            <Icon3D name="gift" size={56} className="rotate-6" />
           </div>
         </Reveal>
         <div ref={ref} className="mt-10">

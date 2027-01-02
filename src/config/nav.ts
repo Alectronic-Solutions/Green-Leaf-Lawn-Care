@@ -22,5 +22,6 @@ export const footerNav = {
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
+    { label: "Accessibility", href: "/accessibility" },
   ],
 };

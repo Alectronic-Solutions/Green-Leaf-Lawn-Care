@@ -13,7 +13,7 @@ Built with Next.js 16, React 19, Tailwind CSS 4, and Framer Motion.
 | Home | Video hero, services, why us, how it works, before/after slider, mowing game, instant quote, reviews, service areas, FAQ |
 | `/services` + one page per service | Pricing, what's included, process, FAQs, related services, Service and FAQ schema |
 | `/service-areas` + one page per city | Local copy, an illustrated map, nearby cities, city-level schema |
-| `/quote` + `/quote/thank-you` | Live price estimate, URL prefill (`?service=…&promo=…`), spam honeypot |
+| `/quote` | Live price estimate, URL prefill (`?service=…&promo=…`) |
 | `/about`, `/reviews`, `/gallery`, `/faq`, `/contact`, `/careers` | Standard company pages |
 | `/blog` + posts | Markdown posts with Article schema |
 | `/privacy`, `/terms`, branded 404 | |
@@ -39,18 +39,9 @@ Built with Next.js 16, React 19, Tailwind CSS 4, and Framer Motion.
 
 Once you change `site.ts`, every page, schema block, sitemap entry, and legal page updates with it.
 
-## Connect the forms
-
-The site has no server, so the quote, contact, and careers forms post to a form service. Until one is connected they run in **demo mode** (nothing is sent, and the thank-you page says so).
-
-1. Create a free form at [Web3Forms](https://web3forms.com) (or Formspree).
-2. Set these at build time (in GitHub: *Settings → Secrets and variables → Actions*):
-   - `NEXT_PUBLIC_FORM_ENDPOINT` (variable), for example `https://api.web3forms.com/submit`
-   - `NEXT_PUBLIC_FORM_ACCESS_KEY` (secret), your Web3Forms access key
-
 ## Analytics (optional)
 
-Set `NEXT_PUBLIC_GA4_ID` or `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`. The site tracks `call_click`, `sms_click`, `quote_submit`, `contact_submit`, `intro_rate_locked`, `game_level_complete`, `game_promo_unlocked`, and `game_promo_claimed`.
+Set `NEXT_PUBLIC_GA4_ID` or `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`. The site tracks `call_click`, `sms_click`, `intro_rate_locked`, `game_level_complete`, `game_promo_unlocked`, and `game_promo_claimed`.
 
 ## Deploy
 
@@ -89,3 +80,12 @@ Build steps that run automatically:
 ## Credits
 
 3D icons: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT). Some icons are hue-shifted to match the palette.
+
+## Forms, chat and security
+
+Asked for by Alec on January 1, 2027. These replace anything older in this file about FormSubmit or other form services.
+
+- Every form ends in `sayThanks()` (`src/components/site/ThankYou.tsx`): a window that says "Thank you" and how to reach Alec. Nothing is sent or saved, and no form has an `action`.
+- The chat opens from a plain text link on a tab at the bottom right, and from "Ask a question" in the footer (`data-ask`). `useAskTab.ts` keeps the tab on top of the phone bar (`data-action-bar`) and hides it while the footer link is on screen.
+- `scripts/secure.mjs` runs after every build. It gives each page its own Content-Security-Policy and writes `out/_headers`. Inline event handlers and scripts from other sites will not run. Keep `npm audit` at 0.
+- Accessibility target: WCAG 2.2 AA. Windows over the page use a native `<dialog>` or `useModal`.
