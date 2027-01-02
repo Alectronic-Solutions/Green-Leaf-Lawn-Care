@@ -47,7 +47,7 @@ export function GameSection() {
   }, []);
 
   return (
-    <section id="mow" className="scroll-mt-20 bg-cream-deep py-20 lg:py-28">
+    <section id="mow" className="bg-cream-deep py-20 lg:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div>

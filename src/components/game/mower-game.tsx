@@ -328,7 +328,7 @@ export function MowerGame() {
                     </motion.span>
                   ))}
                 </div>
-                <p className="font-display mt-3 text-2xl font-extrabold">
+                <p ref={(el) => el?.focus({ preventScroll: true })} tabIndex={-1} className="font-display mt-3 text-2xl font-extrabold outline-none">
                   {result.stars === 3 ? "Perfect finish" : result.stars === 2 ? "Clean cut" : "Lawn mowed"}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">

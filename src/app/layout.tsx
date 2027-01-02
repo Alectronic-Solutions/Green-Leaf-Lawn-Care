@@ -9,6 +9,7 @@ import { site } from "@/config/site";
 import { DemoChat } from "@/components/site/DemoChat";
 import DemoNotice from "./DemoNotice";
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/site/sample-bar';
+import ThankYou from '@/components/site/ThankYou';
 
 const onest = Onest({
   variable: "--font-onest",
@@ -54,9 +55,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
       </head>
       <body className={`${onest.variable} ${bricolage.variable} font-sans antialiased`}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+        >
+          Skip to main content
+        </a>
         <SampleBar />
         {children}
         <DemoNotice />
+        <ThankYou />
         <DemoChat
           site="green-leaf"
           name="Green Leaf"
@@ -81,8 +89,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "--chat-radius": "10px",
             "--chat-font": "var(--font-onest), system-ui, sans-serif",
             "--chat-head-font": "var(--font-bricolage), system-ui, sans-serif",
-            "--chat-lift": "3.6rem",
-            "--chat-lift-tablet": "3.2rem",
           }}
         />
         {ga4Id && (

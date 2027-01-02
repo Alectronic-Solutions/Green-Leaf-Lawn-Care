@@ -45,16 +45,6 @@ export const site = {
     years: new Date().getFullYear() - 2014,
   },
 
-  // Quote and contact forms post here. Works with Web3Forms
-  // (https://web3forms.com, set the access key) or any endpoint that
-  // accepts a JSON POST, such as Formspree. Leave the endpoint empty to run
-  // the forms in demo mode.
-  forms: {
-    endpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
-    accessKey: process.env.NEXT_PUBLIC_FORM_ACCESS_KEY ?? "",
-  },
-  demoMode: !process.env.NEXT_PUBLIC_FORM_ENDPOINT,
-
   analytics: {
     ga4Id: process.env.NEXT_PUBLIC_GA4_ID ?? "",
     plausibleDomain: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? "",

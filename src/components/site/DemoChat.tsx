@@ -2,6 +2,7 @@
 
 import { type CSSProperties, type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import styles from './DemoChat.module.css';
+import { useAskTab } from './useAskTab';
 
 /*
   The AI chat. Answers come from one shared Cloudflare Worker, which holds the limits and the off
@@ -40,7 +41,6 @@ export function DemoChat({ site, name, note, greeting, starters, base = '', page
   const title = useRef<HTMLHeadingElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
-  const launcher = useRef<HTMLButtonElement>(null);
 
   // Phones get a full-screen modal. Bigger screens get a corner panel beside a page that still works.
   function openChat() {
@@ -56,6 +56,8 @@ export function DemoChat({ site, name, note, greeting, starters, base = '', page
     }
     setOpen(true);
   }
+
+  const { tab, giveBack } = useAskTab(openChat);
 
   // On phones the page behind stays put, and the panel is as tall as the room above the keyboard.
   useEffect(() => {
@@ -129,11 +131,8 @@ export function DemoChat({ site, name, note, greeting, starters, base = '', page
 
   return (
     <aside aria-label="Chat" style={theme as CSSProperties}>
-      <button ref={launcher} type="button" className={styles.launcher} hidden={open} onClick={openChat} aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">
-          <path d="M4 5h16v11H11l-5 4v-4H4z" />
-        </svg>
-        <span className={styles.word}>Ask a question</span>
+      <button ref={tab} type="button" className={styles.launcher} hidden={open} onClick={openChat} aria-haspopup="dialog">
+        Ask a question
       </button>
       <dialog
         ref={dialog}
@@ -141,7 +140,7 @@ export function DemoChat({ site, name, note, greeting, starters, base = '', page
         aria-labelledby="demo-chat-title"
         onClose={() => {
           setOpen(false);
-          requestAnimationFrame(() => launcher.current?.focus());
+          giveBack();
         }}
         onKeyDown={(e) => e.key === 'Escape' && dialog.current?.close()}
       >

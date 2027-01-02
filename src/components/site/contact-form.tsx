@@ -5,86 +5,72 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { submitLead, type LeadKind } from "@/lib/forms";
-import { site } from "@/config/site";
+import { sayThanks } from "@/components/site/ThankYou";
 
-export function ContactForm({ kind = "contact", cta = "Send message" }: { kind?: LeadKind; cta?: string }) {
-  const [values, setValues] = useState({ name: "", phone: "", email: "", message: "" });
-  const [trap, setTrap] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [error, setError] = useState("");
+const EMPTY = { name: "", phone: "", email: "", message: "" };
+
+export function ContactForm({ kind = "contact", cta = "Send message" }: { kind?: "contact" | "careers"; cta?: string }) {
+  const [values, setValues] = useState(EMPTY);
+  const [errors, setErrors] = useState<Partial<typeof EMPTY>>({});
 
   const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+{
     setValues((v) => ({ ...v, [k]: e.target.value }));
-
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!values.name.trim() || (!values.phone.trim() && !values.email.trim())) {
-      setStatus("error");
-      setError("Please add your name and a phone number or email.");
-      return;
-    }
-    setStatus("sending");
-    const res = await submitLead(kind, values, trap);
-    if (res.ok) setStatus("sent");
-    else {
-      setStatus("error");
-      setError(res.error);
-    }
+    setErrors((now) => ({ ...now, [k]: undefined }));
   };
 
-  if (status === "sent") {
-    return (
-      <div role="status" className="flex flex-col items-center rounded-lg border border-border bg-card p-10 text-center">
-        <p className="font-display mt-4 text-2xl font-extrabold">Message received</p>
-        <p className="measure-narrow mt-2 text-muted-foreground">
-          Thanks, {values.name.split(" ")[0]}. We reply within one business day.
-          {site.demoMode ? " (Demo site: nothing was actually sent.)" : ""}
-        </p>
-      </div>
-    );
-  }
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const next: Partial<typeof EMPTY> = {};
+    if (!values.name.trim()) next.name = "Please add your name.";
+    if (!values.phone.trim() && !values.email.trim()) next.phone = "Please add a phone number or an email.";
+    if (values.email && !/^\S+@\S+\.\S+$/.test(values.email)) next.email = "That email does not look right.";
+    setErrors(next);
+    const first = Object.keys(next)[0];
+    if (first) {
+      document.getElementById(`c-${first}`)?.focus();
+      return;
+    }
+    setValues(EMPTY);
+    sayThanks();
+  };
+
+  const field = (k: keyof typeof EMPTY) => ({
+    "aria-invalid": !!errors[k] || undefined,
+    "aria-describedby": errors[k] ? `c-${k}-error` : undefined,
+  });
+  const errorText = (k: keyof typeof EMPTY) =>
+    errors[k] ? (
+      <p id={`c-${k}-error`} className="text-sm text-destructive">
+        {errors[k]}
+      </p>
+    ) : null;
 
   return (
     <form onSubmit={onSubmit} noValidate className="relative space-y-5 rounded-lg border border-border bg-card p-6 sm:p-8">
-      <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-        <label>
-          Website
-          <input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
-        </label>
-      </div>
       <div className="space-y-2">
         <Label htmlFor="c-name">Name</Label>
-        <Input id="c-name" autoComplete="name" value={values.name} onChange={set("name")} />
+        <Input id="c-name" autoComplete="name" value={values.name} onChange={set("name")} {...field("name")} />
+        {errorText("name")}
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="c-phone">Phone</Label>
-          <Input id="c-phone" type="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} />
+          <Input id="c-phone" type="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} {...field("phone")} />
+          {errorText("phone")}
         </div>
         <div className="space-y-2">
           <Label htmlFor="c-email">Email</Label>
-          <Input id="c-email" type="email" autoComplete="email" value={values.email} onChange={set("email")} />
+          <Input id="c-email" type="email" autoComplete="email" value={values.email} onChange={set("email")} {...field("email")} />
+          {errorText("email")}
         </div>
       </div>
       <div className="space-y-2">
         <Label htmlFor="c-message">{kind === "careers" ? "Tell us about yourself" : "How can we help?"}</Label>
         <Textarea id="c-message" rows={5} value={values.message} onChange={set("message")} className="resize-none" />
       </div>
-      {status === "error" && (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
-      )}
-      <Button type="submit" variant="cta" size="lg" disabled={status === "sending"} className="w-full">
-        {status === "sending" ? (
-          <>
-            <span className="leaf-spinner" aria-hidden />
-            Sending
-          </>
-        ) : (
-          <span>{cta}</span>
-        )}
+      <Button type="submit" variant="cta" size="lg" className="w-full">
+        <span>{cta}</span>
       </Button>
     </form>
   );

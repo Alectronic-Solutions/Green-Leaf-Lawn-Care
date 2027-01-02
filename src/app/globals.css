@@ -76,7 +76,7 @@
   --accent-foreground: var(--forest-800);
   --destructive: var(--berry);
   --border: oklch(0.9 0.02 110);
-  --input: oklch(0.88 0.022 115);
+  --input: oklch(0.58 0.03 130);
   --ring: var(--forest-700);
   --cta: var(--mower);
   --cta-hover: var(--mower-deep);
@@ -164,6 +164,7 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -694,3 +695,31 @@ html:not([data-sample-bar]) .sample-bar button { display: none; }
 /* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
 .photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
 .photo-scene canvas[data-on] { opacity: 1; }
+
+/* On phones the last line of the page clears the fixed call bar. */
+@media (max-width: 1023px) {
+  .above-bar { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important; }
+}
+
+/* Windows high contrast mode drops the soft focus ring, so draw a solid one there. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px;
+  }
+}
+
+/* Windows high contrast. The system swaps the colors, so chosen options and filled links need their own marks. */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) :not(svg, svg *, img, input) {
+    background: transparent !important;
+    color: HighlightText !important;
+  }
+  a:is([class*="bg-"], [class*="btn"], [class*="button"]):not(:focus-visible) { outline: 1px solid LinkText; outline-offset: -1px; }
+  :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 2px; }
+}

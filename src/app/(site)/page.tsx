@@ -42,7 +42,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div id="price" className="follow scroll-mt-4">
+      <div id="price" className="follow -scroll-mt-16">
         <LotPrice />
       </div>
 
@@ -82,7 +82,7 @@ export default function Home() {
 
       <GameSection />
 
-      <section id="how-it-works" className="scroll-mt-20 bg-card py-16 lg:py-24">
+      <section id="how-it-works" className="bg-card py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20 lg:px-8">
           <SectionHeading title="After you pick a price" />
           <ol className="space-y-7">

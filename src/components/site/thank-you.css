@@ -1,0 +1,26 @@
+/* Thank-you window. It opens when a form on this sample site has been filled in (ThankYou). */
+.thanks{--ty-paper:#fdfcf7;--ty-ink:#14261b;--ty-main:#26492f;--ty-on:#fdfbf4;--ty-edge:#26492f;--ty-font:var(--font-onest), system-ui, sans-serif;--ty-head:var(--font-bricolage), system-ui, sans-serif;--ty-weight:700;--ty-radius:10px}
+.thanks{box-sizing:border-box;position:fixed;inset:0;width:min(33rem,calc(100vw - 2rem));max-width:none;height:fit-content;max-height:calc(100dvh - 2rem);margin:auto;padding:0;overflow:auto;border:0;border-top:5px solid var(--ty-edge);border-radius:var(--ty-radius);background:var(--ty-paper);color:var(--ty-ink);font:400 1.0625rem/1.55 var(--ty-font);letter-spacing:normal;text-align:left;text-transform:none}
+.thanks:not([open]){display:none}
+.thanks::backdrop{background:rgb(0 0 0/.62)}
+.thanks-in{padding:clamp(1.25rem,5vw,2.25rem)}
+.thanks-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.thanks h2{margin:0;color:inherit;font:var(--ty-weight) clamp(2.1rem,8vw,3rem)/1.05 var(--ty-head);letter-spacing:-.01em;text-transform:none}
+.thanks h2:focus{outline:none;box-shadow:none}
+.thanks p{max-width:none;margin:0;color:inherit}
+.thanks .thanks-lead{margin-top:1.1rem;font-size:1.3rem;line-height:1.4}
+.thanks .thanks-note{margin-top:.6rem}
+.thanks-close{flex:none;min-width:44px;min-height:44px;margin:-.35rem -.5rem 0 0;padding:0 .5rem;border:0;background:none;color:inherit;font:600 1rem/1 var(--ty-font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.thanks .thanks-acts{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;margin-top:1.6rem}
+.thanks-acts a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.thanks-acts a.thanks-main{min-height:54px;padding:.5rem 1.35rem;border-radius:var(--ty-radius);background:var(--ty-main);color:var(--ty-on);text-decoration:none}
+.thanks-acts a.thanks-main:hover{text-decoration:underline}
+.thanks-close:hover,.thanks-acts a:hover{text-decoration-thickness:2px}
+.thanks :is(a,button):focus-visible{outline:3px solid var(--ty-ink);outline-offset:3px}
+@media (max-width:480px){.thanks-acts a.thanks-main{align-self:stretch;justify-content:center;padding-inline:.75rem;text-align:center}}
+@media (prefers-reduced-motion:no-preference){.thanks[open]{animation:thanks-in .32s cubic-bezier(.2,.8,.2,1)}@keyframes thanks-in{from{transform:translateY(1.25rem)}}}
+@media (forced-colors:active){.thanks{border:2px solid CanvasText}.thanks-acts a.thanks-main{border:2px solid LinkText}}
+@media print{.thanks{display:none}}
+
+/* The problem with a field, as text under it. */
+.field-problem{width:100%;max-width:none;margin:.5rem 0 0;padding-left:.7rem;border-left:3px solid currentColor;font-size:1rem;font-weight:600;line-height:1.4;text-align:left}

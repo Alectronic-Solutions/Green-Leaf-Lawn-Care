@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,7 +9,7 @@ import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { services, unitLabel, getService } from "@/content/services";
 import { site, phoneHref } from "@/config/site";
-import { submitLead } from "@/lib/forms";
+import { sayThanks } from "@/components/site/ThankYou";
 import { track } from "@/lib/analytics";
 import { FREQUENCIES, LOT_TIERS, firstVisitPrice, isLotKey, nearestTier, tierIndex, visitPrice, type LotKey } from "@/lib/pricing";
 import { useClientValue } from "@/lib/use-client-value";
@@ -33,13 +32,9 @@ const EMPTY_FORM = {
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 export function QuoteForm({ compact = false }: { compact?: boolean }) {
-  const router = useRouter();
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
   const [introLocked, setIntroLocked] = useState(false);
-  const [trap, setTrap] = useState("");
   const nameRef = useRef<HTMLInputElement>(null);
 
   // Prefill from links like /quote?service=aeration-overseeding&promo=STRIPES10
@@ -106,7 +101,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
     return next;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length) {
@@ -114,33 +109,9 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
       document.getElementById(`q-${Object.keys(errs)[0]}`)?.focus();
       return;
     }
-    setSubmitting(true);
-    setSubmitError("");
-    const res = await submitLead(
-      "quote",
-      {
-        name: form.name,
-        phone: form.phone,
-        email: form.email,
-        address: form.address,
-        service: serviceSlug,
-        service_name: estimate.name,
-        lot_size: form.sqft ? `${fmt(Number(form.sqft))} sq ft` : estimate.lotLabel,
-        frequency: estimate.frequency,
-        estimate: `$${estimate.perVisit}${estimate.unit ? ` ${estimate.unit}` : ""}`,
-        first_visit: `$${estimate.discountedFirst} (${estimate.firstPct}% off)`,
-        intro_rate_locked: introLocked ? "yes" : "no",
-        promo,
-        message: form.message,
-      },
-      trap
-    );
-    if (res.ok) {
-      router.push("/quote/thank-you");
-    } else {
-      setSubmitting(false);
-      setSubmitError(res.error);
-    }
+    setForm(EMPTY_FORM);
+    setIntroLocked(false);
+    sayThanks();
   };
 
   const tier = tierIndex(lotKey);
@@ -166,14 +137,6 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             </div>
           </div>
         )}
-
-        {/* Honeypot: hidden from people, irresistible to bots. */}
-        <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-          <label>
-            Company website
-            <input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
-          </label>
-        </div>
 
         <div className={compact ? "space-y-5" : "mt-7 space-y-5"}>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -323,21 +286,9 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
 
-        <Button type="submit" variant="cta" size="lg" disabled={submitting} className="mt-7 w-full">
-          {submitting ? (
-            <>
-              <span className="leaf-spinner" aria-hidden />
-              Sending your request
-            </>
-          ) : (
-            <span>Send my free quote request</span>
-          )}
+        <Button type="submit" variant="cta" size="lg" className="mt-7 w-full">
+          <span>Send my free quote request</span>
         </Button>
-        {submitError && (
-          <p role="alert" className="mt-3 text-center text-sm text-destructive">
-            {submitError} You can also call <a className="font-semibold underline" href={phoneHref}>{site.phone.display}</a>.
-          </p>
-        )}
         <p className="mt-4 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
           We call once, within one business day. That is the only call you get.
         </p>
